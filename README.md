@@ -2,6 +2,14 @@
 
 Projeto em desenvolvimento, organizado em etapas.
 
+## Objetivo
+
+O Monitor ANEEL pretende funcionar como um radar regulatório para identificar
+processos que mencionem a Light, temas que possam impactar distribuidoras,
+Consultas Públicas (CP), Audiências Públicas (AP), Tomadas de Subsídios (TS) e
+outros assuntos regulatórios relevantes. O relatório executivo é o resultado
+final planejado; o valor principal é monitorar esses sinais regulatórios.
+
 ## Etapa 1: importação manual
 
 Como a fonte de Dados Abertos consultada não oferece a lista completa de processos
@@ -62,27 +70,37 @@ py -3 -m unittest discover -s tests -v
 O parsing usa BeautifulSoup4. A navegação automatizada não faz parte do parsing
 offline descrito acima.
 
-## Fase 2: pesquisa assistida no navegador
+## Estado validado e limites
 
-Instale as dependências do projeto:
+O parser de resultados foi executado sobre um fragmento real renderizado
+fornecido para o projeto e extraiu 50 processos e as URLs que estavam no HTML.
+O parser de detalhes passou testes com fixture baseada na página de detalhe
+fornecida. Os testes do fluxo de navegador verificam salvamento e chamada ao
+parser com um navegador simulado; eles não comprovam que a versão atual inicia e
+conclui uma sessão real no portal.
 
-```powershell
-py -3 -m pip install -r requirements.txt
-```
+O usuário relatou que gerou `data/resultados_renderizados.html` e abriu URLs
+individuais de processos fora da aba original e em janela anônima. Essa
+observação não foi reproduzida nesta atualização e não constitui autorização
+para automatizar acessos ou evitar controles do portal.
 
-Com o Google Chrome instalado, inicie o navegador assistido:
+A interação com CAPTCHA deve permanecer manual. Não há download automático de
+documentos, persistência em banco, OCR, IA, integração Databricks, relatórios ou
+interface gráfica implementados.
 
-```powershell
-$env:PYTHONPATH = "src"
-py -3 -m aneel_monitor.sei_browser
-```
+## Próxima fase aprovada: Fase 3 — coleta de detalhes
 
-O Selenium Manager procura ou obtém automaticamente o ChromeDriver compatível.
-O navegador é aberto sem modo headless. Resolva o CAPTCHA e faça a pesquisa
-manualmente; depois pressione ENTER no terminal. O programa salva o HTML
-renderizado em `data/resultados_renderizados.html`, usa o parser offline para
-extrair os processos e mostra a quantidade e até os cinco primeiros no terminal.
+O plano é obter as URLs dos processos por método autorizado, abrir cada processo,
+salvar seu HTML, processá-lo com o parser existente e produzir JSON estruturado.
+A validação inicial será limitada aos cinco primeiros processos. Esta fase ainda
+não foi implementada e não inclui SQLite, download de PDFs, OCR, IA, Databricks,
+relatórios ou interface gráfica.
 
-Esta fase não resolve CAPTCHA, não baixa documentos e não chama serviços de IA.
-O HTML é salvo antes do parsing, inclusive se a página não tiver a tabela de
-resultados esperada; nesse caso, o erro do parser é exibido.
+As tecnologias presentes no protótipo incluem Python, BeautifulSoup4, Selenium
+e `unittest`. O módulo de navegador atual importa `undetected_chromedriver`, mas
+isso não deve ser interpretado como método validado ou aprovado para acesso ao
+portal; o fluxo ao vivo precisa ser revalidado por uma abordagem compatível com
+as condições de acesso. Versões anteriores usaram Selenium Manager, que não é
+usado pelo módulo atual. A tecnologia da interface ainda não foi decidida:
+Tkinter foi usado em versões anteriores; Tkinter, CustomTkinter e PySide6 foram
+considerados, com PySide6 como principal candidata atual.

@@ -2,15 +2,23 @@
 
 ## Objetivo geral
 
-O Monitor ANEEL será um aplicativo desktop em Python para acompanhar processos
-públicos da Agência Nacional de Energia Elétrica (ANEEL) em um período informado
-pelo usuário. A visão final é obter processos e documentos disponíveis,
-armazená-los localmente, extrair seu conteúdo, analisá-los com IA por meio do
-Databricks e gerar um relatório executivo.
+O Monitor ANEEL será um monitor regulatório da Agência Nacional de Energia
+Elétrica (ANEEL), com atenção especial à Light e ao setor de distribuição de
+energia. Seu valor principal é funcionar como um radar regulatório para
+identificar:
 
-O relatório é o resultado principal esperado do aplicativo. A coleta, o
-armazenamento e a análise são etapas para produzir esse resultado, não fins
-independentes.
+- Processos que mencionem a Light;
+- temas regulatórios que possam impactar distribuidoras de energia;
+- Consultas Públicas (CP);
+- Audiências Públicas (AP);
+- Tomadas de Subsídios (TS);
+- outros temas regulatórios relevantes.
+
+A visão final é reunir processos e documentos disponíveis, armazená-los
+localmente, extrair seu conteúdo, analisá-los com IA por meio do Databricks e
+gerar um relatório executivo. O relatório continua sendo o produto final; a
+coleta, o armazenamento e a análise são etapas para produzir esse resultado,
+enquanto o valor principal do sistema é atuar como radar regulatório.
 
 ## Problema que o aplicativo resolve
 
@@ -43,7 +51,8 @@ substitui os documentos oficiais nem a avaliação profissional de seus impactos
    progresso e erros.
 
 Esses itens descrevem o produto pretendido. Atualmente há importação manual por
-CSV, parsing de HTML e captura assistida dos resultados do SEI; armazenamento,
+CSV e parsing offline de HTML; o módulo de captura assistida existe, mas sua
+execução completa na versão atual ainda não foi revalidada. Armazenamento,
 download de documentos, análise e relatório ainda não estão implementados.
 
 ## Prioridades de análise
@@ -75,26 +84,30 @@ O relatório executivo deverá apresentar identificação e resumo do processo,
 principais decisões e argumentos, prazos relevantes, impactos para a Light,
 impactos para o setor, pontos de atenção e classificação de prioridade.
 
-## Tecnologias previstas
+## Tecnologias utilizadas e previstas
 
-### Presentes no protótipo atual
+### Utilizadas no protótipo
 
 - Python;
 - biblioteca padrão `csv`, `dataclasses`, `datetime`, `pathlib` e `urllib.parse`;
 - BeautifulSoup4 para parsing de HTML;
-- Selenium e Selenium Manager para navegação assistida no Chrome;
+- Selenium para integração de navegador;
 - `unittest` para os testes existentes.
+
+O código atual de `sei_browser.py` também importa `undetected_chromedriver`;
+versões anteriores usavam a inicialização padrão do Selenium com Selenium
+Manager. A dependência atual está registrada como estado do código, não como
+método aprovado ou validado para acesso ao portal. O Selenium Manager não é
+usado pelo código atual do navegador.
 
 ### Consideradas para etapas futuras, ainda não implementadas
 
 - SQLite, usando o suporte padrão `sqlite3` do Python, para persistência local;
 - integração com Databricks, após definir configuração segura, formato de entrada
   e formato de resposta;
-- uma interface desktop compatível com Windows, a ser escolhida quando essa etapa
-  for aprovada.
-
-As dependências externas de aplicação estão declaradas em `requirements.txt`:
-BeautifulSoup4 para parsing e Selenium para navegação assistida.
+- uma interface desktop compatível com Windows. Tkinter foi utilizado em
+  versões anteriores; CustomTkinter e PySide6 foram avaliados. PySide6 é a
+  principal candidata atual, mas nenhuma decisão definitiva foi tomada.
 
 ## Restrições do projeto
 
@@ -121,10 +134,9 @@ BeautifulSoup4 para parsing e Selenium para navegação assistida.
 - Estrutura inicial Python com o pacote `aneel_monitor`;
 - importação manual de um CSV por `read_manifest`;
 - parser independente de Selenium para páginas de resultados e detalhes do SEI;
-- navegação assistida na Pesquisa Pública do SEI: a pessoa resolve o CAPTCHA,
-  realiza a pesquisa e confirma no terminal; o HTML renderizado é salvo e
-  processado pelo parser;
-- gerenciamento automático do ChromeDriver pelo Selenium Manager;
+- módulo `sei_browser.py` para abrir a Pesquisa Pública, aguardar a ação do
+  usuário, capturar o HTML renderizado, salvar o arquivo de resultados e chamar
+  o parser;
 - representação dos registros como `CollectionItem`;
 - validação de colunas e campos obrigatórios, datas ISO e URLs HTTP/HTTPS;
 - resolução de caminhos relativos ao CSV e verificação de que os documentos
@@ -133,10 +145,26 @@ BeautifulSoup4 para parsing e Selenium para navegação assistida.
   ausente e URL não HTTP(S);
 - CSV e documento de exemplo fictícios.
 
-O fluxo do navegador não executa em modo headless e não automatiza o CAPTCHA.
-Ele salva `data/resultados_renderizados.html` e exibe a quantidade e até cinco
-processos. A autorização expressa da ANEEL para essa coleta assistida foi
-confirmada pelo usuário.
+### Validações concluídas e limites da evidência
+
+- Os testes automatizados do parser passaram usando fixtures HTML locais.
+- Em uma execução de parsing sobre o fragmento renderizado real fornecido pelo
+  usuário, foram extraídos 50 processos e suas URLs.
+- O parser de detalhes foi validado com uma fixture baseada na página de detalhe
+  fornecida: foram extraídos os campos disponíveis, protocolos e andamentos.
+- O salvamento do HTML e o encadeamento com o parser têm testes com navegador
+  simulado; isso não comprova, por si só, uma execução real bem-sucedida da
+  versão atual do navegador.
+- O usuário relatou que executou a Pesquisa Pública, gerou
+  `data/resultados_renderizados.html` e conseguiu abrir URLs individuais dos
+  processos fora da aba original e em janela anônima. Esses relatos não foram
+  reproduzidos nesta atualização e não constituem autorização para automatizar
+  acessos ou contornar controles do portal.
+- O código atual de `sei_browser.py` foi alterado desde os testes simulados e
+  ainda não teve seu fluxo completo revalidado nesta atualização. Uma execução
+  reportada anteriormente falhou durante a consulta HTTPS de uma dependência de
+  driver, por erro de validação de certificado.
+- A interação com o CAPTCHA permanece manual; não existe resolução automática.
 
 O código atual está em `src/aneel_monitor/collection.py`; os testes estão em
 `tests/test_collection.py`; o exemplo de manifesto está em
@@ -145,7 +173,8 @@ demonstração e teste.
 
 ### Ainda não implementado
 
-- pesquisa automática por período e paginação dos resultados;
+- coleta validada e estruturada dos detalhes dos processos;
+- produção de JSON de detalhes;
 - download de processos e documentos;
 - banco de dados SQLite;
 - extração de texto dos documentos;
@@ -156,30 +185,48 @@ demonstração e teste.
 - executável final.
 
 Uma tentativa anterior de acesso automatizado à Pesquisa Pública do SEI retornou
-HTTP 403. O portal também utiliza Kaptcha. A coleta atual exige que o usuário
-resolva o CAPTCHA e faça a pesquisa; nenhum mecanismo de contorno é
-implementado. A autorização expressa para a captura assistida foi confirmada
-pelo usuário.
+HTTP 403. O portal também utiliza Kaptcha. A pesquisa, quando realizada, é uma
+ação manual do usuário. Nenhum mecanismo de resolução automática ou contorno de
+proteções faz parte do escopo autorizado do projeto.
 
 ## Decisões já tomadas
 
 - O produto final será um aplicativo desktop Python para Windows.
+- O objetivo central é monitorar assuntos regulatórios da ANEEL relevantes para
+  a Light e para o setor, incluindo CP, AP e TS; o relatório executivo é o
+  resultado final.
 - O período de pesquisa será informado pelo usuário.
 - O resultado central será um relatório executivo com prioridades para a Light,
   o setor de distribuição e a participação pública.
 - A coleta deve permanecer desacoplada das etapas de análise para permitir
   diferentes fontes de entrada no futuro.
-- A coleta existente combina importação manual por CSV e captura assistida do
-  HTML de resultados do SEI, após as ações humanas de CAPTCHA e pesquisa.
-- O Selenium Manager gerencia o ChromeDriver; não é necessário instalar ou
-  configurar um driver manualmente.
+- A coleta existente inclui importação manual por CSV, parsers independentes
+  para HTML de resultados e detalhes, e um módulo de navegador cuja execução
+  completa deve ser revalidada.
+- O CAPTCHA deve ser resolvido pelo usuário; não automatizar nem contornar
+  proteções.
 - SQLite, Databricks, extração, relatório, interface e executável permanecem como
   trabalho futuro e não devem ser tratados como funcionalidades existentes.
 
 ## Funcionalidades futuras
 
-As próximas funcionalidades dependem de aprovação individual e de resolver
-decisões pertinentes à etapa de coleta:
+### Próxima fase aprovada — Fase 3: coleta de detalhes dos processos
+
+O escopo planejado é:
+
+1. Obter as URLs dos processos a partir dos resultados já capturados.
+2. Abrir cada processo por um método de acesso apropriado e autorizado.
+3. Salvar o HTML individual do processo.
+4. Processar o HTML com o parser de detalhes existente.
+5. Produzir JSON estruturado.
+6. Validar inicialmente os cinco primeiros processos.
+
+Esta fase ainda não foi implementada. SQLite, download de PDFs, OCR, IA,
+Databricks, relatórios e interface gráfica não fazem parte dela. A execução deve
+respeitar as condições de acesso do portal e não contornar CAPTCHA ou outras
+proteções.
+
+### Outras funcionalidades futuras
 
 1. Avaliar melhorias do coletor assistido, como pesquisa por período e
    paginação, antes de implementá-las.

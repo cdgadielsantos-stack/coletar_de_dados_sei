@@ -1,9 +1,9 @@
 # Arquitetura planejada
 
 > Este documento descreve a arquitetura planejada. No estado atual, estão
-> implementados a importação manual por CSV, o parsing offline de HTML e uma
-> captura assistida de resultados do SEI. As demais camadas abaixo ainda são
-> planejadas e não devem ser presumidas como código existente.
+> implementados a importação manual por CSV e parsers offline de HTML. Há também
+> um módulo de navegador, mas sua execução completa na versão atual ainda não foi
+> revalidada; não deve ser presumida como coleta operacional validada.
 
 ## Princípios
 
@@ -36,11 +36,27 @@ não tentar contorná-la.
 
 **Implementação existente:** `src/aneel_monitor/collection.py` lê um manifesto
 CSV local, valida campos e caminhos e devolve objetos `CollectionItem`.
-`src/aneel_monitor/sei_browser.py` abre a Pesquisa Pública do SEI em um Chrome
-controlado por Selenium, aguarda a resolução manual do CAPTCHA e a pesquisa
-iniciada pelo usuário, salva o HTML renderizado e o entrega ao parser
-`src/aneel_monitor/sei_html_parser.py`. O conector não resolve CAPTCHA nem baixa
-documentos. O ChromeDriver é gerenciado pelo Selenium Manager.
+`src/aneel_monitor/sei_html_parser.py` analisa HTML local de resultados e de
+detalhes. O módulo `src/aneel_monitor/sei_browser.py` contém o fluxo para abrir a
+Pesquisa Pública, aguardar a ação manual do usuário, capturar o HTML renderizado,
+salvá-lo e chamar o parser. O salvamento e o encadeamento com o parser foram
+testados com navegador simulado; o fluxo completo do navegador na versão atual
+não está validado. A pesquisa e a resolução do CAPTCHA são ações humanas. O
+conector não baixa documentos.
+
+### Process Detail Collection (Planejada)
+
+Responsável por processar detalhes de processos cujas URLs tenham sido obtidas
+por um método autorizado. O fluxo planejado deverá:
+
+- abrir as URLs individuais;
+- salvar o HTML de cada processo;
+- chamar o parser de detalhes existente;
+- produzir JSON estruturado.
+
+O escopo inicial previsto é validar os cinco primeiros processos. Esta camada
+não está implementada; qualquer acesso deverá observar as condições do portal e
+não contornar CAPTCHA ou outras proteções.
 
 ### Storage — armazenamento local
 
@@ -116,7 +132,9 @@ progresso e erros e permitir acesso ao relatório e às referências. A interfac
 deve chamar os serviços do aplicativo, não implementar coleta, SQL ou chamadas
 à IA diretamente.
 
-A tecnologia específica da interface ainda não foi escolhida.
+Tkinter foi utilizado em versões anteriores. Tkinter, CustomTkinter e PySide6
+foram considerados; PySide6 é atualmente a principal candidata, mas nenhuma
+decisão definitiva foi tomada.
 
 **Implementação existente:** nenhuma.
 
@@ -158,9 +176,47 @@ de arquivos e metadados deve continuar disponível como alternativa.
 
 ## Estado de implementação
 
+### Descobertas Técnicas Importantes
+
+- O parser processou um fragmento real renderizado de resultados e extraiu 50
+  processos, incluindo as URLs presentes no HTML.
+- Os testes locais também validam o parser de detalhes usando uma fixture baseada
+  na página fornecida.
+- O usuário relatou que as URLs individuais abriram fora da aba de resultados e
+  em janela anônima. Esse acesso não foi reproduzido nesta atualização e não
+  estabelece autorização para automatizar navegação ou contornar proteções.
+- O salvamento do HTML e sua passagem ao parser foram verificados por testes com
+  navegador simulado; isso não substitui a validação do fluxo ao vivo.
+- A disponibilidade de URLs individuais pode simplificar a organização dos
+  dados de detalhe, mas não altera os requisitos de autorização e acesso do
+  portal.
+
+### Próxima fase aprovada — Fase 3: coleta de detalhes dos processos
+
+Planeja-se obter as URLs dos resultados, abrir os processos por método
+autorizado, salvar o HTML individual, usar o parser existente e produzir JSON.
+A validação inicial será limitada aos cinco primeiros processos. SQLite,
+download de PDFs, OCR, IA, Databricks, relatórios e interface gráfica estão fora
+do escopo desta fase. A fase ainda não começou.
+
+### Tecnologias utilizadas
+
+- Python;
+- BeautifulSoup4;
+- Selenium;
+- `undetected_chromedriver` está importado pelo módulo de navegador atual, mas
+  esse estado do código não representa aprovação nem validação de uso no portal;
+- `unittest`.
+
+O repositório contém um módulo de navegador Selenium, mas a execução completa da
+versão atual não está revalidada. A captura/salvamento e a chamada ao parser
+foram testados com navegador simulado. Não há resolução automática de CAPTCHA.
+Versões anteriores usaram Selenium Manager; ele não é usado pelo módulo de
+navegador atual.
+
 | Camada | Estado |
 | --- | --- |
-| Collection | Importação CSV e captura assistida de resultados do SEI implementadas; sem download |
+| Collection | Importação CSV e parsers offline implementados; captura pelo navegador presente, mas fluxo completo não revalidado; sem download |
 | Storage | Planejada; SQLite não implementado |
 | Documents | Verificação de existência do arquivo; extração não implementada |
 | AI | Planejada; Databricks não integrado |
