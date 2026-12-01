@@ -1,0 +1,2 @@
+Conteudo ficticio usado apenas para demonstrar a importacao manual.
+Este arquivo nao e um documento oficial da ANEEL.

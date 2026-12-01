@@ -1,0 +1,2197 @@
+<html lang="pt-br"><head>
+
+<link rel="shortcut icon" sizes="any" href="favicon/favicon.ico">         
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">         
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> 
+<title>:: Sistema Eletrônico de Informações - Pesquisa Pública ::</title>
+<link href="/infra_css/infra-tooltip.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/infra-barra-progresso.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/infra-impressao-global.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="print">
+<link href="/infra_css/infra-ajax.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/calendario/v2/infra-calendario.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/arvore/infra-arvore.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/mapa/infra-mapa.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.min.css?1.13.2" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.structure.min.css?1.13.2" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.theme.min.css?1.13.2" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/multiple-select/multiple-select.min.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/modal/jquery.modalLink-1.0.0.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/bootstrap/bootstrap-4.6.2.min.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/bootstrap/menu-bootstrap.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/infra-global-esquema-3.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/esquemas/azul_celeste/infra-esquema-3.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">      
+<link href="css/infra-local-esquema-3.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<style></style><style type="text/css">
+          #divInfraCaptcha {margin:.3em 0;}
+          #lblInfraCaptcha {margin-right:.5em;}
+          #lblInfraCaptcha img {vertical-align:bottom;}
+          #txtInfraCaptcha {vertical-align:top;font-size:1.8em;text-align:center;max-width:130px;margin-right:3px;padding:3px;height:50px;}
+          </style><style type="text/css">
+<!--/*--><![CDATA[/*><!--*/
+    .row{margin-top: 10px;}
+    .mb-3{margin-bottom:0px !important; width: 50% !important}
+    .data{width:auto !important; display: inline-block !important;}
+    .infraImgModulo{vertical-align: middle;}
+    #txtDataInicio{width:70%;}
+    #txtDataFim{width:70%;}
+    .captcha-loader {overflow: hidden}
+    .capload { position: absolute; width: 140px; height: 45px; top: 10px; background: rgba(255,255,255,.9); z-index: 99; text-align: center; padding-top: 15px; display: none }
+
+/*]]>*/-->
+</style>
+<script type="text/javascript">var INFRA_PATH_CSS="/infra_css",INFRA_PATH_IMAGENS="/infra_css/imagens",INFRA_PATH_JS="/infra_js",INFRA_PATH_SVG="/infra_css/svg",INFRA_LUPA_TIPO_JANELA=2,INFRA_BARRA_TIPO_JANELA=1,INFRA_TIPO_ALERTA=1;</script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/jquery/jquery-3.7.0.min.js?3.7.0"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.min.js?1.13.2"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/multiple-select/multiple-select.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/ddslick/jquery.ddslick.min.js?dd2e4b04470c0b6dd0141a463b757276"></script><style id="css-ddslick" type="text/css">.dd-select{ border-radius:2px; border:solid 1px #ccc; position:relative; cursor:pointer;}.dd-desc { color:#aaa; display:block; overflow: hidden; font-weight:normal; line-height: 1.4em; }.dd-selected{ overflow:hidden; display:block; padding:10px; font-weight:bold;}.dd-pointer{ width:0; height:0; position:absolute; right:10px; top:50%; margin-top:-3px;}.dd-pointer-down{ border:solid 5px transparent; border-top:solid 5px #000; }.dd-pointer-up{border:solid 5px transparent !important; border-bottom:solid 5px #000 !important; margin-top:-8px;}.dd-options{ border:solid 1px #ccc; border-top:none; list-style:none; box-shadow:0px 1px 5px #ddd; display:none; position:absolute; z-index:2000; margin:0; padding:0;background:#fff; overflow:auto;}.dd-option{ padding:10px; display:block; border-bottom:solid 1px #ddd; overflow:hidden; text-decoration:none; color:#333; cursor:pointer;-webkit-transition: all 0.25s ease-in-out; -moz-transition: all 0.25s ease-in-out;-o-transition: all 0.25s ease-in-out;-ms-transition: all 0.25s ease-in-out; }.dd-options > li:last-child > .dd-option{ border-bottom:none;}.dd-option:hover{ background:#f3f3f3; color:#000;}.dd-selected-description-truncated { text-overflow: ellipsis; white-space:nowrap; }.dd-option-selected { background:#f6f6f6; }.dd-option-image, .dd-selected-image { vertical-align:middle; float:left; margin-right:5px; max-width:64px;}.dd-image-right { float:right; margin-right:15px; margin-left:5px;}.dd-container{ position:relative;}​ .dd-selected-text { font-weight:bold}​</style>
+<script type="text/javascript" charset="utf-8" src="/infra_js/modal/jquery.modalLink-1.0.0.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraPaginaEsquema3.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraBotaoMenu.js?dd2e4b04470c0b6dd0141a463b757276"></script>    
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraUtil.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraCookie.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraUpload.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraTabelaDinamica.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraLupas.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraSelectEditavel.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraAjax.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraTooltip.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/calendario/v2/InfraCalendario.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/arvore/InfraArvore.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/maskedpwd/MaskedPassword.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/bootstrap/bootstrap-4.6.2.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/bootstrap/infra-menu-bootstrap.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/touch/jquery.ui.touch-punch.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/hotkeys/jquery.hotkeys.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1">
+          var infraCaptchaHttpRequest;
+          function infraGerarNovoCaptcha(url) {
+            if (window.XMLHttpRequest) {
+              infraCaptchaHttpRequest = new XMLHttpRequest();
+            } else if (window.ActiveXObject) {
+              try {
+                infraCaptchaHttpRequest = new ActiveXObject("Msxml2.XMLHTTP");
+              }
+              catch (e) {
+                try {
+                  infraCaptchaHttpRequest = new ActiveXObject("Microsoft.XMLHTTP");
+                }
+                catch (e) {}
+              }
+            }
+            if (!infraCaptchaHttpRequest) {
+              alert('Não foi possível fazer a chamada AJAX para geração de um novo captcha. Tente novamente por favor.');
+              return false;
+            }
+            infraCaptchaHttpRequest.onreadystatechange = infraAtualizarImagemCaptcha;
+            infraCaptchaHttpRequest.open('GET', INFRA_PATH_JS + url);
+            infraCaptchaHttpRequest.send();
+          }
+          function infraAtualizarImagemCaptcha() {
+            if (infraCaptchaHttpRequest.readyState === 4) {
+              if (infraCaptchaHttpRequest.status === 200) {
+                document.getElementById('imgCaptcha').src = infraCaptchaHttpRequest.responseText;
+              } else {
+                alert('Houve um erro durante a requisição da um novo captcha. Tente novamente por favor.');
+              }
+            }
+          }
+          </script><script type="text/javascript" charset="iso-8859-1" src="solr/js/sistema.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+
+<script type="text/javascript" charset="iso-8859-1">
+<!--//--><![CDATA[//><!--
+
+
+    var objAutoCompletarInteressadoRI1225 = null;
+    var objAutoCompletarUsuario = null;
+    var objAutoCompletarAssuntoRI1223 = null;
+    var objAutoCompletarUnidade = null;
+
+    function inicializar(){
+
+    infraOcultarMenuSistemaEsquema();
+
+
+    //Interessado/Remetente
+    objAutoCompletarInteressadoRI1225 = new infraAjaxAutoCompletar('hdnIdParticipante','txtParticipante','md_pesq_controlador_ajax_externo.php?acao_ajax_externo=contato_auto_completar_contexto_pesquisa&id_orgao_acesso_externo=0&id_orgao_acesso_externo=0');
+    //objAutoCompletarInteressadoRI1225.maiusculas = true;
+    //objAutoCompletarInteressadoRI1225.mostrarAviso = true;
+    //objAutoCompletarInteressadoRI1225.tempoAviso = 1000;
+    //objAutoCompletarInteressadoRI1225.tamanhoMinimo = 3;
+    objAutoCompletarInteressadoRI1225.limparCampo = true;
+    //objAutoCompletarInteressadoRI1225.bolExecucaoAutomatica = false;
+
+
+    objAutoCompletarInteressadoRI1225.prepararExecucao = function(){
+    return 'palavras_pesquisa='+document.getElementById('txtParticipante').value;
+    };
+    objAutoCompletarInteressadoRI1225.selecionar('','');
+
+
+    //Unidades
+    objAutoCompletarUnidade = new infraAjaxAutoCompletar('hdnIdUnidade','txtUnidade','md_pesq_controlador_ajax_externo.php?acao_ajax_externo=unidade_auto_completar_todas&id_orgao_acesso_externo=0&id_orgao_acesso_externo=0');
+
+    objAutoCompletarUnidade.limparCampo = true;
+    objAutoCompletarUnidade.prepararExecucao = function(){
+        var orgaosSelecionados = obterOrgaosSelecionados();
+        if(orgaosSelecionados == null){
+            return 'palavras_pesquisa='+document.getElementById('txtUnidade').value;
+        }else{
+            return 'palavras_pesquisa='+document.getElementById('txtUnidade').value+'&id_orgao='+obterOrgaosSelecionados();
+        }
+    };
+    objAutoCompletarUnidade.selecionar('','');
+
+    document.getElementById('txtProtocoloPesquisa').focus();
+
+    //remover a string null dos combos
+    document.getElementById('selTipoProcedimentoPesquisa').options[0].value='';
+    document.getElementById('selSeriePesquisa').options[0].value='';
+
+    infraProcessarResize();
+
+
+
+    sistemaInicializar();
+
+    }
+
+    function tratarPeriodo(valor){
+    if (valor=='0'){
+    document.getElementById('divPeriodoExplicito').style.display='block';
+    document.getElementById('txtDataInicio').value='';
+    document.getElementById('txtDataFim').value='';
+    }else if (valor =='30'){
+    document.getElementById('divPeriodoExplicito').style.display='none';
+    document.getElementById('txtDataInicio').value='01/11/2026';
+    document.getElementById('txtDataFim').value='01/12/2026';
+    }else if (valor =='60'){
+    document.getElementById('divPeriodoExplicito').style.display='none';
+    document.getElementById('txtDataInicio').value='02/10/2026';
+    document.getElementById('txtDataFim').value='01/12/2026';
+    }
+    }
+
+    function sugerirUsuario(obj){
+    if (infraTrim(obj.value)==''){
+    obj.value = '';
+    }
+    }
+
+    function obterUsuarios(){
+    var objHdnUsuarios = document.getElementById('hdnSiglasUsuarios');
+    objHdnUsuarios.value = '';
+
+    if (document.getElementById('txtSiglaUsuario1').value != ''){
+    if (objHdnUsuarios.value == ''){
+    objHdnUsuarios.value += infraTrim(document.getElementById('txtSiglaUsuario1').value);
+    }else {
+    objHdnUsuarios.value += ',' + infraTrim(document.getElementById('txtSiglaUsuario1').value);
+    }
+    }
+    if (document.getElementById('txtSiglaUsuario2').value != ''){
+    if (objHdnUsuarios.value == ''){
+    objHdnUsuarios.value += infraTrim(document.getElementById('txtSiglaUsuario2').value);
+    }else {
+    objHdnUsuarios.value += ',' + infraTrim(document.getElementById('txtSiglaUsuario2').value);
+    }
+    }
+    if (document.getElementById('txtSiglaUsuario3').value != ''){
+    if (objHdnUsuarios.value == ''){
+    objHdnUsuarios.value += infraTrim(document.getElementById('txtSiglaUsuario3').value);
+    }else {
+    objHdnUsuarios.value += ',' + infraTrim(document.getElementById('txtSiglaUsuario3').value);
+    }
+    }
+    if (document.getElementById('txtSiglaUsuario4').value != ''){
+    if (objHdnUsuarios.value == ''){
+    objHdnUsuarios.value += infraTrim(document.getElementById('txtSiglaUsuario4').value);
+    }else {
+    objHdnUsuarios.value += ',' + infraTrim(document.getElementById('txtSiglaUsuario4').value);
+    }
+    }
+    }
+
+    $(document).ready(function(){
+
+        updateCaptcha();
+
+        var paginar     = true;
+        var formChanged = false;
+        var buscaInicio = 0;
+        var rowsSolr    = 50;
+
+        partialFields();
+
+        var initdata = $('#seiSearch').serialize();
+
+        $('#seiSearch').on('keyup change paste', 'input, select, textarea', function(){
+            formChanged = pesquisar = true;
+        });
+
+        var timer;
+        $('#divInfraAreaTelaD').on('scroll', function() {
+            clearTimeout(timer);
+            timer = setTimeout(function() {
+                if(($('#divInfraAreaTelaD').prop('scrollHeight') - $('#divInfraAreaTelaD').scrollTop()) <= Math.ceil($('#divInfraAreaTelaD').height()) && paginar) {
+                    $('.ajax-loading').show();
+                    $.post('md_pesq_controlador_ajax_externo.php?acao_ajax_externo=protocolo_pesquisar&id_orgao_acesso_externo=0&isPaginacao=true&inicio='+buscaInicio+'&rowsSolr='+rowsSolr, $('#seiSearch').serialize()).done(function(data){
+                        if($(data).find('resultado').length > 0){
+                            $('.retorno-ajax > table > tbody:last-child').append($(data).find('resultado').html());
+                            buscaInicio += rowsSolr;
+                        }
+                        if($(data).find('consultavazia').length > 0){
+                            $('.total-registros-infinite').html('A pesquisa encontrou '+$('.retorno-ajax > table tbody tr.pesquisaTituloRegistro').length+' resultado(s).');
+                        }
+                    }).always(function() {
+                        $('.ajax-loading').hide();
+                        updateCaptcha();
+                    });
+                }
+            }, 500);
+        });
+
+        $('body').on('submit', '#seiSearch', function(e){
+            e.preventDefault(); e.stopPropagation();
+
+            if (!document.getElementById('chkSinProcessos').checked && !document.getElementById('chkSinDocumentosGerados').checked && !document.getElementById('chkSinDocumentosRecebidos').checked){
+                alert('Selecione pelo menos uma das opções de pesquisa avançada: Processos, Documentos Gerados ou Documento Recebidos');
+                return false;
+            }
+
+            if ($("#selOrgaoPesquisa").length > 0 && $("#selOrgaoPesquisa").multipleSelect("getSelects").length == 0) {
+                alert('Nenhum Órgão Gerador selecionado.');
+                return false;
+            }
+
+            $('input[name=partialfields]').val('');
+            partialFields();
+            buscaInicio = 0;
+
+            $('.retorno-ajax > table > tbody tr, .sem-resultado').remove();
+            $('.total-registros-infinite').empty();
+
+                            if (infraTrim(document.getElementById('txtInfraCaptcha').value) == '') {
+                    alert('Informe o código de confirmação.');
+                    document.getElementById('txtInfraCaptcha').focus();
+                    return false;
+                }else{
+                    document.getElementById('hdnInfraCaptcha').value='1';
+                }
+            
+            $('.ajax-loading').show();
+            $.post('md_pesq_controlador_ajax_externo.php?acao_ajax_externo=protocolo_pesquisar&id_orgao_acesso_externo=0&isPaginacao=false&inicio='+buscaInicio+'&rowsSolr='+rowsSolr, $('#seiSearch').serialize()).done(function(data){
+                if($(data).find('resultado').length > 0){
+                    $('.retorno-ajax > table > tbody:last-child').append($(data).find('resultado').html());
+                    buscaInicio += rowsSolr;
+                }
+                if($(data).find('consultavazia').length > 0){
+                    $('.retorno-ajax').append($(data).find('consultavazia').html());
+                }
+            }).always(function() {
+                $('.ajax-loading').hide();
+                updateCaptcha();
+            });
+        });
+
+        $('body').on('reset', '#seiSearch', function(e){
+            $('.retorno-ajax > table > tbody tr, .sem-resultado').remove();
+            $('.total-registros-infinite').empty();
+            $('input[name=txtProtocoloPesquisa]').focus();
+            pesquisar = true;
+        });
+
+        function updateCaptcha(){
+            $('#infraImgRecarregarCaptcha').trigger('click');
+            $('#txtInfraCaptcha').val('');
+        }
+
+    });
+
+
+    function exibirAvancado(){
+
+    if (document.getElementById('divAvancado').style.display=='none'){
+    document.getElementById('divAvancado').style.display = 'block';
+
+    if (document.getElementById('optPeriodoExplicito').checked){
+    document.getElementById('divPeriodoExplicito').style.display='block';
+    }else{
+    document.getElementById('divPeriodoExplicito').style.display='none';
+    }
+    document.getElementById('divUsuario').style.display = 'block';
+
+    }else{
+    document.getElementById('divAvancado').style.display = 'none';
+    document.getElementById('divPeriodoExplicito').style.display='none';
+    document.getElementById('divUsuario').style.display='none';
+    document.getElementById('txtProtocoloPesquisa').focus();
+    }
+
+    infraProcessarResize();
+    }
+
+    $( document ).ready(function() {
+        $("#selOrgaoPesquisa").multipleSelect({
+            filter: false,
+            minimumCountSelected: 1,
+            selectAll: true
+        });
+        tratarSelecaoOrgao();
+    });
+
+    function restringirOrgao(){
+        if (document.getElementById('chkSinRestringirOrgao').checked){
+            $("#selOrgaoPesquisa").multipleSelect('uncheckAll');
+            document.getElementById('chkSinRestringirOrgao').checked = true;
+            $("#selOrgaoPesquisa").multipleSelect('check', );
+        }
+    }
+
+    function obterOrgaosSelecionados() {
+        if ($("#selOrgaoPesquisa").length === 0) {
+            return null;
+        }
+        return $("#selOrgaoPesquisa").multipleSelect("getSelects");
+    }
+
+    function tratarSelecaoOrgao(){
+        $('#txtUnidade, #hdnIdUnidade').val('');
+    }
+
+
+//--><!]]>
+</script>
+</head>
+<body onload="inicializar();">
+<button onclick="infraMoverParaTopo()" id="btnInfraTopo" class="infraButton infraCorBarraSistema" style="display: none;"><img src="/infra_css/svg/topo.svg?2.29.0" title="Voltar ao Topo" alt="Voltar ao Topo" tabindex="32767"></button>
+<div id="divInfraAreaGlobal" class="vh-100 vw-100 d-flex flex-column m-0 border-0">
+
+      <nav id="navInfraBarraNavegacao" class="  navbar navbar-expand-md infraBarraNavegacao infraCorBarraSistema p-0">
+      
+        <div id="divInfraBarraSistema" class="flex-column w-100 h-100 infraBarraSistema">
+           <div id="divInfraBarraSistemaLinha"></div>
+           <h6 class="pl-3 mb-0 mx-0 d-none d-md-block infraCorBarraSuperior">AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA</h6>
+           <h6 class="pl-3 mb-0 mx-0 d-md-none infraCorBarraSuperior">ANEEL</h6>
+
+          <div id="divInfraBarraSistemaMovel" class="flex-row d-flex pb-0  pl-3 d-md-none media infraBarraSistemaMovel">
+            <div class="d-flex flex-grow-1 infraBarraSistemaMovelE">
+               
+               <div class="align-self-center mt-1">
+                   <span id="spnInfraIdentificacaoSistema"><img src="svg/sei_barra.svg?dd2e4b04470c0b6dd0141a463b757276" title="Sistema Eletrônico de Informações"><span class="infraTituloLogoSistema">Producao</span></span>
+               </div>
+            </div>
+            <div class="infraBarraSistemaMovelD d-flex flex-shrink-0">
+              
+              
+            </div>
+          </div>
+          
+          <div id="divInfraBarraSistemaPadrao" class="navbar p-0 infraCorBarraSistema  collapse navbar-collapse align-self-center infraBarraSistemaPadrao">
+            <div id="divInfraBarraSistemaPadraoE" class="nav-link p-0 pl-3 d-none d-md-flex infraBarraSistemaPadraoE">
+               
+              <div class="align-self-center"><img src="svg/sei_barra.svg?dd2e4b04470c0b6dd0141a463b757276" title="Sistema Eletrônico de Informações"><span class="infraTituloLogoSistema">Producao</span></div>
+            </div>
+            <div id="divInfraBarraSistemaPadraoD" class="navbar-nav  flex-grow-1 justify-content-end infraBarraSistemaPadraoD">
+                 
+            </div>
+          </div>
+        </div>
+      </nav>
+     <div id="divInfraAreaTela" style="min-height:0;" class="w-100  flex-grow-1 d-flex flex-row  divInfraAreaTela">
+<div id="divInfraAreaTelaD" class=" flex-grow-1 px-3" style="position: relative;">
+<div id="divInfraBarraLocalizacao" class="infraBarraLocalizacao" tabindex="450">Pesquisa Pública</div>
+    <form id="seiSearch" name="seiSearch" method="post" class="mb-5" action="md_pesq_processo_pesquisar.php?acao_externa=protocolo_pesquisar&amp;acao_origem_externa=protocolo_pesquisar&amp;id_orgao_acesso_externo=0">
+
+        <div class="row">
+            <div class="col-sm-12 col-md-9 col-lg-9 col-xl-6">
+                <div class="row" id="divGeral">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblProtocoloPesquisa" for="txtProtocoloPesquisa" accesskey="" class="infraLabelOpcional">Nº SEI<br>(protocolo Processo/Documento):</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <input type="text" id="txtProtocoloPesquisa" name="txtProtocoloPesquisa" class="infraText form-control" value="" tabindex="501">
+                    </div>
+                </div>
+                <div class="row" id="divAvancado">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblPalavrasPesquisa" for="q" accesskey="" class="infraLabelOpcional">Texto para Pesquisa:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <div class="input-group mb-0">
+                            <input type="text" id="q" name="q" class="infraText form-control" style="width: 85%" value="" tabindex="502">
+                            <a id="ancAjuda" href="md_pesq_ajuda_exibir_externo.php?acao_externa=pesquisa_publica_ajuda&amp;id_orgao_acesso_externo=0&amp;id_orgao_acesso_externo=0" target="janAjuda" title="Ajuda para Pesquisa" tabindex="503">
+                                <img src="/infra_css/svg/ajuda.svg" class="infraImgModulo">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblPesquisarEm" accesskey="" class="infraLabelObrigatorio">Pesquisar em:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <div class="infraCheckboxDiv"><input type="checkbox" id="chkSinProcessos" name="chkSinProcessos" value="P" class="infraCheckboxInput" checked="checked" tabindex="504"><label class="infraCheckboxLabel" for="chkSinProcessos"></label></div>
+							<label id="lblSinProcessos" for="chkSinProcessos" accesskey="" class="infraLabelCheckbox">Processos</label>
+                        <div class="infraCheckboxDiv"><input type="checkbox" id="chkSinDocumentosGerados" name="chkSinDocumentosGerados" value="G" class="infraCheckboxInput" tabindex="505"><label class="infraCheckboxLabel" for="chkSinDocumentosGerados"></label></div>
+							<label id="lblSinDocumentosGerados" for="chkSinDocumentosGerados" accesskey="" class="infraLabelCheckbox">Documentos Gerados</label>
+                        <div class="infraCheckboxDiv"><input type="checkbox" id="chkSinDocumentosRecebidos" name="chkSinDocumentosRecebidos" value="R" class="infraCheckboxInput" tabindex="506"><label class="infraCheckboxLabel" for="chkSinDocumentosRecebidos"></label></div>
+							<label id="lblSinDocumentosRecebidos" for="chkSinDocumentosRecebidos" accesskey="" class="infraLabelCheckbox">Documentos Externos</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblParticipante" for="txtParticipante" accesskey="" class="infraLabelOpcional">Interessado / Remetente:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <input type="text" id="txtParticipante" name="txtParticipante" class="infraText form-control infraAutoCompletar" value="" tabindex="507" autocomplete="off">
+						<input type="hidden" id="hdnIdParticipante" name="hdnIdParticipante" class="infraText" value="">
+                    </div>
+                </div>
+
+                
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblUnidade" for="txtUnidade" class="infraLabelOpcional">Unidade Geradora:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <input type="text" id="txtUnidade" name="txtUnidade" class="infraText form-control infraAutoCompletar" tabindex="508" value="" autocomplete="off">
+						<input type="hidden" id="hdnIdUnidade" name="hdnIdUnidade" class="infraText" value="">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblTipoProcedimentoPesquisa" for="selTipoProcedimentoPesquisa" accesskey="" class="infraLabelOpcional">Tipo do Processo:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <select id="selTipoProcedimentoPesquisa" name="selTipoProcedimentoPesquisa" class="infraSelect form-control" tabindex="509">
+                            <option value="">&nbsp;</option>
+<option value="100000647">Acordos e Convênios: Agências Estaduais</option>
+<option value="100000648">Acordos e Convênios: Outros Órgãos e Entidades</option>
+<option value="100000909">Análise: Declarações de Conflito de Interesse</option>
+<option value="100000908">Análise: Denúncias e Representações</option>
+<option value="100001165">Arrecadação: Cadastro de Inadimplentes</option>
+<option value="100000634">Arrecadação: Cobrança da inadimplência</option>
+<option value="100000640">Arrecadação: Coleta, Distribuição e Transferência da Receita</option>
+<option value="100000635">Arrecadação: Cumprimento de Decisão Judicial</option>
+<option value="100000636">Arrecadação: Encaminhamento para Dívida Ativa</option>
+<option value="100000637">Arrecadação: Normatização Interna</option>
+<option value="100000638">Arrecadação: Notificação/Comunicado</option>
+<option value="100000639">Arrecadação: Parcelamento Administrativo</option>
+<option value="100000641">Arrecadação: Regularização de Débitos</option>
+<option value="100000642">Arrecadação: Restituição ou Compensação</option>
+<option value="100000643">Arrecadação: Subsidiar Ação Judicial</option>
+<option value="100000852">Assessoramento Jurídico: Inscrição de Créditos em Dívida Ativa</option>
+<option value="100000853">Assessoramento Jurídico: MPE/MPFF, PE/PF, Defensoria Pública e Poder Judiciário</option>
+<option value="100000850">Assessoramento Jurídico: Processos Administrativos de Consumo, de Cobrança e Recuperação de Crédito</option>
+<option value="100000851">Assessoramento Jurídico: Processos Licitatórios</option>
+<option value="100000848">Assessoramento Jurídico: Representação Extrajudicial</option>
+<option value="100000849">Assessoramento Jurídico: Representação Judicial</option>
+<option value="100000437">Atendimento aos Órgãos de Controle: CGU</option>
+<option value="100000438">Atendimento aos Orgãos de Controle: TCU</option>
+<option value="100000440">Auditoria Interna: Administrativa, Financeira e Patrimonial</option>
+<option value="100000445">Auditoria Interna: Auditoria sob Demanda da Diretoria</option>
+<option value="100000441">Auditoria Interna: Lei Geral de Proteção de Dados Pessoais - LGPD</option>
+<option value="100000448">Auditoria Interna: Plano Anual de Auditoria Interna - PAINT</option>
+<option value="100000442">Auditoria Interna: Prestação de Contas Ordinária Anual - PCA</option>
+<option value="100000443">Auditoria Interna: Programa de Gestão e Melhoria da Qualidade-PGMQ</option>
+<option value="100000450">Auditoria Interna: Projeto Programado</option>
+<option value="100000449">Auditoria Interna: Projetos Especiais</option>
+<option value="100000439">Auditoria Interna: Recomendações e Determinações da Diretoria</option>
+<option value="100000910">Comissão de Ética: Apuração</option>
+<option value="100000907">Comissão de Ética: Consultas</option>
+<option value="100000632">Comunicação Social: Atendimento à Imprensa e Mídias Sociais pela Diretoria</option>
+<option value="100000633">Comunicação Social: Canais de Comunicação Interna</option>
+<option value="100000629">Comunicação Social: Comunicação Externa - Campanhas</option>
+<option value="100000630">Comunicação Social: Comunicação Externa - Educação</option>
+<option value="100000628">Comunicação Social: Gestão das Mídias Institucionais</option>
+<option value="100000627">Comunicação Social: Identidade Visual Institucional</option>
+<option value="100000631">Comunicação Social: Imagem institucional</option>
+<option value="100000906">Consultas: Conflito de Interesses</option>
+<option value="100000645">Contabilidade: Conformidade de Gestão</option>
+<option value="100000644">Contabilidade: Demonstrativos contábeis</option>
+<option value="100001166">Contabilidade: Diligências da Receita Federal</option>
+<option value="100000646">Contabilidade: DIRF</option>
+<option value="100000649">Contabilidade: Encerramento do Exercício</option>
+<option value="100000650">Contabilidade: Fechamento Contábil Estoque</option>
+<option value="100000651">Contabilidade: Fechamento Contábil Patrimonial</option>
+<option value="100000652">Contabilidade: Prestação de Contas</option>
+<option value="100000870">Correição: Banco de Sanção</option>
+<option value="100000871">Correição: Constituição de Comissão Permanente de Procedimentos Administrativo - CPPA</option>
+<option value="100000873">Correição: Juízo de Admissibilidade - JAD / Investigação Preliminar Sumária - IPS</option>
+<option value="100000872">Correição: Normatização e Orientação de Conduta Disciplinar</option>
+<option value="100000875">Correição: Processo Administrativo de Responsabilização - PAR</option>
+<option value="100000876">Correição: Processo Administrativo Disciplinar - PAD</option>
+<option value="100000877">Correição: Sindicância Acusatória - SINAC</option>
+<option value="100000878">Correição: Sindicância Investigativa - SINVE</option>
+<option value="100000879">Correição: Sindicância Patrimonial - SINPA</option>
+<option value="100000880">Correição: Termo de Ajuste de Conduta - TAC</option>
+<option value="100001069">Engajamento: Congresso de Inovação Tecnológica e Eficiência Energética no Setor Elétrico - CITEENEL</option>
+<option value="100001134">Engajamento: Iniciativas e Resultados de Inovação</option>
+<option value="100001070">Engajamento: Seminários e Wokshops de PDI e EE</option>
+<option value="100000860">Estrutura Organizacional: Cargos Comissionados</option>
+<option value="100000861">Estrutura Organizacional: Delegações de Competências da Diretoria</option>
+<option value="100000862">Estrutura Organizacional: Delegações Internas e Subdelegações de Competências</option>
+<option value="100000859">Estrutura Organizacional: Funcionamento Interno</option>
+<option value="100000653">Finanças: Execução Financeira</option>
+<option value="100000654">Finanças: Normatização Interna</option>
+<option value="100000655">Finanças: Reembolso/Ressarcimento</option>
+<option value="100000528">Fiscalização da Distribuição: Ação Fiscalizadora - Geração Distribuída</option>
+<option value="100000529">Fiscalização da Distribuição: Ação Fiscalizadora - Implantação de Empreendimentos</option>
+<option value="100000530">Fiscalização da Distribuição: Ação Fiscalizadora - Ligação com Obra</option>
+<option value="100000532">Fiscalização da Distribuição: Ação Fiscalizadora - Qualidade Comercial</option>
+<option value="100000533">Fiscalização da Distribuição: Ação Fiscalizadora - Qualidade Técnica</option>
+<option value="100000543">Fiscalização da Distribuição: Acompanhamento de Determinações e Não Conformidades</option>
+<option value="100000534">Fiscalização da Distribuição: Análise - Acompanhamento de Plano de Resultados</option>
+<option value="100000535">Fiscalização da Distribuição: Análise - Geração Distribuída</option>
+<option value="100000536">Fiscalização da Distribuição: Análise - Ligação com Obra</option>
+<option value="100000538">Fiscalização da Distribuição: Análise - Qualidade Comercial</option>
+<option value="100000539">Fiscalização da Distribuição: Análise - Qualidade Técnica</option>
+<option value="100000540">Fiscalização da Distribuição: Monitoramento</option>
+<option value="100000541">Fiscalização da Distribuição: Processo Administrativo Sancionador</option>
+<option value="100000542">Fiscalização da Distribuição: Processo Administrativo Sancionador - Agência Estadual</option>
+<option value="100000527">Fiscalização da Geração: Ação Fiscalizadora - Agentes Setoriais</option>
+<option value="100000524">Fiscalização da Geração: Ação Fiscalizadora - Implantação</option>
+<option value="100000525">Fiscalização da Geração: Ação Fiscalizadora - Operação e Manutenção</option>
+<option value="100000526">Fiscalização da Geração: Ação Fiscalizadora - Segurança de Barragem</option>
+<option value="100001133">Fiscalização da Geração: Ação Fiscalizadora - Sistemas Isolados</option>
+<option value="100000544">Fiscalização da Geração: Acompanhamento de Determinações e Não Conformidades</option>
+<option value="100000523">Fiscalização da Geração: Análise - Acompanhamento de Plano de Resultados</option>
+<option value="100000522">Fiscalização da Geração: Análise - Agentes setoriais</option>
+<option value="100000519">Fiscalização da Geração: Análise - Implantação</option>
+<option value="100000520">Fiscalização da Geração: Análise - Operação e Manutenção</option>
+<option value="100000521">Fiscalização da Geração: Análise - Segurança de Barragem</option>
+<option value="100000518">Fiscalização da Geração: Monitoramento</option>
+<option value="100000545">Fiscalização da Geração: Processo Administrativo Sancionador</option>
+<option value="100000546">Fiscalização da Geração: Processo Administrativo Sancionador - Agência Estadual</option>
+<option value="100000547">Fiscalização da Transmissão: Ação Fiscalizadora - Agentes Setoriais</option>
+<option value="100000548">Fiscalização da Transmissão: Ação Fiscalizadora - Implantação</option>
+<option value="100000549">Fiscalização da Transmissão: Ação Fiscalizadora - Operação e Manutenção</option>
+<option value="100000558">Fiscalização da Transmissão: Acompanhamento de Determinações e Não Conformidades</option>
+<option value="100000550">Fiscalização da Transmissão: Acompanhamento Diferenciado de Empreendimentos</option>
+<option value="100000551">Fiscalização da Transmissão: Análise - Acompanhamento de Plano de Resultados</option>
+<option value="100000552">Fiscalização da Transmissão: Análise - Agentes Setoriais</option>
+<option value="100001158">Fiscalização da Transmissão: Análise - Desligamentos Forçados</option>
+<option value="100000553">Fiscalização da Transmissão: Análise - Implantação</option>
+<option value="100000554">Fiscalização da Transmissão: Análise - Operação e Manutenção</option>
+<option value="100000555">Fiscalização da Transmissão: Monitoramento</option>
+<option value="100000556">Fiscalização da Transmissão: Processo Administrativo Sancionador</option>
+<option value="100000557">Fiscalização da Transmissão: Processo Administrativo Sancionador - Agência Estadual</option>
+<option value="100000953">Fiscalização Econômica e Financeira: Adimplência Obrigações Setoriais</option>
+<option value="100000954">Fiscalização Econômica e Financeira: Anuência Prévia - Atos Constitutivos</option>
+<option value="100001124">Fiscalização Econômica e Financeira: Anuência Prévia - Consultas</option>
+<option value="100000955">Fiscalização Econômica e Financeira: Anuência Prévia - Desvinculação de BUSA</option>
+<option value="100000956">Fiscalização Econômica e Financeira: Anuência Prévia - Importação e Exportação de Energia</option>
+<option value="100000957">Fiscalização Econômica e Financeira: Anuência Prévia - Operações com Bens</option>
+<option value="100000958">Fiscalização Econômica e Financeira: Anuência Prévia - Partes Relacionadas</option>
+<option value="100000959">Fiscalização Econômica e Financeira: Anuência Prévia - Transferência de Controle Societário</option>
+<option value="100000960">Fiscalização Econômica e Financeira: Aprovação do Orçamento do ONS</option>
+<option value="100000951">Fiscalização Econômica e Financeira: Aspectos Contábeis BUSA sob Gestão da ENBPAr</option>
+<option value="100000961">Fiscalização Econômica e Financeira: Aspectos Contábeis do AIS e da Base de Remuneração Regulatória</option>
+<option value="100000962">Fiscalização Econômica e Financeira: Atualização do MCPSE</option>
+<option value="100000980">Fiscalização Econômica e Financeira: Atualizações do MCPSE</option>
+<option value="100001176">Fiscalização Econômica e Financeira: CAFTs</option>
+<option value="100001125">Fiscalização Econômica e Financeira: Conformidade Regulatória</option>
+<option value="100001123">Fiscalização Econômica e Financeira: Conformidade Regulatória - Garantias</option>
+<option value="100000964">Fiscalização Econômica e Financeira: Custos Incorridos por Agentes Setoriais</option>
+<option value="100000965">Fiscalização Econômica e Financeira: CVA, Garantias Financeiras e UDEDOR e combustíveis</option>
+<option value="100000963">Fiscalização Econômica e Financeira: ENBPAR - ITAIPU, PROINFA, RGR, CDE-LPT e BUSA</option>
+<option value="100000968">Fiscalização Econômica e Financeira: Gestão da CCEE, CDE, CCC e RGR</option>
+<option value="100000969">Fiscalização Econômica e Financeira: Informações Contábeis BMP, RIT e PAC</option>
+<option value="100000970">Fiscalização Econômica e Financeira: Monitoramento da Comercialização</option>
+<option value="100000971">Fiscalização Econômica e Financeira: Monitoramento de Concorrência e Concentração Econômica</option>
+<option value="100000983">Fiscalização Econômica e Financeira: Monitoramento do Cadastro de Inadimplentes da Distribuição</option>
+<option value="100000978">Fiscalização Econômica e Financeira: Normatização</option>
+<option value="100000967">Fiscalização Econômica e Financeira: ONS - Execução Orçamentária</option>
+<option value="100000973">Fiscalização Econômica e Financeira: Pesquisa e Desenvolvimento e Pesquisa e Eficiência Energética</option>
+<option value="100000974">Fiscalização Econômica e Financeira: Pleitos Tributários</option>
+<option value="100000975">Fiscalização Econômica e Financeira: Processo Administrativo Sancionador</option>
+<option value="100000976">Fiscalização Econômica e Financeira: Processo Administrativo Sancionador - Agência Estadual</option>
+<option value="100000977">Fiscalização Econômica e Financeira: Reserva Global de Reversão - RGR</option>
+<option value="100000952">Fiscalização Econômica e Financeira: Sub-rogação de CCC</option>
+<option value="100000982">Fiscalização Econômica e Financeira: Sustentabilidade dos Outorgados de Serviço Público</option>
+<option value="100001132">Fiscalização&nbsp;da&nbsp;Distribuição: Análise -&nbsp;Atendimento&nbsp;Emergencial</option>
+<option value="100001131">Fiscalização&nbsp;da&nbsp;Distribuição: Análise -&nbsp;Continuidade&nbsp;do&nbsp;Fornecimento</option>
+<option value="100000984">Gestão da Informação: Cadastro Institucional da ANEEL</option>
+<option value="100001152">Gestão da Informação: Eliminação de Documentos</option>
+<option value="100001153">Gestão da Informação: Recolhimento de Documentos</option>
+<option value="100001115">Gestão da Informação: SEI - Cadastro de Usuário Externo</option>
+<option value="100000656">Gestão de Contrato: Acompanhamento da Execução</option>
+<option value="100000657">Gestão de Contrato: Aplicação de Sanção Contratual</option>
+<option value="100001146">Gestão de Contrato: Apuração de Responsabilidade Administrativa</option>
+<option value="100000658">Gestão de Contrato: Garantias</option>
+<option value="100000659">Gestão de Contrato: Outras Alterações Contratuais não Relacionadas</option>
+<option value="100000660">Gestão de Contrato: Pagamento Direto a Terceiros</option>
+<option value="100000661">Gestão de Contrato: Processo de Pagamento</option>
+<option value="100000662">Gestão de Contrato: Prorrogação Contratual</option>
+<option value="100000663">Gestão de Contrato: Reajuste ou Repactuação Contratual</option>
+<option value="100000664">Gestão de Contrato: Rescisão Contratual</option>
+<option value="100000665">Gestão de Contrato: Revisão Contratual</option>
+<option value="100000666">Gestão de Contrato: Supressão Contratual</option>
+<option value="100000864">Gestão de Processos: Estratégicos</option>
+<option value="100000863">Gestão de Processos: Organizacionais</option>
+<option value="100000866">Gestão de Riscos: Integridade</option>
+<option value="100000865">Gestão de Riscos: Processos Organizacionais</option>
+<option value="100001178">Gestão Documental: Normatização</option>
+<option value="100000905">Gestão Estratégica de TI: Comissão de Gestão da Informação (CGI)</option>
+<option value="100000904">Gestão Estratégica de TI: Planejamento</option>
+<option value="100000856">Gestão Estratégica: Agenda Regulatória</option>
+<option value="100000855">Gestão Estratégica: Plano de Gestão Anual</option>
+<option value="100000854">Gestão Estratégica: Plano Estratégico</option>
+<option value="100001130">Gestão Interna: Planejamento e Organização</option>
+<option value="100001071">Gestão Tarifária: Distribuição - Análise de Dados do Cadastro Nacional da Distribuição - CND</option>
+<option value="100001072">Gestão Tarifária: Distribuição - Cooperativas de Eletrificação Rural</option>
+<option value="100001073">Gestão Tarifária: Distribuição - Reajuste Tarifário Anual - RTA</option>
+<option value="100001074">Gestão Tarifária: Distribuição - Revisão Tarifária Extraordinária - RTE</option>
+<option value="100001075">Gestão Tarifária: Distribuição - Revisão Tarifária Periódica - RTP</option>
+<option value="100001076">Gestão Tarifária: Distribuição - Subvenção para Baixa Densidade de Carga</option>
+<option value="100001077">Gestão Tarifária: Encargo setorial - Aprovação do Orçamento Anual da CDE e das Quotas Anuais</option>
+<option value="100001078">Gestão Tarifária: Encargo setorial - Cálculo da TFSEE</option>
+<option value="100001079">Gestão Tarifária: Encargo setorial - Cálculo das Quotas de Custeio do PROINFA</option>
+<option value="100001080">Gestão Tarifária: Encargo Setorial - Cálculo de Custos de ESS e EER</option>
+<option value="100001081">Gestão Tarifária: Encargo Setorial - Custo Médio da Energia e Potência Comercializadas no ACRméd</option>
+<option value="100001082">Gestão Tarifária: Encargo setorial - Definição das Bandeiras Tarifárias</option>
+<option value="100001083">Gestão Tarifária: Encargo Setorial - Estabelecimento da TAR e PMEH</option>
+<option value="100001084">Gestão Tarifária: Encargo Setorial - Homologação de CAFTs da CCEE</option>
+<option value="100001085">Gestão Tarifária: Encargo Setorial - Homologação do Fator de Corte da CCC</option>
+<option value="100001086">Gestão Tarifária: Geração - Cotas-Parte de Angra I e II e Itapu</option>
+<option value="100001087">Gestão Tarifária: Geração - Estabelecimento de RAG</option>
+<option value="100001088">Gestão Tarifária: Geração - Estabelecimento de Tarifas Específicas e Limites do PLD</option>
+<option value="100001089">Gestão Tarifária: Geração - Tarifa Bônus de Itaipu e Valores de Repasse</option>
+<option value="100001090">Gestão Tarifária: Geração - Tarifa e da Receita de Venda de Angra I e II</option>
+<option value="100001092">Gestão Tarifária: Transmissão - Estabelecimento Anual dos Encargos de ICG e IEG</option>
+<option value="100001094">Gestão Tarifária: Transmissão - Reajuste Anual da Receita Anual Permitida - RAP</option>
+<option value="100001099">Gestão Tarifária: Transmissão - Regulamentação da TUST</option>
+<option value="100001100">Gestão Tarifária: Transmissão - Revisão Periódica da RAP de Transmissoras</option>
+<option value="100001091">Gestão Tarifária:&nbsp; Transmissão - Estabelecimento Anual da TUST, Tarifa Transporte de Itaipu e TUII</option>
+<option value="100001159">Governança de Dados Pessoais: Compartilhamento de Dados</option>
+<option value="100001179">Governança de Dados Pessoais: Gestão de Risco à Proteção de Dados Pessoais</option>
+<option value="100001160">Governança de Dados Pessoais: Incidente de Segurança</option>
+<option value="100001161">Governança de Dados Pessoais: Normatização</option>
+<option value="100000884">Governança de Dados: Ciclo de Vida</option>
+<option value="100000882">Governança de Dados: Curadorias de Dados</option>
+<option value="100000885">Governança de Dados: Dados Abertos</option>
+<option value="100000881">Governança de Dados: Engajamento Institucional</option>
+<option value="100000883">Governança de Dados: Normatização</option>
+<option value="100000667">Infraestrutura: Abastecimento de Água e Esgoto</option>
+<option value="100000668">Infraestrutura: Apoio de Engenharia Civil</option>
+<option value="100000669">Infraestrutura: Condomínio</option>
+<option value="100000670">Infraestrutura: Fornecimento de Energia Elétrica</option>
+<option value="100000869">Integridade: Denúncias de Colaboradores</option>
+<option value="100000874">Integridade: Sistema de Integridade da ANEEL</option>
+<option value="100000431">Leilão de Distribuição: Aplicação de Penalidade</option>
+<option value="100000434">Leilão de Distribuição: Concessões</option>
+<option value="100000427">Leilão de Geração: Aplicação de Penalidade</option>
+<option value="100000435">Leilão de Geração: Concessões</option>
+<option value="100000428">Leilão de Geração: Energia Existente</option>
+<option value="100000429">Leilão de Geração: Energia Nova</option>
+<option value="100000430">Leilão de Geração: Reserva de Capacidade</option>
+<option value="100001116">Leilão de Geração: Sistemas Isolados</option>
+<option value="100000432">Leilão de Transmissão: Aplicação de Penalidade</option>
+<option value="100000433">Leilão de Transmissão: Concessões</option>
+<option value="100000671">Licitação: Adesão à Ata de RP - Não Participante</option>
+<option value="100000672">Licitação: Adesão à Ata de RP - Participante</option>
+<option value="100000673">Licitação: Aplicação de Sanção Decorrente de Procedimentos Licitatório</option>
+<option value="100001147">Licitação: Apuração de Responsabilidade Administrativa</option>
+<option value="100000674">Licitação: Concorrência</option>
+<option value="100000675">Licitação: Concorrência - Registro de Preço</option>
+<option value="100000676">Licitação: Concurso</option>
+<option value="100000677">Licitação: Consulta</option>
+<option value="100000678">Licitação: Convite</option>
+<option value="100000679">Licitação: Credenciamento</option>
+<option value="100000680">Licitação: Dispensa</option>
+<option value="100000681">Licitação: Inexigibilidade</option>
+<option value="100000682">Licitação: Leilão</option>
+<option value="100000683">Licitação: Plano de Aquisições</option>
+<option value="100000684">Licitação: Pregão Eletrônico</option>
+<option value="100000685">Licitação: Pregão Eletrônico - Registro de Preço</option>
+<option value="100000686">Licitação: Pregão Presencial</option>
+<option value="100000687">Licitação: Regime Diferenciado de Contratações - RDC</option>
+<option value="100000688">Licitação: Tomada de Preços</option>
+<option value="100000689">Material: Desfazimento de Material de Consumo</option>
+<option value="100000690">Material: Desfazimento de Material Permanente</option>
+<option value="100000691">Material: Extravio de Material Permanente</option>
+<option value="100000692">Material: Inventário de Material de Consumo</option>
+<option value="100000693">Material: Inventário de Material Permanente</option>
+<option value="100000694">Material: Movimentação de Material de Consumo</option>
+<option value="100000695">Material: Movimentação de Material Permanente</option>
+<option value="100000857">Modelos de Gestão: Avaliações Institucionais</option>
+<option value="100000858">Modelos de Gestão: Revisão do Modelo de Gestão</option>
+<option value="100000886">Operação de TI: Atendimento aos Usuários</option>
+<option value="100000889">Operação de TI: Data Center</option>
+<option value="100000888">Operação de TI: Hardware e Software</option>
+<option value="100000890">Operação de TI: Recursos Corporativos</option>
+<option value="100000887">Operação de TI: Reprografia e Impressão</option>
+<option value="100000891">Operação de TI: Soluções Estruturantes</option>
+<option value="100000696">Orçamento: Acompanhamento de Despesa Mensal</option>
+<option value="100000697">Orçamento: Contingenciamento</option>
+<option value="100000698">Orçamento: Créditos Adicionais</option>
+<option value="100000699">Orçamento: Descentralização de Créditos</option>
+<option value="100000700">Orçamento: Programação Orçamentária</option>
+<option value="100000701">Orçamento: Suprimento de Fundos - Concessão e Prestação de Contas</option>
+<option value="100001017">Outorga de Comercialização: Anuência Prévia para Alteração de Controle Societário</option>
+<option value="100000559">Outorga de Comercialização: Autorização</option>
+<option value="100000560">Outorga de Distribuição: Ampliações nos Sistemas Isolados</option>
+<option value="100000561">Outorga de Distribuição: Autorização para Estudos Geológicos e Topográficos</option>
+<option value="100000562">Outorga de Distribuição: Compartilhamento de Infraestrutura</option>
+<option value="100000563">Outorga de Distribuição: Cooperativas de Eletrificação Rural</option>
+<option value="100001117">Outorga de Distribuição: Declaração de Utilidade&nbsp; Pública - DUP</option>
+<option value="100000564">Outorga de Distribuição: Gestão Estratégica de Outorgas</option>
+<option value="100000565">Outorga de Distribuição: Regularização de Redes Particulares</option>
+<option value="100000566">Outorga de Distribuição: Renovações, Prorrogações e Alterações da Outorga</option>
+<option value="100000599">Outorga de Geração:  UBP - Uso de Bem Público</option>
+<option value="100000567">Outorga de Geração: Alteração de Cronograma e/ou Excludente de Responsabilidade</option>
+<option value="100000568">Outorga de Geração: Cálculo e Revisão de Garantia Física</option>
+<option value="100001172">Outorga de Geração: CFURH - Cálculo de Coeficiente</option>
+<option value="100000577">Outorga de Geração: CFURH - Recurso e Royalties de Itaipu</option>
+<option value="100001119">Outorga de Geração: Concessão</option>
+<option value="100001175">Outorga de Geração: Concessão - Alteração de Cronograma</option>
+<option value="100000570">Outorga de Geração: Concessão - Extinção</option>
+<option value="100000593">Outorga de Geração: Concessão - Privatização</option>
+<option value="100000595">Outorga de Geração: Concessão - Prorrogação</option>
+<option value="100001174">Outorga de Geração: Concessão - Recomposição do Prazo</option>
+<option value="100001173">Outorga de Geração: Concessão - Transferência de Titularidade</option>
+<option value="100000569">Outorga de Geração: Declaração de Utilidade Pública -  DUP</option>
+<option value="100000571">Outorga de Geração: Gestão de Garantias Financeiras</option>
+<option value="100000572">Outorga de Geração: Gestão Estratégica de Outorgas</option>
+<option value="100000573">Outorga de Geração: Hídrica - Alteração de Características Técnicas</option>
+<option value="100000574">Outorga de Geração: Hídrica - Autorização</option>
+<option value="100000575">Outorga de Geração: Hídrica - Avaliação de Estudos de Inventário Hidrelétrico</option>
+<option value="100000576">Outorga de Geração: Hídrica - Prorrogação de Autorizações</option>
+<option value="100000578">Outorga de Geração: Hídrica - Registro de Adequabilidade de EVTE - DRS-EVTE</option>
+<option value="100000579">Outorga de Geração: Hídrica - Registro de Adequabilidade de Sumário Executivo - DRS-PCH</option>
+<option value="100000580">Outorga de Geração: Hídrica - Registro de Apto à Licitação - DRA-EVTE</option>
+<option value="100000581">Outorga de Geração: Hídrica - Registro de Capacidade Reduzida</option>
+<option value="100000600">Outorga de Geração: Hídrica - Registro de Compatibilidade do Projeto Básico ao Contrato de Concessão</option>
+<option value="100000582">Outorga de Geração: Hídrica - Registro de Intenção de EVTE - DRI-EVTE</option>
+<option value="100000583">Outorga de Geração: Hídrica - Registro de Intenção de Outorga - DRI-PCH</option>
+<option value="100000584">Outorga de Geração: Hídrica - Registro para Elaboração de Estudos de Inventário Hidrelétrico</option>
+<option value="100000585">Outorga de Geração: Hídrica - Revogação de Autorizações</option>
+<option value="100000586">Outorga de Geração: Não Hídrica - Alteração de Características Técnicas</option>
+<option value="100000587">Outorga de Geração: Não Hídrica - Autorização</option>
+<option value="100000588">Outorga de Geração: Não Hídrica - Cogeração Qualificada</option>
+<option value="100000589">Outorga de Geração: Não Hídrica - Prorrogação de Autorizações</option>
+<option value="100000590">Outorga de Geração: Não Hídrica - Registro de Capacidade Reduzida</option>
+<option value="100000591">Outorga de Geração: Não Hídrica - Registro de Requerimento de Outorga - DRO</option>
+<option value="100000592">Outorga de Geração: Não Hídrica - Revogação de Autorizações</option>
+<option value="100000594">Outorga de Geração: Projetos de Investimento Prioritários</option>
+<option value="100000596">Outorga de Geração: Recomposição do Prazo de Outorga</option>
+<option value="100000597">Outorga de Geração: Regime Especial de Incentivos para Desenvolvimento da Infraestrutura - REIDI</option>
+<option value="100000598">Outorga de Geração: Transferência de Titularidade</option>
+<option value="100000601">Outorga de Transmissão: Alterações/Adequações nos Contratos de Concessão</option>
+<option value="100001021">Outorga de Transmissão: Atualização dos Valores dos R2, R3, R4 e R5</option>
+<option value="100000602">Outorga de Transmissão: Autorização para Estudos Geológicos e Topográficos</option>
+<option value="100000603">Outorga de Transmissão: Autorizações de Reforços e Melhorias</option>
+<option value="100000604">Outorga de Transmissão: Avaliação de Conformidade do Projeto Básico</option>
+<option value="100001020">Outorga de Transmissão: Compartilhamento de Infraestrutura</option>
+<option value="100000605">Outorga de Transmissão: Declaração de Utilidade Pública - DUP</option>
+<option value="100001108">Outorga de Transmissão: Demais Pleitos sobre Empreendimentos em Implantação</option>
+<option value="100000608">Outorga de Transmissão: Estabelecimento de Receita Anual Permitida - RAP</option>
+<option value="100001018">Outorga de Transmissão: Gestão de Garantias Financeiras</option>
+<option value="100001019">Outorga de Transmissão: Pleitos de Excludente de Responsabilidade dos Contratos de Concessão</option>
+<option value="100001118">Outorga de Transmissão: Regime Especial de Incentivos para o Desenvolvimento da Infraestrutura-REIDI</option>
+<option value="100000614">Ouvidoria da Mulher: Equidade de Gênero, Participação e Combate à Violência</option>
+<option value="100000613">Ouvidoria da Mulher: Manifestações Relacionadas à Violência</option>
+<option value="100000940">Ouvidoria Setorial: Central de Atendimento da Aneel</option>
+<option value="100000938">Ouvidoria Setorial: Condições Gerais de Fornecimento</option>
+<option value="100000936">Ouvidoria Setorial: Demandas dos Consumidores</option>
+<option value="100000945">Ouvidoria Setorial: DER e FER e Limites de Tipicidade</option>
+<option value="100000946">Ouvidoria Setorial: Indicadores das Distribuidoras de Energia Elétrica</option>
+<option value="100000948">Ouvidoria Setorial: Indicadores de Atendimento das Distribuidoras no Consumidor.gov</option>
+<option value="100001026">Ouvidoria Setorial: Mediação Administrativa Setorial</option>
+<option value="100000949">Ouvidoria Setorial: Melhorias na Prestação dos Serviços Propostas por Agências Conveniadas</option>
+<option value="100000942">Ouvidoria Setorial: Premiação das Ouvidorias das Distribuidoras</option>
+<option value="100000937">Ouvidoria Setorial: Qualidade do Atendimento</option>
+<option value="100001028">Ouvidoria Setorial: Satisfação do Consumidor com a CTA da ANEEL</option>
+<option value="100000947">Ouvidoria Setorial: Subsídio à Regulação e à Fiscalização</option>
+<option value="100000609">Ouvidoria: Carta de Serviços</option>
+<option value="100000610">Ouvidoria: Conselho de Usuários</option>
+<option value="100001156">Ouvidoria: Demandas Internas</option>
+<option value="100001154">Ouvidoria: e- Agendas</option>
+<option value="100000611">Ouvidoria: Lei de Acesso à Informação - LAI</option>
+<option value="100000612">Ouvidoria: Manifestações contra a Atuação da ANEEL</option>
+<option value="100000933">Participação Pública: Audiência Pública</option>
+<option value="100000934">Participação Pública: Consulta Pública</option>
+<option value="100000935">Participação Pública: Relacionamento com Conselhos de Consumidores</option>
+<option value="100001112">Participação Pública: Tomada de Subsídios</option>
+<option value="100001163">Pedido de Medida Cautelar</option>
+<option value="100000944">Pesquisa de Satisfação: Iasc e outras Pesquisas de Opinião</option>
+<option value="100000722">Pessoal (Afastamento): Atividade Desportiva</option>
+<option value="100000802">Pessoal (Afastamento): Cônjuge</option>
+<option value="100000723">Pessoal (Afastamento): Curso de Formação</option>
+<option value="100000724">Pessoal (Afastamento): Depor</option>
+<option value="100001167">Pessoal (Afastamento): Estudo ou Missão no Exterior</option>
+<option value="100000725">Pessoal (Afastamento): Mandato Eletivo</option>
+<option value="100000726">Pessoal (Afastamento): Pós-Graduação</option>
+<option value="100000727">Pessoal (Afastamento): Serviço Eleitoral (TRE)</option>
+<option value="100000728">Pessoal (Afastamento): Servir como Jurado</option>
+<option value="100000729">Pessoal (Afastamento): Servir em Organismo Internacional</option>
+<option value="100000736">Pessoal (Cadastro): Assentamento Funcional do Servidor</option>
+<option value="100000757">Pessoal (Cadastro): Coleta de Imagem de Assinatura</option>
+<option value="100001145">Pessoal (Cadastro): Crachá/Identidade Funcional</option>
+<option value="100000771">Pessoal (Cadastro): Emissão de Certidões e Declarações</option>
+<option value="100000772">Pessoal (Cadastro): Emissão de Procuração</option>
+<option value="100001168">Pessoal (Cadastro): Exercício descentralizado na ANEEL</option>
+<option value="100000776">Pessoal (Cadastro): Exoneração de Cargo Efetivo</option>
+<option value="100000777">Pessoal (Cadastro): Falecimento de Servidor</option>
+<option value="100000778">Pessoal (Cadastro): Férias - Alteração</option>
+<option value="100000779">Pessoal (Cadastro): Férias - Interrupção</option>
+<option value="100000780">Pessoal (Cadastro): Férias - Solicitação</option>
+<option value="100000808">Pessoal (Cadastro): Movimento Reivindicatório</option>
+<option value="100000810">Pessoal (Cadastro): Nomeação/Exoneração de Cargo Comissionado e Designação/Dispensa de Substituto</option>
+<option value="100000828">Pessoal (Cadastro): Saúde - Atestado de Comparecimento</option>
+<option value="100000826">Pessoal (Cadastro): Vacância do Cargo Efetivo</option>
+<option value="100000839">Pessoal (Capacitação): Ações de Capacitação no Brasil</option>
+<option value="100000840">Pessoal (Capacitação): Ações de Capacitação no Exterior</option>
+<option value="100000836">Pessoal (Capacitação): Ações de Desenvolvimento Gerencial</option>
+<option value="100000841">Pessoal (Capacitação): Necessidades de Capacitação</option>
+<option value="100000837">Pessoal (Capacitação): Política de Capacitação da Aneel</option>
+<option value="100000838">Pessoal (Capacitação): Programa de Incentivo Educacional</option>
+<option value="100000844">Pessoal (Capacitação): Programas de Pós-Graduação - Gestão</option>
+<option value="100000843">Pessoal (Capacitação): Programas de Pós-Graduação - Licenças</option>
+<option value="100001155">Pessoal (Capacitação): Registro de Capacitação</option>
+<option value="100000737">Pessoal (Concessões): Ausência em Razão de Casamento</option>
+<option value="100000738">Pessoal (Concessões): Ausência para Alistamento Eleitoral</option>
+<option value="100000739">Pessoal (Concessões): Ausência para Doação de Sangue</option>
+<option value="100000740">Pessoal (Concessões): Ausência por Falecimento de Familiar</option>
+<option value="100000758">Pessoal (Concurso Público): Exames Admissionais</option>
+<option value="100000759">Pessoal (Concurso Público): Organização</option>
+<option value="100000760">Pessoal (Concurso Público): Provas e Títulos</option>
+<option value="100000714">Pessoal (Desempenho): Acompanhamento das Atividades</option>
+<option value="100000750">Pessoal (Desempenho): Avaliação de Desempenho Individual</option>
+<option value="100000751">Pessoal (Desempenho): Avaliação de Desempenho Institucional</option>
+<option value="100000752">Pessoal (Desempenho): Avaliação de Estágio Probatório</option>
+<option value="100000825">Pessoal (Desempenho): Programa de Gestão - PGD</option>
+<option value="100001157">Pessoal (Desempenho): Progressão e Promoção&nbsp;</option>
+<option value="100000816">Pessoal (Disciplinar): Penalidade Advertência</option>
+<option value="100000818">Pessoal (Disciplinar): Penalidade Demissão de Cargo Efetivo</option>
+<option value="100000819">Pessoal (Disciplinar): Penalidade Destituição Cargo em Comissão</option>
+<option value="100000820">Pessoal (Disciplinar): Penalidade Disponibilidade</option>
+<option value="100000821">Pessoal (Disciplinar): Penalidade Suspensão</option>
+<option value="100000827">Pessoal (Disciplinar): Ressarcimento ao Erário</option>
+<option value="100001127">Pessoal (Estágio): Contratação de Estagiário</option>
+<option value="100000774">Pessoal (Estágio): Dossiê do Estagiário</option>
+<option value="100000775">Pessoal (Estágio): Planejamento/Organização Geral</option>
+<option value="100001128">Pessoal (Estágio): Solicitação de Recesso de Estagiário</option>
+<option value="100000824">Pessoal (Força de Trabalho): Comissão, Comitê e Grupo de Trabalho</option>
+<option value="100000832">Pessoal (Força de Trabalho): Dimensionamento da Força de Trabalho</option>
+<option value="100000833">Pessoal (Força de Trabalho): Diversidade e Inclusão</option>
+<option value="100000823">Pessoal (Força de Trabalho): Planejamento da Força de Trabalho</option>
+<option value="100000835">Pessoal (Força de Trabalho): Sistema de Recursos Humanos</option>
+<option value="100000834">Pessoal (Força de Trabalho): Terceirização de Mão de Obra Especializada</option>
+<option value="100000764">Pessoal (Gestão funcional): Delegação de Competência</option>
+<option value="100000811">Pessoal (Gestão funcional): Normatização Interna</option>
+<option value="100000813">Pessoal (Gestão funcional): Orientações e Diretrizes Gerais</option>
+<option value="100000831">Pessoal (Gestão funcional): Sistemas Estruturantes do Governo e da SGP</option>
+<option value="100000817">Pessoal (Integridade): Penalidade Cassação de Aposentadoria</option>
+<option value="100000847">Pessoal (Integridade): Programa de Integridade</option>
+<option value="100000761">Pessoal (Jornada de trabalho): Controle de Frequência/Abono de Falta</option>
+<option value="100000762">Pessoal (Jornada de trabalho): Controle de Frequência/Cumprir Hora Extra</option>
+<option value="100000763">Pessoal (Jornada de trabalho): Controle de Frequência/Folha de Ponto</option>
+<option value="100000786">Pessoal (Jornada de trabalho): Horário de Expediente - Definição</option>
+<option value="100000787">Pessoal (Jornada de trabalho): Horário de Expediente - Escala de Plantão</option>
+<option value="100000788">Pessoal (Jornada de trabalho): Horário Especial - Familiar Deficiente</option>
+<option value="100000789">Pessoal (Jornada de trabalho): Horário Especial - Instrutor de Curso</option>
+<option value="100000790">Pessoal (Jornada de trabalho): Horário Especial - Servidor Deficiente</option>
+<option value="100000791">Pessoal (Jornada de trabalho): Horário Especial - Servidor Estudante</option>
+<option value="100000806">Pessoal (Licença): Aborto/Natimorto</option>
+<option value="100000801">Pessoal (Licença): Acidente em Serviço</option>
+<option value="100000795">Pessoal (Licença): Atividade Política</option>
+<option value="100000842">Pessoal (Licença): Capacitação</option>
+<option value="100000803">Pessoal (Licença): Doença em Pessoa da Família</option>
+<option value="100000804">Pessoal (Licença): Doença Profissional</option>
+<option value="100000793">Pessoal (Licença): Licença Adotante</option>
+<option value="100000794">Pessoal (Licença): Licença Gestante</option>
+<option value="100000796">Pessoal (Licença): Mandato Classista</option>
+<option value="100000800">Pessoal (Licença): Paternidade</option>
+<option value="100000805">Pessoal (Licença): Prêmio por Assiduidade</option>
+<option value="100000797">Pessoal (Licença): Serviço Militar</option>
+<option value="100000798">Pessoal (Licença): Tratamento da Própria Saúde</option>
+<option value="100000799">Pessoal (Licença): Tratar de Interesses Particulares</option>
+<option value="100000755">Pessoal (Movimentações): Cessão de Servidor para outro Órgão</option>
+<option value="100000807">Pessoal (Movimentações): Movimentação de Servidor Externo para a Aneel</option>
+<option value="100001121">Pessoal (Movimentações): Movimentação Interna</option>
+<option value="100001120">Pessoal (movimentações): Requisição de Servidor para Outro Órgão</option>
+<option value="100000711">Pessoal (Pagamento e aposentadoria): Abono Permanência - Concessão</option>
+<option value="100000712">Pessoal (Pagamento e aposentadoria): Abono Permanência - Revisão</option>
+<option value="100000715">Pessoal (Pagamento e aposentadoria): Adicional de Férias (1/3 constitucional)</option>
+<option value="100000716">Pessoal (Pagamento e aposentadoria): Adicional de Insalubridade</option>
+<option value="100000717">Pessoal (Pagamento e aposentadoria): Adicional de Periculosidade</option>
+<option value="100000718">Pessoal (Pagamento e aposentadoria): Adicional Noturno</option>
+<option value="100000719">Pessoal (Pagamento e aposentadoria): Adicional por Atividade Penosa</option>
+<option value="100000720">Pessoal (Pagamento e aposentadoria): Adicional por Serviço Extraordinário</option>
+<option value="100000721">Pessoal (Pagamento e aposentadoria): Adicional por Tempo de Serviço</option>
+<option value="100000730">Pessoal (Pagamento e aposentadoria): Ajuda de Custo com Mudança de Domicílio</option>
+<option value="100000731">Pessoal (Pagamento e aposentadoria): Aposentadoria - Concessão</option>
+<option value="100000732">Pessoal (Pagamento e aposentadoria): Aposentadoria - Contagem Tempo de Serviço</option>
+<option value="100000733">Pessoal (Pagamento e aposentadoria): Aposentadoria - Pensão Temporária</option>
+<option value="100000734">Pessoal (Pagamento e aposentadoria): Aposentadoria - Pensão Vitalícia</option>
+<option value="100000735">Pessoal (Pagamento e aposentadoria): Aposentadoria - Revisão</option>
+<option value="100000741">Pessoal (Pagamento e aposentadoria): Auxílio Acidente</option>
+<option value="100000742">Pessoal (Pagamento e aposentadoria): Auxílio Alimentação/Refeição</option>
+<option value="100000743">Pessoal (Pagamento e aposentadoria): Auxílio Assistência Pré-Escolar/Creche</option>
+<option value="100000744">Pessoal (Pagamento e aposentadoria): Auxílio Doença</option>
+<option value="100000745">Pessoal (Pagamento e aposentadoria): Auxílio Funeral</option>
+<option value="100000746">Pessoal (Pagamento e aposentadoria): Auxílio Moradia</option>
+<option value="100000747">Pessoal (Pagamento e aposentadoria): Auxílio Natalidade</option>
+<option value="100000748">Pessoal (Pagamento e aposentadoria): Auxílio Reclusão</option>
+<option value="100000749">Pessoal (Pagamento e aposentadoria): Auxílio-Transporte</option>
+<option value="100000753">Pessoal (Pagamento e aposentadoria): Averbação de Tempo de Serviço</option>
+<option value="100001143">Pessoal (Pagamento e Aposentadoria): Bolsa Curso de Formação</option>
+<option value="100000754">Pessoal (Pagamento e aposentadoria): Cadastro de Dependente no Imposto de Renda</option>
+<option value="100000765">Pessoal (Pagamento e aposentadoria): Desconto da Contribuição para o INSS</option>
+<option value="100000766">Pessoal (Pagamento e aposentadoria): Desconto de Contribuição Associativa</option>
+<option value="100000767">Pessoal (Pagamento e aposentadoria): Desconto de Contribuição Sindical</option>
+<option value="100000768">Pessoal (Pagamento e aposentadoria): Desconto de Empréstimo Consignado</option>
+<option value="100000769">Pessoal (Pagamento e aposentadoria): Desconto de Pensão Alimentícia</option>
+<option value="100000770">Pessoal (Pagamento e aposentadoria): Desconto do IRPF Retido na Fonte</option>
+<option value="100000773">Pessoal (Pagamento e aposentadoria): Encargo Patronal - Contribuição para INSS</option>
+<option value="100000781">Pessoal (Pagamento e aposentadoria): Ficha Financeira</option>
+<option value="100000782">Pessoal (Pagamento e aposentadoria): Folha de Pagamento</option>
+<option value="100000783">Pessoal (Pagamento e aposentadoria): Gratificação de Desempenho</option>
+<option value="100000784">Pessoal (Pagamento e aposentadoria): Gratificação Natalina (Décimo Terceiro)</option>
+<option value="100000785">Pessoal (Pagamento e aposentadoria): Gratificação por Encargo - Curso/Concurso</option>
+<option value="100000792">Pessoal (Pagamento e aposentadoria): Indenização de Transporte (meio próprio)</option>
+<option value="100000809">Pessoal (Pagamento e aposentadoria): Negociação Sindical e Acordo Coletivo</option>
+<option value="100000812">Pessoal (Pagamento e aposentadoria): Ocupação de Imóvel Funcional</option>
+<option value="100000814">Pessoal (Pagamento e aposentadoria): Pagamento de Provento</option>
+<option value="100000815">Pessoal (Pagamento e aposentadoria): Pagamento de Remuneração</option>
+<option value="100000822">Pessoal (Pagamento e aposentadoria): Pensão por Morte de Servidor</option>
+<option value="100001169">Pessoal (Pagamento e Aposentadoria): Resíduos Remuneratórios</option>
+<option value="100000829">Pessoal (Pagamento e aposentadoria): Saúde - Pagamento de Auxílio-Saúde</option>
+<option value="100000756">Pessoal (Saúde e Bem-Estar): CIPA</option>
+<option value="100000846">Pessoal (Saúde e Bem-Estar): Clima Organizacional</option>
+<option value="100000845">Pessoal (Saúde e Bem-Estar): Qualidade de Vida no Trabalho (Ambulatório, Exame Médico Periódico)</option>
+<option value="100000830">Pessoal (Saúde e Bem-Estar): Saúde - Plano de Saúde</option>
+<option value="100001129">Pessoal: Boletim Administrativo</option>
+<option value="100000892">Planejamento e Organização de TI: Arquitetura de Dados e Soluções Corporativas</option>
+<option value="100000893">Planejamento e Organização de TI: Comunicações Institucionais</option>
+<option value="100000894">Planejamento e Organização de TI: Gestão de Dados e Padrões de Desenvolvimento</option>
+<option value="100000895">Planejamento e Organização de TI: Orçamento</option>
+<option value="100000896">Planejamento e Organização de TI: Portfólio de Projetos</option>
+<option value="100000897">Planejamento e Organização de TI: Relações Interinstitucionais</option>
+<option value="100001109">PROCESSO DE TESTE</option>
+<option value="100001148">Processo Decisório: Pedido de Atribuição de Efeito Suspensivo pelo Diretor-Geral</option>
+<option value="100001102">Processo Decisório: Pedido de Efeito Suspensivo do Pedido de Impugnação em Face à Decisão da CCEE</option>
+<option value="100001150">Processo Decisório: Pedido de Medida Cautelar</option>
+<option value="100001103">Processo Decisório: Recurso Administrativo em Face de Decisão de Agência Conveniada</option>
+<option value="100001106">Processo Decisório: Reuniões Deliberativas da Diretoria</option>
+<option value="100001111">Processo Externo - Encerrado por não Endereçamento à ANEEL</option>
+<option value="100001110">Processo Externo - Encerrado por Solicitação do Interessado</option>
+<option value="100000436">Processo Externo - Pendente de Classificação pela Unidade Destinatária</option>
+<option value="100001151">Processo Externo (Tramita) - Pendente de Classificação pela Unidade Destinatária</option>
+<option value="100001022">Processo Migrado - Pendente de Classificação pela Unidade Gestora</option>
+<option value="100001101">Processo Sigiloso TEste</option>
+<option value="100001056">Programa de Eficiência Energética: Avaliação do Plano de Gestão</option>
+<option value="100001059">Programa de Eficiência Energética: Avaliação Final de Projeto de EE</option>
+<option value="100001055">Programa de Eficiência Energética: Avaliação Inicial de Projeto de EE</option>
+<option value="100001060">Programa de Eficiência Energética: Chamada Pública de Projetos (CPPs)</option>
+<option value="100001064">Programa de Eficiência Energética: Chamadas de Projetos Prioritários</option>
+<option value="100001063">Programa de Eficiência Energética: Movimentação Financeira das Contas do PEE</option>
+<option value="100001062">Programa de Eficiência Energética: Normatização</option>
+<option value="100001057">Programa de Eficiência Energética: Olimpíada Nacional de Eficiência Energética - ONEE</option>
+<option value="100001058">Programa de Eficiência Energética: Plataforma Observatório (OPEE)</option>
+<option value="100001177">Programa de Pesquisa e Desenvolvimento Inovação: Avaliação final de P&amp;D</option>
+<option value="100001061">Programa de Pesquisa, Desenvolvimento e Inovação: Avaliação do Projeto de Gestão</option>
+<option value="100001068">Programa de Pesquisa, Desenvolvimento e Inovação: Chamada de Projetos Estratégicos</option>
+<option value="100001067">Programa de Pesquisa, Desenvolvimento e Inovação: Movimentação Financeira das Contas do PDI</option>
+<option value="100001066">Programa de Pesquisa, Desenvolvimento e Inovação: Normatização</option>
+<option value="100001162">Recurso Administrativo: Efeito Suspensivo</option>
+<option value="100001050">Regulação da Distribuição: Acompanhamento de PDD Investimentos</option>
+<option value="100001045">Regulação da Distribuição: Atributos das Unidades Consumidoras</option>
+<option value="100001049">Regulação da Distribuição: Estabelecimento do FER</option>
+<option value="100001039">Regulação da Distribuição: Gestão da Repercussão Cadastral da TSEE</option>
+<option value="100001043">Regulação da Distribuição: Gestão de Dados SCPC</option>
+<option value="100001051">Regulação da Distribuição: Gestão do SIG-R/BDGD</option>
+<option value="100001040">Regulação da Distribuição: Homologação da DMR na TSEE</option>
+<option value="100001041">Regulação da Distribuição: Homologação de Subvenções Econômicas</option>
+<option value="100001044">Regulação da Distribuição: Limites de DEC e FEC</option>
+<option value="100001048">Regulação da Distribuição: Monitoramento da Qualidade para Consumidores SIG-FI e MIG-DI</option>
+<option value="100001037">Regulação da Distribuição: Normatização</option>
+<option value="100001046">Regulação da Distribuição: Perdas Técnicas</option>
+<option value="100001038">Regulação da Distribuição: Pleitos sobre Serviços de Distribuição</option>
+<option value="100001042">Regulação da Distribuição: Ranking Continuidade</option>
+<option value="100001047">Regulação da Distribuição: Tensão de Fornecimento nas Unidades Consumidoras</option>
+<option value="100001007">Regulação da Geração: Acompanhamento da Geração e Indisponibilidades</option>
+<option value="100001008">Regulação da Geração: Avaliação dos Procedimentos de Rede</option>
+<option value="100001025">Regulação da Geração: Comissão de Resolução de Conflitos das Agências Reguladoras</option>
+<option value="100001136">Regulação da Geração: Demais pleitos sobre Serviços de Geração</option>
+<option value="100001006">Regulação da Geração: Normatização</option>
+<option value="100001013">Regulação da Geração: Ressarcimento de Custos de Geração Emergencial</option>
+<option value="100001015">Regulação da Geração: Ressarcimento de Reforços</option>
+<option value="100001012">Regulação da Geração: Serviços Ancilares</option>
+<option value="100001137">Regulação da Geração: Tratativas sobre Programas e Contas Setoriais</option>
+<option value="100001032">Regulação da Transmissão: Monitoramento da Vida Útil de Equipamentos</option>
+<option value="100001029">Regulação da Transmissão: Normatização</option>
+<option value="100001030">Regulação da Transmissão: Pleitos sobre Serviços de Transmissão</option>
+<option value="100001144">Regulação do Mercado: Análise de Subsídios</option>
+<option value="100001000">Regulação do Mercado: Cálculo de Montantes de Reposição e Contratação Adicional de Distribuidoras</option>
+<option value="100000996">Regulação do Mercado: Cálculo e Publicação Montantes de Exposição e Sobrecontratação Involuntária</option>
+<option value="100000997">Regulação do Mercado: Definição de Regras e Procedimentos de Comercialização</option>
+<option value="100001138">Regulação do Mercado: Demais Pleitos sobre o Mercado de Energia</option>
+<option value="100001005">Regulação do Mercado: Estabelecimento de Custo Variável Unitário - CVU</option>
+<option value="100001139">Regulação do Mercado: Gestão de Contratos de Comercialização</option>
+<option value="100001001">Regulação do Mercado: Gestão do Mecanismo de Bandeiras Tarifárias</option>
+<option value="100001141">Regulação do Mercado: Gestão do Risco Hidrológico</option>
+<option value="100001003">Regulação do Mercado: Mecanismo de Compensação de Sobras e Déficits - MCSD</option>
+<option value="100000999">Regulação do Mercado: Normatização</option>
+<option value="100001149">Regulação do Mercado: Pedidos de Impugnação de Decisões da CCEE</option>
+<option value="100001002">Regulação do Mercado: Preço de Liquidação das Diferenças - PLD</option>
+<option value="100001142">Regulação do Mercado: Tratativas para Leilões</option>
+<option value="100001097">Regulação Econômica: Definição das TUSDg</option>
+<option value="100001096">Regulação Econômica: Monitoramento</option>
+<option value="100001095">Regulação Econômica: Normatização</option>
+<option value="100001098">Regulação Econômica: Porte de Mercado das Distribuidoras</option>
+<option value="100000619">Relações Interinstitucionais (Agência Estadual): Descentralização - Contrato de Metas</option>
+<option value="100000618">Relações Interinstitucionais (Agência Estadual): Descentralização - Convênio com Estado da Federação</option>
+<option value="100000622">Relações Interinstitucionais (Convênio): Convênios e Cooperações Técnicas Internacionais</option>
+<option value="100000621">Relações Interinstitucionais (Convênio): Convênios e Cooperações Técnicas Nacionais</option>
+<option value="100000620">Relações Interinstitucionais: Cerimonial e Eventos Internos ou Externos</option>
+<option value="100000625">Relações Interinstitucionais: Emendas a Leis Orçamentárias e demais Proposições Legislativas</option>
+<option value="100000617">Relações Interinstitucionais: Entidades, Autoridades e Embaixadas Estrangeiras</option>
+<option value="100001171">Relações Interinstitucionais: Judiciário, Ministérios Públicos, Defensorias e Polícias.</option>
+<option value="100000626">Relações Interinstitucionais: Poder Legislativo Federal</option>
+<option value="100000623">Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal</option>
+<option value="100000616">Relações Interinstitucionais: Representações Internacionais</option>
+<option value="100000615">Relações Interinstitucionais: Representações Nacionais</option>
+<option value="100000624">Relações Interinstitucionais: Requerimentos de Informações</option>
+<option value="100001114">Resolução de Conflitos: Comissão de Resolução de Conflitos das Agência Reguladoras</option>
+<option value="100000902">Segurança Cibernética: Gestão</option>
+<option value="100000903">Segurança cibernética: Provimento de Recursos</option>
+<option value="100001170">SEI Federação</option>
+<option value="100000702">Serviços Administrativos: Automação e Controle Predial</option>
+<option value="100000703">Serviços Administrativos: Controle de Acesso/Garagem</option>
+<option value="100000704">Serviços Administrativos: Controle de Acesso/Portaria</option>
+<option value="100000705">Serviços Administrativos: Prevenção contra Incêndio</option>
+<option value="100000706">Serviços Administrativos: Projeto contra Incêndio</option>
+<option value="100000707">Serviços Administrativos: Segurança Patrimonial</option>
+<option value="100000708">Serviços Administrativos: Serviço de Vigilância</option>
+<option value="100001052">Solução de Conflitos: Comissão de Resolução de Conflitos [STD]</option>
+<option value="100001053">Solução de Conflitos: Comissão Técnica de Avaliação de Processos [STD]</option>
+<option value="100001023">Solução de Conflitos: Mediação Administrativa Setorial</option>
+<option value="100001024">Solução de Conflitos: Processo Administrativo de Ouvidoria Setorial</option>
+<option value="100001027">Solução de Conflitos: Processo Administrativo de Ouvidoria Setorial (Recurso)</option>
+<option value="100001113">Solução de Conflitos: Reclamações e Denúncias</option>
+<option value="100000899">Soluções de TI: Desenvolvimento</option>
+<option value="100000900">Soluções de TI: Implantação</option>
+<option value="100000901">Soluções de TI: Sustentação</option>
+<option value="100001164">TESTE (NÃO UTILIZAR) - NÃO PROTOCOLAR POR AQUI - NAO FUNCIONARÁ</option>
+<option value="100001065">Transição Energética: Normatização</option>
+<option value="100000709">Viagem: No Exterior - Diárias, Passagens, Hospedagem, Veículos e Prestação de Contas</option>
+<option value="100000710">Viagem: No País - Diárias, Passagens, Hospedagem, Veículos e Prestação de Contas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+                        <label id="lblSeriePesquisa" for="selSeriePesquisa" accesskey="" class="infraLabelOpcional">Tipo do Documento:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+						<select id="selSeriePesquisa" name="selSeriePesquisa" class="infraSelect form-control" tabindex="510">
+							<option value="">&nbsp;</option>
+<option value="46">Abaixo-Assinado</option>
+<option value="700">Abertura de Oportunidade de Estágio</option>
+<option value="8">Acórdão</option>
+<option value="106">Acordo</option>
+<option value="698">Acordo de Cooperação Inglês</option>
+<option value="697">Acordo de Cooperação Português</option>
+<option value="422">Acordo de Cooperação Técnica</option>
+<option value="95">Agenda</option>
+<option value="394">Agenda de Fiscalização Planejamento ou Prestação</option>
+<option value="262">Alegações</option>
+<option value="661">Alteração de Previsão Orçamentária</option>
+<option value="48">Alvará</option>
+<option value="116">Anais</option>
+<option value="7">Análise</option>
+<option value="406">Análise Contábil</option>
+<option value="603">Análise de Atestados de Capacidade Técnica</option>
+<option value="471">Análise de Conformidade</option>
+<option value="427">Análise de Dados do Serviço ou Material</option>
+<option value="604">Análise de Documentação - Qualif. Técnica Espec.</option>
+<option value="472">Análise de Pagamento</option>
+<option value="429">Análise de Pedido de Credenciamento</option>
+<option value="347">Análise do Pedido de Reconsideração</option>
+<option value="263">Anexo</option>
+<option value="96">Anotação</option>
+<option value="117">Anteprojeto</option>
+<option value="115">Apartado</option>
+<option value="118">Apólice</option>
+<option value="119">Apostila</option>
+<option value="275">Apresentação</option>
+<option value="67">Ata</option>
+<option value="586">Ata de Audiência Pública</option>
+<option value="668">Ata de Circuito Deliberativo</option>
+<option value="378">Ata de Registro de Preços</option>
+<option value="299">Ata de Reunião</option>
+<option value="541">Ata de Reunião Administrativa</option>
+<option value="306">Ata de Reunião da Diretoria</option>
+<option value="540">Ata de Reunião Pública</option>
+<option value="74">Atestado</option>
+<option value="337">Atestado de Capacidade Técnica</option>
+<option value="702">Atestado de Conformidade do Processo</option>
+<option value="572">Atesto dos Prod Entregues Pelas Agências Estaduais</option>
+<option value="3">Ato</option>
+<option value="52">Áudio</option>
+<option value="120">Auto</option>
+<option value="331">Auto de Infração</option>
+<option value="269">Autorização</option>
+<option value="713">Autorização para Emissão de Atos</option>
+<option value="374">Avaliação de Nível de Serviço - ANS</option>
+<option value="121">Aviso</option>
+<option value="529">Aviso de Audiência Pública</option>
+<option value="536">Aviso de Consulta Pública</option>
+<option value="434">Aviso de Dispensa Eletrônica</option>
+<option value="587">Aviso de Fase</option>
+<option value="539">Aviso de Homologação e Adjudicação</option>
+<option value="417">Aviso de Licitação</option>
+<option value="535">Aviso de Prorrogação da Consulta Pública</option>
+<option value="416">Aviso de Prorrogação de Tomada de Subsídios</option>
+<option value="530">Aviso de Retificação - Participação Pública</option>
+<option value="415">Aviso de Tomada de Subsídios</option>
+<option value="32">Balancete</option>
+<option value="33">Balanço</option>
+<option value="122">Bilhete</option>
+<option value="34">Boletim</option>
+<option value="461">Boletim Administrativo</option>
+<option value="97">Boleto</option>
+<option value="211">Calendário</option>
+<option value="662">Cancelamento de Disponibilidade Orçamentária</option>
+<option value="270">Canhoto</option>
+<option value="80">Carta</option>
+<option value="338">Carta-Contrato</option>
+<option value="209">Cartão</option>
+<option value="123">Cartaz</option>
+<option value="87">Carteira</option>
+<option value="124">Cédula</option>
+<option value="81">Certidão</option>
+<option value="284">Certidão de Intimação Cumprida</option>
+<option value="545">Certidão de Tempo de Contribuição - CTC</option>
+<option value="82">Certificado</option>
+<option value="636">Chamada</option>
+<option value="125">Cheque</option>
+<option value="280">CNH</option>
+<option value="210">CNPJ</option>
+<option value="35">Comprovante</option>
+<option value="448">Comprovante de Entrega de Trabalho</option>
+<option value="14">Comunicado</option>
+<option value="387">Comunicado Relevante</option>
+<option value="441">Concessão  de Disponibilidade Orçamentária</option>
+<option value="271">Confirmação</option>
+<option value="197">Consulta</option>
+<option value="36">Conta</option>
+<option value="72">Conteúdo de Mídia</option>
+<option value="126">Contracheque</option>
+<option value="112">Contrarrazões</option>
+<option value="37">Contrato</option>
+<option value="343">Contrato Administrativo</option>
+<option value="403">Contrato de Concessão</option>
+<option value="335">Contrato de Metas</option>
+<option value="105">Convenção</option>
+<option value="652">Convênio de Cooperação</option>
+<option value="127">Convite</option>
+<option value="610">Convite Circular</option>
+<option value="295">Convocação</option>
+<option value="38">Correspondência</option>
+<option value="29">Cota</option>
+<option value="272">Cotação</option>
+<option value="88">CPF</option>
+<option value="128">Crachá</option>
+<option value="98">Credencial</option>
+<option value="129">Cronograma</option>
+<option value="39">Croqui</option>
+<option value="130">Currículo</option>
+<option value="40">Dacon</option>
+<option value="198">Debênture</option>
+<option value="401">Decisão</option>
+<option value="357">Decisão - SGA</option>
+<option value="614">Decisão de Pregoreiro</option>
+<option value="83">Declaração</option>
+<option value="466">Declaração de Ciência</option>
+<option value="689">Declaração de Conflito de Interesses/Nepotismo</option>
+<option value="565">Declaração de Liberação do Servidor Não PGD</option>
+<option value="566">Declaração de Liberação do Servidor PGD</option>
+<option value="449">Declaração de Nada Consta - Biblioteca</option>
+<option value="512">Declaração de Nada Consta - SICNet</option>
+<option value="444">Declaração de Retenção do Imposto sobre Serviços</option>
+<option value="560">Declaração de Tempo de Contribuição - RGPS</option>
+<option value="438">Declaração de Utilização De Modelos AGU/MGI</option>
+<option value="462">Declaração de Vínculo</option>
+<option value="443">Declaração do Contador</option>
+<option value="627">Declaração Para Revisão de CTC</option>
+<option value="131">Decreto</option>
+<option value="42">Defesa</option>
+<option value="43">Degravacão</option>
+<option value="132">Deliberação</option>
+<option value="44">Demonstração</option>
+<option value="133">Demonstrativo</option>
+<option value="45">Denúncia</option>
+<option value="134">Depoimento</option>
+<option value="5">Despacho</option>
+<option value="318">Despacho de Canc. de Distribuição de Processo</option>
+<option value="517">Despacho de Cancelamento de Sorteio</option>
+<option value="514">Despacho de Distribuição de Processo</option>
+<option value="316">Despacho de Mero Expediente</option>
+<option value="432">Despacho de Pregoeiro</option>
+<option value="276">Diagnóstico</option>
+<option value="473">Diagrama</option>
+<option value="135">Diário</option>
+<option value="456">Diligência</option>
+<option value="77">Diploma</option>
+<option value="199">Diretriz</option>
+<option value="136">Dissertação</option>
+<option value="459">Documentação Societária</option>
+<option value="264">Documento</option>
+<option value="383">Documento de Oficialização da Demanda - DOD</option>
+<option value="706">Documentos de Habilitação</option>
+<option value="137">Dossiê</option>
+<option value="68">Edital</option>
+<option value="573">Edital Citação</option>
+<option value="641">Edital de Ciência de Eliminação de Documentos</option>
+<option value="542">Edital de Concurso</option>
+<option value="563">Edital de Credenciamento</option>
+<option value="630">Edital de Intimação</option>
+<option value="442">Edital de Leilão</option>
+<option value="714">Edital de Movimentação de Pessoal</option>
+<option value="619">Edital de Notificação</option>
+<option value="386">Edital de Pregão Eletrônico</option>
+<option value="30">E-mail</option>
+<option value="138">Embargos</option>
+<option value="139">Emenda</option>
+<option value="140">Escala</option>
+<option value="108">Esclarecimento</option>
+<option value="615">Esclarecimento ao Edital - Lei 14.133/2021</option>
+<option value="389">Esclarecimentos - Leilão</option>
+<option value="141">Escritura</option>
+<option value="49">Escrituração</option>
+<option value="50">Estatuto</option>
+<option value="279">Estratégia</option>
+<option value="282">Estudo</option>
+<option value="439">Estudo Técnico Preliminar</option>
+<option value="277">Exame</option>
+<option value="265">Exposição</option>
+<option value="142">Exposição de Motivos</option>
+<option value="715">Exposição de Motivos da Redução Tarifária</option>
+<option value="537">Exposição De Motivos Do Termo De Intimação</option>
+<option value="575">Exposição de Motivos Encerrramento Auto Infração</option>
+<option value="622">Exposição de Motivos para Arq. do Auto de Infra.</option>
+<option value="329">Exposição de Motivos para Auto de Infração</option>
+<option value="583">Exposição de Motivos para Julgamento do AI</option>
+<option value="611">Exposição de Motivos para Termo de Arquivamento</option>
+<option value="51">Extrato</option>
+<option value="382">Extrato Atos</option>
+<option value="555">Extrato da Decisão da</option>
+<option value="712">Extrato da Decisão da Comissão de Ética da ANEEL - CE</option>
+<option value="312">Extrato da Decisão da Diretoria</option>
+<option value="591">Extrato de Acordo de Cooperação</option>
+<option value="578">Extrato de Contrato</option>
+<option value="588">Extrato de Contrato de Metas</option>
+<option value="368">Extrato de Penalidades do Auto de Infração</option>
+<option value="657">Extrato TAC</option>
+<option value="84">Fatura</option>
+<option value="143">Ficha</option>
+<option value="144">Fluxograma</option>
+<option value="200">Folder</option>
+<option value="99">Folha</option>
+<option value="266">Folheto</option>
+<option value="526">Form. de Análise Compl. de Represent. Inst. - ASI</option>
+<option value="345">Formalização de Demanda</option>
+<option value="145">Formulário</option>
+<option value="556">Formulário Cadastro Siafi Aneel</option>
+<option value="364">Formulário de Análise de Representação Institucional</option>
+<option value="651">Formulário de Candidatura - PCE - Cursos a Distância</option>
+<option value="647">Formulário de Candidatura - PCE - Cursos Presenciais</option>
+<option value="469">Formulário de Contratação de Estagiário</option>
+<option value="608">Formulário de Dimensionamento do Serviço</option>
+<option value="474">Formulário de Indicação a Cargo Comissionado - CCE/FCE 1 a 4</option>
+<option value="692">Formulário de Indicação a Cargo Comissionado - CCE/FCE 12 a 14</option>
+<option value="691">Formulário de Indicação a Cargo Comissionado - CCE/FCE 15 a 17</option>
+<option value="694">Formulário de Indicação a Cargo Comissionado - CCE/FCE 5 a 8</option>
+<option value="693">Formulário de Indicação a Cargo Comissionado - CCE/FCE 9 a 11</option>
+<option value="709">Formulário de Inventário de Dados Pessoais</option>
+<option value="522">Formulário de Nada Consta Estagiário - SGA</option>
+<option value="523">Formulário de Nada Consta Servidor - SGA</option>
+<option value="349">Formulário de Prorrogação Contratual</option>
+<option value="671">Formulário de Prorrogação de ata de registro de preços</option>
+<option value="525">Formulário de Publicação em D.O.U - Edição Extra</option>
+<option value="673">Formulário de Registro de Situação de Saúde Especial</option>
+<option value="458">Fotografia</option>
+<option value="705">Garantia de Fiel Cumprimento</option>
+<option value="704">Garantia de Proposta</option>
+<option value="201">Grade Curricular</option>
+<option value="146">Guia</option>
+<option value="79">Histórico</option>
+<option value="109">Impugnação</option>
+<option value="202">Indicação</option>
+<option value="571">Indicador de Qualidade do Produto IQP</option>
+<option value="92">Informação</option>
+<option value="16">Informe</option>
+<option value="273">Inscrição</option>
+<option value="203">Instrução</option>
+<option value="396">Instrução Administrativa</option>
+<option value="497">Instrumento de Medicão de Resultado - IMR</option>
+<option value="110">Intenção</option>
+<option value="147">Inventário</option>
+<option value="54">Laudo</option>
+<option value="148">Lei</option>
+<option value="55">Licença</option>
+<option value="100">Lista</option>
+<option value="366">Lista de Presença</option>
+<option value="437">Lista de Verificação</option>
+<option value="267">Listagem</option>
+<option value="639">Listagem de Eliminação de Documentos</option>
+<option value="682">Listagem de Eliminação de Documentos - LED</option>
+<option value="643">Listagem de Recolhimento de Documentos</option>
+<option value="56">Livro</option>
+<option value="69">Mandado</option>
+<option value="518">Mandado de Citação</option>
+<option value="149">Manifesto</option>
+<option value="113">Manual</option>
+<option value="150">Mapa</option>
+<option value="339">Mapa de riscos</option>
+<option value="212">Matéria</option>
+<option value="78">Material</option>
+<option value="151">Medida Provisória</option>
+<option value="322">Memorando</option>
+<option value="305">Memorando Conjunto</option>
+<option value="323">Memorando Conjunto Circular</option>
+<option value="13">Memorando-Circular</option>
+<option value="57">Memória</option>
+<option value="152">Memorial</option>
+<option value="388">Memorial de Cálculo do Sorteio</option>
+<option value="204">Minuta</option>
+<option value="476">Minuta de Carta-Contrato</option>
+<option value="390">Minuta de Contrato Administrativo</option>
+<option value="477">Minuta de Contrato de Concessão</option>
+<option value="478">Minuta de Contrato Meta</option>
+<option value="479">Minuta de Depacho de UORG</option>
+<option value="480">Minuta de Despacho da Diretoria</option>
+<option value="482">Minuta de Edital de Leilão</option>
+<option value="481">Minuta de Instrução Administrativa</option>
+<option value="484">Minuta de Ofício</option>
+<option value="485">Minuta de Ofício Circular</option>
+<option value="486">Minuta de Ofício Conjunto</option>
+<option value="235">Minuta de Portaria</option>
+<option value="487">Minuta de Portaria de Afastamento</option>
+<option value="488">Minuta de Portaria de Designação de Gestor</option>
+<option value="489">Minuta de Portaria de Pessoal</option>
+<option value="483">Minuta de Pregão Eletrônico</option>
+<option value="490">Minuta de Resolução Autorizativa</option>
+<option value="491">Minuta de Resolução Homologatória</option>
+<option value="492">Minuta de Resolução Normativa</option>
+<option value="493">Minuta de Termo Aditivo</option>
+<option value="494">Minuta de Termo Aditivo de Contrato de Metas</option>
+<option value="495">Minuta de Termo de Rescisão</option>
+<option value="669">Minuta de Voto</option>
+<option value="154">Moção</option>
+<option value="213">Movimentação</option>
+<option value="58">Norma</option>
+<option value="91">Nota</option>
+<option value="431">Nota de Pagamento</option>
+<option value="423">Nota Fiscal</option>
+<option value="340">Nota Técnica</option>
+<option value="597">Nota Técnica - SGER</option>
+<option value="680">Nota Técnica Atualizada</option>
+<option value="516">Nota Técnica Conjunta</option>
+<option value="562">Notícia de Fato</option>
+<option value="59">Notificação</option>
+<option value="464">Notificação SGP</option>
+<option value="623">NT - Teste Rodrigo</option>
+<option value="675">NT Logo-1</option>
+<option value="676">NT Logo-2</option>
+<option value="677">NT Logo-3</option>
+<option value="678">NT Logo-4</option>
+<option value="679">NT Logo-5</option>
+<option value="320">Ofício</option>
+<option value="296">Ofício Circular</option>
+<option value="297">Ofício Conjunto</option>
+<option value="294">Ofício Conjunto Circular</option>
+<option value="205">Ofício-Circular</option>
+<option value="206">Orçamento</option>
+<option value="207">Ordem</option>
+<option value="592">Ordem de Fornecimento de Material</option>
+<option value="336">Ordem de Serviço</option>
+<option value="496">Ordem de Serviço AIN</option>
+<option value="515">Ordem de Serviço ASI</option>
+<option value="373">Ordem de Serviço Complementar</option>
+<option value="362">Ordem de Serviço ou de Fornecimento de Bens</option>
+<option value="155">Organograma</option>
+<option value="156">Orientação</option>
+<option value="683">Orientação Procedimental</option>
+<option value="278">Página</option>
+<option value="157">Panfleto</option>
+<option value="191">Parecer</option>
+<option value="371">Parecer de Auditoria Interna</option>
+<option value="28">Parecer Jurídico</option>
+<option value="158">Passaporte</option>
+<option value="159">Pauta</option>
+<option value="685">Pauta de Circuito Deliberativo Administrativo</option>
+<option value="684">Pauta de Circuito Deliberativo Público</option>
+<option value="688">Pauta de Reunião</option>
+<option value="686">Pauta de Reunião Administrativa</option>
+<option value="635">Pauta de Reunião Pública</option>
+<option value="107">Pedido</option>
+<option value="687">Perfil Profissiográfico Previdenciário - PPP</option>
+<option value="160">Petição</option>
+<option value="104">Planilha</option>
+<option value="73">Plano</option>
+<option value="699">Plano de Ação</option>
+<option value="582">Plano de Fiscalização - SFF</option>
+<option value="681">Plano de Fiscalização - SFT</option>
+<option value="695">Plano de Trabaho para Acordo de Cooperação</option>
+<option value="616">Plano de Trabalho  - TED</option>
+<option value="524">Plano de Trabalho - Checklist</option>
+<option value="521">Plano de Trabalho - Consolidado</option>
+<option value="599">Plano de Treinamento</option>
+<option value="161">Planta</option>
+<option value="308">Portaria</option>
+<option value="589">Portaria Conjunta</option>
+<option value="310">Portaria de Pessoal</option>
+<option value="633">PPG Custeio Integral - Formulário</option>
+<option value="162">Precatório</option>
+<option value="255">Prestação de Contas de Suprimento de Fundos</option>
+<option value="424">Procedimento Operacional - Auditoria Interna</option>
+<option value="281">Processo</option>
+<option value="60">Procuração</option>
+<option value="286">Procuração Eletrônica Especial</option>
+<option value="291">Procuração Eletrônica Simples</option>
+<option value="163">Programa</option>
+<option value="101">Projeto</option>
+<option value="215">Projeto Básico</option>
+<option value="75">Prontuário</option>
+<option value="208">Pronunciamento</option>
+<option value="85">Proposta</option>
+<option value="253">Proposta de Concessão de Suprimento de Fundos</option>
+<option value="164">Prospecto</option>
+<option value="165">Protocolo</option>
+<option value="166">Prova</option>
+<option value="103">Publicação</option>
+<option value="167">Questionário</option>
+<option value="168">Receita</option>
+<option value="169">Recibo</option>
+<option value="283">Recibo Eletrônico de Protocolo</option>
+<option value="61">Reclamação</option>
+<option value="111">Recurso</option>
+<option value="170">Regimento</option>
+<option value="62">Registro</option>
+<option value="230">Registro de Reunião</option>
+<option value="171">Regulamento</option>
+<option value="102">Relação</option>
+<option value="63">Relatório</option>
+<option value="433">Relatório da Pesquisa de Preços</option>
+<option value="590">Relatório de Análise de Avaliação Regulatório</option>
+<option value="412">Relatório de Análise de Impacto Regulatório</option>
+<option value="398">Relatório de Análise de Pedido de Credenciamento</option>
+<option value="358">Relatório de Atividades</option>
+<option value="426">Relatório de Auditoria</option>
+<option value="648">Relatório de Avaliação</option>
+<option value="607">Relatório de Credenciamento - CEC</option>
+<option value="596">Relatório de Estágio</option>
+<option value="618">Relatório de Falhas e Transgressões</option>
+<option value="612">Relatório de Fiscalização - SFF</option>
+<option value="549">Relatório de Gestão</option>
+<option value="708">Relatório de Impacto à Proteção de Dados Pessoais</option>
+<option value="470">Relatório de Inventário</option>
+<option value="346">Relatório de Nível de Atendimento de Serviço</option>
+<option value="576">Relatório de Representação Institucional</option>
+<option value="548">Relatório de Viagem</option>
+<option value="655">Relatório GT</option>
+<option value="569">Relatório Intern de Validação de Custos Incorridos</option>
+<option value="550">Relatório Interno de Validação Banco Pagamentos</option>
+<option value="513">Relatório SCE</option>
+<option value="620">Relatório SEI</option>
+<option value="475">Relatório Trimestral Auditoria Interna</option>
+<option value="172">Release</option>
+<option value="288">Renúncia de Procuração Eletrônica</option>
+<option value="173">Representação</option>
+<option value="605">Republicação</option>
+<option value="64">Requerimento</option>
+<option value="650">Requerimento de Ações de Capac. Abertas no Brasil e no Exterior</option>
+<option value="649">Requerimento de Ações de Capacitação Internas Fech.</option>
+<option value="420">Requerimento de Aposentadoria</option>
+<option value="600">Requerimento de Autorização Trabalho no Exterior</option>
+<option value="613">Requerimento de Benefícios</option>
+<option value="498">Requerimento de Distribuição de Processo</option>
+<option value="421">Requerimento de Exoneração</option>
+<option value="520">Requerimento de Inclusão em Pauta</option>
+<option value="553">Requerimento de Licença para Capacitação</option>
+<option value="568">Requerimento de Licenças e Afastamentos</option>
+<option value="544">Requerimento de Recesso Remunerado - Estagiário</option>
+<option value="634">Requerimento de Reconsideração</option>
+<option value="624">Requerimento de Vacância</option>
+<option value="547">Requerimento para Alteração de Férias</option>
+<option value="463">Requerimento para Cadastro de Usuário</option>
+<option value="707">Requerimento para Pagamento de Substituição</option>
+<option value="467">Requerimento para Programação de Férias</option>
+<option value="65">Requisição</option>
+<option value="594">Requisição de Acesso aos Dados do CND/SIASE</option>
+<option value="601">Requisição de Documentos - RD</option>
+<option value="341">Requisição de Planejamento de Contratação</option>
+<option value="1">Resolução</option>
+<option value="301">Resolução Autorizativa</option>
+<option value="303">Resolução Homologatória</option>
+<option value="302">Resolução Normativa</option>
+<option value="293">Restabelecimento de Procuração Eletrônica</option>
+<option value="290">Restabelecimento de Vinculação a Pessoa Jurídica</option>
+<option value="76">Resultado</option>
+<option value="595">Resultado de Julgamento</option>
+<option value="174">Resumo</option>
+<option value="557">Retificação</option>
+<option value="304">Retificação de Ato Administrativo</option>
+<option value="287">Revogação de Procuração Eletrônica</option>
+<option value="503">RF - Ação Fiscalizadora da Distribuição</option>
+<option value="505">RF - Ação Fiscalizadora da Geração</option>
+<option value="504">RF - Ação Fiscalizadora da Transmissão</option>
+<option value="408">RF - Acompanhamento da Distribuição</option>
+<option value="499">RF - Acompanhamento da Geração</option>
+<option value="506">RF - Acompanhamento da Transmissão</option>
+<option value="500">RF - Acompanhamento diferenciado da Distribuição</option>
+<option value="672">RF - Acompanhamento diferenciado da Geração</option>
+<option value="501">RF - Acompanhamento diferenciado da Transmissão</option>
+<option value="502">RF - Análise da Distribuição</option>
+<option value="508">RF - Análise da Geração</option>
+<option value="507">RF - Análise da Transmissão</option>
+<option value="509">RF - Monitoramento da Distribuição</option>
+<option value="511">RF - Monitoramento da Geração</option>
+<option value="510">RF - Monitoramento da Transmissão</option>
+<option value="89">RG</option>
+<option value="584">Rol de Responsáveis</option>
+<option value="175">Roteiro</option>
+<option value="176">Sentença</option>
+<option value="177">Sinopse</option>
+<option value="178">Solicitação</option>
+<option value="663">Solicitação de Alteração de Previsão Orçamentária</option>
+<option value="376">Solicitação de Auditoria</option>
+<option value="660">Solicitação de Cancelamento de Disp Orç Financeira</option>
+<option value="664">Solicitação de Cancelamento de Disponibilidade Orçamentária</option>
+<option value="543">Solicitação de Disponibilidade Orçamentár. e Finan</option>
+<option value="665">Solicitação de Disponibilidade Orçamentária</option>
+<option value="561">Solicitação de Documentos e Informações - SDI</option>
+<option value="409">Solicitação de Hospedagem</option>
+<option value="410">Solicitação de Locação de Veiculos</option>
+<option value="666">Solicitação de Suplemento de Disponibilidade Orçamentária</option>
+<option value="646">Solicitação de Suplemento de Disponibilidade Orçamentária e Financeira</option>
+<option value="268">Sumário</option>
+<option value="397">Sumário Executivo</option>
+<option value="667">Suplemento de Disponibilidade Orçamentária</option>
+<option value="292">Suspensão de Procuração Eletrônica</option>
+<option value="289">Suspensão de Vinculação a Pessoa Jurídica</option>
+<option value="179">Tabela</option>
+<option value="180">Telegrama</option>
+<option value="90">Termo</option>
+<option value="326">Termo Aditivo</option>
+<option value="430">Termo Aditivo - Contrato de Metas</option>
+<option value="617">Termo Aditivo - TED</option>
+<option value="625">Termo de Abertura do Projeto - TAP</option>
+<option value="654">Termo de Adesão ao Acordo de Cooperação Técnica</option>
+<option value="538">Termo de Adesão Individual</option>
+<option value="658">Termo de Ajustamento de Conduta - TAC</option>
+<option value="360">Termo de Análise</option>
+<option value="325">Termo de Apostilamento</option>
+<option value="632">Termo de Apresentação</option>
+<option value="637">Termo de Arquivamento</option>
+<option value="359">Termo de Arquivamento de Notificação</option>
+<option value="324">Termo de Atesto</option>
+<option value="452">Termo de Aut.Pub. Portal Aneel (Autoria Coletiva)</option>
+<option value="435">Termo de Autorização de Contratação Direta</option>
+<option value="451">Termo de Autorização para Publicação Portal Aneel</option>
+<option value="453">Termo de Cancelamento de Documento</option>
+<option value="703">Termo de Cancelamento de Notificação - TCN</option>
+<option value="670">Termo de Cessão</option>
+<option value="564">Termo de Ciência</option>
+<option value="468">Termo de Ciência e Responsabilidade</option>
+<option value="674">Termo de Compartilhamento e Tratamento de Dados Pessoais</option>
+<option value="598">Termo de Compromisso de Trabalho Voluntário</option>
+<option value="710">Termo de Compromisso para Participação em Ação de Desenvolvimento</option>
+<option value="567">Termo de Compromisso para Percepção de GECC</option>
+<option value="638">Termo de Desarquivamento</option>
+<option value="609">Termo de Doação/Transferência Externa</option>
+<option value="640">Termo de Eliminação</option>
+<option value="642">Termo de Eliminação de Documentos</option>
+<option value="353">Termo de Encerramento - Auto de Infração</option>
+<option value="621">Termo de Encerramento - Contrato de Metas</option>
+<option value="570">Termo de Encerramento - TE</option>
+<option value="446">Termo de Exclusão de Documento</option>
+<option value="363">Termo de Execução Descentralizada</option>
+<option value="428">Termo de Extinção</option>
+<option value="519">Termo de Indiciamento</option>
+<option value="645">Termo de Intenção de Movimentação</option>
+<option value="455">Termo de Intimação</option>
+<option value="342">Termo de Intimação de Penalidade Editalícia</option>
+<option value="351">Termo de Intimição - TI</option>
+<option value="399">Termo de Migração</option>
+<option value="350">Termo de Notificação - TN</option>
+<option value="696">Termo de Notificação para Regularização - TNR</option>
+<option value="558">Termo de Oitiva de Testemunha - IPS</option>
+<option value="559">Termo de Oitiva de Testemunha - PAD</option>
+<option value="465">Termo de Posse</option>
+<option value="579">Termo de Rec. e Responsabilidade da Carteira Func.</option>
+<option value="328">Termo de Recebimento Definitivo</option>
+<option value="327">Termo de Recebimento Provisório</option>
+<option value="644">Termo de Recolhimento</option>
+<option value="546">Termo de Referência de Descentralização</option>
+<option value="593">Termo de Referência de Descentralização - ASI</option>
+<option value="606">Termo de Responsabilidade</option>
+<option value="585">Termo de Responsabilidade - Bens Patrimoniais</option>
+<option value="602">Termo de Responsabilidade - Uso de Aplicativo</option>
+<option value="631">Termo de Responsabilidade no uso Seguro de IAGen</option>
+<option value="690">Termo de Responsabilidade para Administrador de Serviço</option>
+<option value="581">Termo de Revelia</option>
+<option value="574">Termo de Sobrestamento</option>
+<option value="701">Termo Indenizatório</option>
+<option value="181">Tese</option>
+<option value="182">Testamento</option>
+<option value="711">teste</option>
+<option value="183">Título</option>
+<option value="53">Vídeo</option>
+<option value="285">Vinculação de Responsável Legal a Pessoa Jurídica</option>
+<option value="71">Volume</option>
+<option value="94">Voto</option>
+<option value="274">Voucher</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-3 col-xl-3">
+						<label id="lblData" class="infraLabelOpcional">Data entre:</label>
+                    </div>
+                    <div class="col-sm-12 col-md-8 col-lg-9 col-xl-9">
+                        <div class="row">
+                            <div class="col-6 col-lg-4 col-xl-5">
+                                <div class="input-group mb-3 data">
+                                    <input type="text" id="txtDataInicio" name="txtDataInicio" onkeypress="return infraMascaraData(this, event)" class="infraText" value="" tabindex="511">
+                                    <img id="imgDataInicio" src="/infra_css/svg/calendario.svg" onclick="infraCalendario('txtDataInicio',this);" alt="Selecionar Data Inicial" title="Selecionar Data Inicial" class="infraImgModulo" tabindex="512">
+									<label id="lblDataE" for="txtDataE" accesskey="" class="infraLabelOpcional">&nbsp;e&nbsp;</label>
+                                </div>
+                            </div>
+                            <div class="col-6 col-lg-4 col-xl-5">
+                                <div class="input-group mb-3 data">
+                                    <input type="text" id="txtDataFim" name="txtDataFim" onkeypress="return infraMascaraData(this, event)" class="infraText" value="" tabindex="513">
+									<img id="imgDataFim" src="/infra_css/svg/calendario.svg" onclick="infraCalendario('txtDataFim',this);" alt="Selecionar Data Final" title="Selecionar Data Final" class="infraImgModulo" tabindex="514">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4 col-xl-4">
+                
+<div id="divInfraCaptcha" class="infraAreaDados" style="height:5em;">
+  <div style="float:left;">
+    <label id="lblInfraCaptcha" for="txtInfraCaptcha" class="infraLabelObrigatorio">
+    <img id="imgCaptcha" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAAyCAIAAAB6RmagAAAACXBIWXMAAC4jAAAuIwF4pT92AAAMiElEQVR4nN1cb0hT3xs/3obfJSIj1giLEBmjRoyQGBIiFiWxREJ8ETIiohchERESQyJCZJhEhIRIhUiIyAiJEAtZEiEitkJsiQyRESMqQkRkXdat+31x6Hg895xzz7n3zq+/3+fVdu7zfJ4/57nn391uia7rQBglJSXi8lLCOxlOBbLTsodMGD9AKFJ0HHdLSkrEhfmKsgIOAtoiLDrVSVI8SJgVvkhakAxV2FgQqAV+pRSHhc6glrkgj0jKqH1WDEBntuGWFRcmqgTpijjJ6nVExb8Z/k9Gfir+d+e1bZuA+KWmEELFA8eEI9Ytz2uO27UPaxMQHxb8VEQMoPHHDjgm7PcifveITNLWwnn8+PHZs2ffv3+PNzrivH11KgnecbifRCMrBJeI+W24BW1OAbgui0dExujSr1+/EonE+Pj4wsLC4uIiAEBV1devXyMZQTZB5y2rE6sKopEwoeu6SMJJCWfnaSMbi5+49cU7z4Iz4l69e/cuGo1mMhm80e12b2xs7Nq1S9y0I06y5Knt1P2BbM+adxUHHz9+zGQyLpcLAKCqaj6fV1UVfVhbW8vlcgCAeDx++PBh401mrXTEYbPQX7582dLSoqqq8VIul9u/f79lZg5MfebPQQ6P8boZWDLXr18XNHH16lWOIfwSlI9EIuFwuL6+/vLly5OTk3w3REKgalEVUWMqlXK73SiEcDh88uRJ+Lm0tHR9fd2CUWuw34OCViiNljWPHj0qWByDg4OmJjRN6+zshIMQgcuXL4s4Kes/5+rGxkZ1dTW0Xl5ePj4+Dj08d+6cz+cbGhrCtWS7R0Tefik4UjRb7lopzfPnz5uWhd/v7+vrM/EAAE3TWltb+VQSIW0VFuwM/Csc6gAAiqJMTk7KOmCK9fX12dlZYBgyi10NUpwA7VbQdojvKA64noDo7u4OBoNut9vtdpeVlZWVlVVUVPh8vt27d5vy6Lp+9+7dZ8+ewc5ob29vbm72eDyvXr26ffs2lBGfwoBh3hWJCJf59OnTwMAA/ByLxU6fPi2eExF8+/YtGAyurq4CmeWkKUxViJ28qbyORg68SaQeNU0rKyuDKl6vV9O0tbW12dnZ0dHRgYGBRCLx+fNnwepWVXXPnj2QKhaL4ZeCwSBsv3r1Kqu6+X6ytDiKbW1tUKC6ujqfz4vTctzTBTq7vLy8vr6+o6MjkUik02lVVe2YZvmz2fHcJdemvC454Oi6nkqlkEooFGpqaiotLcVDVRQFZpnlB8Lc3BzSmp+fR+35fN7j8cD2+/fv437ikUiVBV8eALC8vIzWPcPDw4JsrETbAXTDQoAOwuKa48GDByIRnjp1ypRqenoayUej0R8/fui6PjMz09DQgNpzuZx0YFvDyWQyyWRyY2NDx3rUGHIsFoPtfr9f0zRxfl1glIYyfr8fNeIbImp98H0oNixWZUtLi0hxAABGR0f5VPl8Hk0rMCP4VwAAa0lr7B5W+8TEhKIoAAA4FHFG7EOHDkGj3d3dHJ9FAqcqDg0NIYHKysq1tbXl5eWRkZHr16/X1dWhmZpPwg/WQWw5ZxVX83q9eAyKorS0tPT19b169YoIr7m52ZRteHiYlWKRbTA9MCycCxcu4JyBQAAdn+DIZrNIJp1OU6lkqwFHoVBAO2QAQDwen5ycnJiYmJubgwcnmqYtLi7CtbkIJyHGkpdt3xQwCYgG+IgBoaamJpPJ4AJv3rxBV6uqqnjmAVhYWED3qxFerxcnJ/qJQ4tnbW5urqqqykiezWZxrampKdiOj+d2qoFAf38/i0pRlHA4/OTJE3ErgjKyTm5RZzFSeQE2W0NEIhFiSQ8AwI+cfT4flQ22fP/+fd++fUi4qakpkUj09PRUVlaixsbGRiuBbbWoqmo8Hq+oqMCdLysru337NlqIcAYwAvBYTAr5fF6EubGxEf9qGiMuZirPSo5uuAc2G2Vi1HVdLxQKly5dCofDPT091BUTXhyBQIDwCbcYjUah2J49e6amplD7+vp6KBSClxRFsbMuA1sHm/b2duo5LAtQ8cWLF2g7BtcKHCtU3Lt3T9BiZ2eneGjGlIqoCEYtXRkifnz48AGZOXPmDFUFALC6uoqW64lEghDo6upCJMSzDCIGCyGYIhgMLi4u6rqey+U6OjpQPbnd7unpacE84BaPHDmC8zc0NHR3d4+NjY2NjXV1dR04cABd8ng8rJsBCMyqgt1PgE4lHqE4bt68iaz29vayxCYmJpAY3MHigFUFAPB6vbIOEEkUB7FfME5D+IqbZZGKGzduQK36+vqZmRniai6Xww+KlpaWBMOUhVj+/vJLSYsgnU6jFJeWlhqPSpGL+L7u2rVraHgAAOCDcHt7O6FoCn6CNE1LpVJ9fX0XL170+XyCaT1w4MDMzIxglqkCAADqwTEEOg4GWw8DBd1jIRqN8r3iRSElDdHf3x8MBiORyJcvX4hLS0tLxL6AcAtvT6fTuKTb7Q4Gg6FQqLy8HDVWVlYaBxV6JGxAgVwuNzAwcO7cOWI8MOKff/4hHEOP4lj5lc27lP8snDp1yrh+wlv8fv/q6qp1l2QV0H4PAFBdXQ13rYVCIZ1Od3Z24sNyIBCgpgxvRI/WqAiHw2i3aaTiKOJiKysrvb29tbW18BzMFIFAYGpq6unTpx0dHQCA4eHhtbU1KjO1kQqALRtFfGDFout6PB6nbsvhyeHo6Cja/VVUVOCnNRYgfQg2MjJi9MyYd5/Px/EMt5VMJo1xwj2tUUs8ibAmwuEwR6W1tTUejz979mx6enp2djaVShnP6Vn8fOt8V/mAK3Gd1iPEWAtx/vz5Fy9eAABUVUXxKory/PlzfeuYzeoOVu9IjxyqqtbU1PDDCwQCy8vL4pxIMZfL4cMg3wqVamlpKR6Pszx0uVz4IxuWG9QWjrwUjD7jc5bH4+FPBMTPaOrq6hYWFuAl/CC4q6uLQyIIKzPljx8/0G/mCHg8nu7ubtnHzZbTiqBp2uDgIKsmSktLI5HI4OAgWr4Aw/0k6IOsq3fu3EGNLpfrwYMH+Jnh7OxsfX09rtjf32+art7eXnz6drlcV65cwSfo1tZWqfyzYGXVDZFMJjs6OpqbmxsbG9va2mKx2Pj4eKFQkDMvlmK+P6qqsoo1EokMDQ0Zz6wsOCPiobElm80Sj17dbndNTU1dXR1+Cgxx5coVsbTp2WyW9du5UCgEz3ztg1cc1J6wYkP41IFll2gxfiVw/PjxR48eUbc5Yp1O8Uo8RgIPHz40NaEoyq1bt2TJ3759a6SCP3G1A7wjhB5lCbrLEraZd77wysoKcVxhvCmlIBWySBTDw8P4IyQCx44dSyaTpkmgtq+urhK/cFAUBR4g6Ybb0tRPwqJLNyy7BNPHumT65z6+rvGqzvh7FsfQly9fpKyz/k9sfD2BICGBaDRaKBTGx8eTyWQmk/n8+bOiKF6vNxwONzU1nThxwpSBauX3799tbW3w56jg78PkP3/+wBNYQgv/zP8LGWzR7ZyQAsnJwqglZcsyDh48+OjRI/i0wuiPLjAy2fG8qMAfU1y8eDGbzcZiMXg8AwWMHxBEwrE4VIpXA05ok1bEkK7r8/Pz6LkMgt/vN/4mFOfhuO0IHK+tr1+/Iv9ra2tZO0QiUSw3WOHzEk0XFeskCzyO8EO8efOmtraW4KmpqUEPvUzJTa9a8MoOCIv5fB4+6Q2FQqZPGKRqYvOqlIJUb21PEfAxNjZG/MwMP8yVoiK0tqc4CCtg6xigadr8/LxTnhh5nPyXvYPveSJoRVSgmFH49+/fQ0NDd+7cwf+FhbvB5xdPiLP/AneWwZoVK28x4GQB/8pn3uZ3Mv38+ROdKh48eDCVSu3du3eb3bDyEoS/rybg6BYvhJ3+1iwHX/MIP7x9+/bYsWOc/2naHDtxXUecZ23ji1UQ2AtC/oP3XjgYmNDraQTOMJxyhmqII78T7kyOG8yfOHAWEDZDot4HTlERnJwOc9ANQpd4oyMLxmKVsuKUJBonKCSOF+/2r7+oL+aSvY+lzPGXXDthPHAE0i+ptXM6zkfJX4isdvGvaCdmvFqMfmJxot2gKQPr/X/2X9koDqGBSmqC3ObFkQXYLwvTN5U58gZBvkVrMvZVSIbtXBsWG8RwYpnkPw8EcO9GXED2kpwPO2rbZhlSA0axXd0h5YUg+/pKhM01h+wUSJgRn2tNmWUhO5U4OFgWlV/KrsjuUtaxLQ8aWKR2dlnUod7x9BnXpLK+WTMqQkvd5VoDXLBTeYpRkZsDTpEM8GxbHe74bNusy2Ir3pZ+26atfwGmMLS40aSrkQAAAABJRU5ErkJggg==" title="Informe o código de confirmação"></label>
+  </div>
+  <div style="width:28px;float:left;">
+    <img id="infraImgRecarregarCaptcha" title="Regerar as letras do código de confirmação" onclick="infraGerarNovoCaptcha('/infra_gerar_captcha.php?r=s&amp;c=d6a8c8b837ae7d050ed28dbd62d851dc40145246c7ad750fb2dfa4527fe3c488&amp;i=PESQUISA_PUBLICA1796129371497');" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLXJlbG9hZCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGQ9Ik0yIDEyQzIgMTYuOTcgNi4wMyAyMSAxMSAyMUMxMy4zOSAyMSAxNS42OCAyMC4wNiAxNy40IDE4LjRMMTUuOSAxNi45QzE0LjYzIDE4LjI1IDEyLjg2IDE5IDExIDE5QzQuNzYgMTkgMS42NCAxMS40NiA2LjA1IDcuMDVDMTAuNDYgMi42NCAxOCA1Ljc3IDE4IDEySDE1TDE5IDE2SDE5LjFMMjMgMTJIMjBDMjAgNy4wMyAxNS45NyAzIDExIDNDNi4wMyAzIDIgNy4wMyAyIDEyWiIgLz48L3N2Zz4=" tabindex="515">    
+    <audio id="infraAudioCaptchaMedia"><source id="infraSrcAudioCaptcha" src="/infra_js/infra_gerar_audio_captcha.php?v=5&amp;i=PESQUISA_PUBLICA1796129371497"></audio>
+    <img id="infraImgAudioCaptcha" title="Ouvir a narração das letras do código de confirmação" onclick="infraGerarAudioCaptcha('infraAudioCaptchaMedia', 'infraSrcAudioCaptcha', '5', 'PESQUISA_PUBLICA1796129371497')" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLXZvbHVtZS1oaWdoIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE0LDMuMjNWNS4yOUMxNi44OSw2LjE1IDE5LDguODMgMTksMTJDMTksMTUuMTcgMTYuODksMTcuODQgMTQsMTguN1YyMC43N0MxOCwxOS44NiAyMSwxNi4yOCAyMSwxMkMyMSw3LjcyIDE4LDQuMTQgMTQsMy4yM00xNi41LDEyQzE2LjUsMTAuMjMgMTUuNSw4LjcxIDE0LDcuOTdWMTZDMTUuNSwxNS4yOSAxNi41LDEzLjc2IDE2LjUsMTJNMyw5VjE1SDdMMTIsMjBWNEw3LDlIM1oiIC8+PC9zdmc+" tabindex="515">
+
+  </div>
+  <div style="float:left;">
+    <input type="text" id="txtInfraCaptcha" name="txtInfraCaptcha" class="infraText" value="" maxlength="6" tabindex="515">
+    <input type="hidden" id="hdnInfraCaptcha" name="hdnInfraCaptcha" value="1">
+  </div>
+</div>                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-6 mt-4 mt-sm-4 mt-xl-0 mt-lg-0 mt-md-0">
+                        <input type="submit" id="sbmPesquisar" name="sbmPesquisar" value="Pesquisar" class="infraButton">
+                        <input type="reset" id="sbmLimpar" name="sbmLimpar" value="Limpar" class="infraButton">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" id="txtNumeroDocumentoPesquisa" name="txtNumeroDocumentoPesquisa" class="infraText" value="" tabindex="516">
+        <input type="hidden" id="txtAssinante" name="txtAssinante" class="infraText" value="" tabindex="517">
+        <input type="hidden" id="hdnIdAssinante" name="hdnIdAssinante" class="infraText" value="">
+        <input type="hidden" id="txtDescricaoPesquisa" name="txtDescricaoPesquisa" class="infraText" value="" tabindex="518">
+        <input type="hidden" id="txtAssunto" name="txtAssunto" class="infraText" tabindex="519" value="">
+        <input type="hidden" id="hdnIdAssunto" name="hdnIdAssunto" class="infraText" value="">
+        <input type="hidden" id="txtSiglaUsuario1" name="txtSiglaUsuario1" onfocus="sugerirUsuario(this);" class="infraText" value="" tabindex="520">
+        <input type="hidden" id="txtSiglaUsuario2" name="txtSiglaUsuario2" class="infraText" value="" tabindex="521">
+        <input type="hidden" id="txtSiglaUsuario3" name="txtSiglaUsuario3" class="infraText" value="" tabindex="522">
+        <input type="hidden" id="txtSiglaUsuario4" name="txtSiglaUsuario4" class="infraText" value="" tabindex="523">
+        <input type="hidden" id="hdnSiglasUsuarios" name="hdnSiglasUsuarios" class="infraText" value="">
+        <input type="hidden" id="hdnSiglasUsuarios" name="hdnSiglasUsuarios" class="infraText" value="">
+                    <input type="hidden" id="hdnCId" name="hdnCId" class="infraText" value="PESQUISA_PUBLICA1796129371497">
+                <input id="partialfields" name="partialfields" type="hidden" value="sta_prot:P AND (dta_ger:[2026-06-01T00:00:00Z TO 2026-06-10T00:00:00Z] OR dta_inc:[2026-06-01T00:00:00Z TO 2026-06-10T00:00:00Z])">
+        <input id="requiredfields" name="requiredfields" type="hidden" value="">
+        <input id="as_q" name="as_q" type="hidden" value="">
+        <input type="hidden" id="hdnFlagPesquisa" name="hdnFlagPesquisa" value="1">
+    </form>
+
+    <div id="conteudo" class="retorno-ajax" style="width:99%;">
+        <table border="0" class="pesquisaResultado">
+            <tbody><tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016644/2026-52"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq1ks0Y4c22acCmmeURiWu49esuG9BMb5zrEzMIDTV7eZ" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq1ks0Y4c22acCmmeURiWu49esuG9BMb5zrEzMIDTV7eZ" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016644/2026-52</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016649/2026-85"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqxJDeuuQEGDSyPpZqH9qIsGigt_cv_ulxHupeYCiKpC4" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqxJDeuuQEGDSyPpZqH9qIsGigt_cv_ulxHupeYCiKpC4" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016649/2026-85</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016669/2026-56"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq0hD0DgoIY98eeEfOGmWZx7NagnMLScNqEq9bLVsNTJ-" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq0hD0DgoIY98eeEfOGmWZx7NagnMLScNqEq9bLVsNTJ-" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016669/2026-56</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016493/2026-32"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5Fwc_Fg8dLyoWfxIpaqm1K21gxkKJ42Ojo5HHQXYvg1" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Geração: Hídrica - Autorização nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5Fwc_Fg8dLyoWfxIpaqm1K21gxkKJ42Ojo5HHQXYvg1" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016493/2026-32</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016710/2026-94"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9IlXZRXTgSkqkNRORoVbVfKGXh53klQ7V-yvalNVn3T" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão Tarifária: Geração - Tarifa Bônus de Itaipu e Valores de Repasse nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9IlXZRXTgSkqkNRORoVbVfKGXh53klQ7V-yvalNVn3T" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016710/2026-94</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Gestão Tarifária e Regulação Econômica" title="Superintendência de Gestão Tarifária e Regulação Econômica" class="ancoraSigla">STR</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016707/2026-71"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9ITmTxzERJHu_hU0uTGMWUuqzEAeWX8M0uJcSfP2KAK" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Geração: Hídrica - Autorização nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9ITmTxzERJHu_hU0uTGMWUuqzEAeWX8M0uJcSfP2KAK" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016707/2026-71</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016515/2026-64"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq_JUFmF6xowZd09aAE87w7iPMtXD0dbydKURpPmzFrS1" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Assessoramento Jurídico: MPE/MPFF, PE/PF, Defensoria Pública e Poder Judiciário nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq_JUFmF6xowZd09aAE87w7iPMtXD0dbydKURpPmzFrS1" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016515/2026-64</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016562/2026-16"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzyaYPldMmAO8GqHW3t5z5lo5nkGz23ZqWsPO89jCuj_" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Assessoramento Jurídico: MPE/MPFF, PE/PF, Defensoria Pública e Poder Judiciário nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzyaYPldMmAO8GqHW3t5z5lo5nkGz23ZqWsPO89jCuj_" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016562/2026-16</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016525/2026-08"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq6r73veudWQcYMylmY6vfyV-0fnTdH0QP9SjGHLq_kIK" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq6r73veudWQcYMylmY6vfyV-0fnTdH0QP9SjGHLq_kIK" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016525/2026-08</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016526/2026-44"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq7WybUJ8F8QcjIAigUhK-iqwWak1vYYiuZD0cWk3vuvg" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq7WybUJ8F8QcjIAigUhK-iqwWak1vYYiuZD0cWk3vuvg" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016526/2026-44</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016534/2026-91"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq589APpd6hdeJezeHow7pzwdWSFZJVkWEdCUSZBpGjwp" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq589APpd6hdeJezeHow7pzwdWSFZJVkWEdCUSZBpGjwp" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016534/2026-91</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016529/2026-88"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq8P7NGFLFZP1DbmO5IyCFbZCWVDXDXPrz2TIeZMvmQdy" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq8P7NGFLFZP1DbmO5IyCFbZCWVDXDXPrz2TIeZMvmQdy" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016529/2026-88</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016530/2026-11"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2UZFgc9KZcc7IzK99g9reVMEFKmBFvhog7jfETe49TC" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2UZFgc9KZcc7IzK99g9reVMEFKmBFvhog7jfETe49TC" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016530/2026-11</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016531/2026-57"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzZcJitINUV-9a6JfrS6bNWMFl13wF9nE8IFLyoU1JE9" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzZcJitINUV-9a6JfrS6bNWMFl13wF9nE8IFLyoU1JE9" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016531/2026-57</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016510/2026-31"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq-zHi_t8wpfMG1TA-PAwQ4Hw0fl7MHvImhr23JtIT-8Q" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão de Contrato: Processo de Pagamento nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq-zHi_t8wpfMG1TA-PAwQ4Hw0fl7MHvImhr23JtIT-8Q" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016510/2026-31</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Assessoria Institucional" title="Assessoria Institucional" class="ancoraSigla">ASI</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016521/2026-11"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq209KNynwqeWjaNmI8OOnR-DJlRWbhgeNCzjWYoU9gd7" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq209KNynwqeWjaNmI8OOnR-DJlRWbhgeNCzjWYoU9gd7" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016521/2026-11</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016546/2026-15"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq8qbcC4OI975fzd7j4LcQa4OPmCRnldvKAthOhzvxFWk" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq8qbcC4OI975fzd7j4LcQa4OPmCRnldvKAthOhzvxFWk" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016546/2026-15</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016514/2026-10"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqwKHkrusGGxTzLa_BGpfG0A5PO6qURu9Lwe3zcWrDobK" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização da Transmissão: Acompanhamento Diferenciado de Empreendimentos nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqwKHkrusGGxTzLa_BGpfG0A5PO6qURu9Lwe3zcWrDobK" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016514/2026-10</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016561/2026-63"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqy7r7K0jckheONLhIGKIO9BjpL6YNgkdJCE0k5PQyNZ3" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqy7r7K0jckheONLhIGKIO9BjpL6YNgkdJCE0k5PQyNZ3" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016561/2026-63</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016683/2026-50"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq_3f1xEm_Zr1508BW7RAmNovnp6yn3kiLJy72cKnZCIV" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização da Transmissão: Acompanhamento Diferenciado de Empreendimentos nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq_3f1xEm_Zr1508BW7RAmNovnp6yn3kiLJy72cKnZCIV" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016683/2026-50</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016718/2026-51"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzaGb73iK6OZlZ9XJESdesmL0FFIAMOz-Uwgh1HI189L" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização da Geração: Ação Fiscalizadora - Implantação nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzaGb73iK6OZlZ9XJESdesmL0FFIAMOz-Uwgh1HI189L" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016718/2026-51</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016585/2026-12"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqybWUkQpQ2lX5cgFBgKHNhO-RGVs42m_MLRN9ASMdSWx" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Geração: Não Hídrica - Registro de Capacidade Reduzida nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqybWUkQpQ2lX5cgFBgKHNhO-RGVs42m_MLRN9ASMdSWx" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016585/2026-12</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016589/2026-09"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq-bkhDF3O5m5Uk2sQorAGIJTnfvWMQ8MjagxIH9Bt1iy" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Gestão da Informação: Cadastro Institucional da ANEEL nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq-bkhDF3O5m5Uk2sQorAGIJTnfvWMQ8MjagxIH9Bt1iy" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016589/2026-09</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" title="Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica" class="ancoraSigla">SCE</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016743/2026-34"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5llXJuSF3p3CSuJgVROKJZwAjZyTqiQTxyRWaV7V12i" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização da Transmissão: Acompanhamento Diferenciado de Empreendimentos nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5llXJuSF3p3CSuJgVROKJZwAjZyTqiQTxyRWaV7V12i" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016743/2026-34</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016617/2026-80"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2soRgursCwYj1iwCIa3WaDA_g5_aZzmYjKT9orckjIn" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização da Transmissão: Acompanhamento Diferenciado de Empreendimentos nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2soRgursCwYj1iwCIa3WaDA_g5_aZzmYjKT9orckjIn" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016617/2026-80</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016569/2026-20"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2V9Ra7qfpoprosdm8TvQs2bL2cOrhFVulbZEZhPBigS" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Geração: Transferência de Titularidade nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2V9Ra7qfpoprosdm8TvQs2bL2cOrhFVulbZEZhPBigS" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016569/2026-20</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016567/2026-31"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9BId2H-VPm-wFvNsmBhvFMtx5GMFAI72-NwXGCSFLB4" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Geração: Transferência de Titularidade nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9BId2H-VPm-wFvNsmBhvFMtx5GMFAI72-NwXGCSFLB4" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016567/2026-31</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016583/2026-23"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2sX2uM3ZJjwYHugFJFkWWwJljPkYcpXwdmZNkCoyRBR" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Geração: Transferência de Titularidade nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2sX2uM3ZJjwYHugFJFkWWwJljPkYcpXwdmZNkCoyRBR" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016583/2026-23</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016692/2026-41"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq1gcZZ7MJvO5oNRa4QxytCnVkP9TLe1qn7MWf98btJFl" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Regulação da Distribuição: Pleitos sobre Serviços de Distribuição nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq1gcZZ7MJvO5oNRa4QxytCnVkP9TLe1qn7MWf98btJFl" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016692/2026-41</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016502/2026-95"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq49Fz2jUU9vS6Pqrm-RbPrXtdafIyalKhWH_dRb9asmN" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Processo Externo - Pendente de Classificação pela Unidade Destinatária nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq49Fz2jUU9vS6Pqrm-RbPrXtdafIyalKhWH_dRb9asmN" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016502/2026-95</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016557/2026-03"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqxpr0oB3afoh-H4ygoE6vjdlLKzl2hmv4gYdtrVVOWUk" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqxpr0oB3afoh-H4ygoE6vjdlLKzl2hmv4gYdtrVVOWUk" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016557/2026-03</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016584/2026-78"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqxvxQji_U7jcH3M2FUQcFX7f45VHunpTcHDsqUj7JmxF" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqxvxQji_U7jcH3M2FUQcFX7f45VHunpTcHDsqUj7JmxF" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016584/2026-78</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016592/2026-14"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq013xPfmY3EG9u5nW_b8gPtAx88Vi7IDxhhuhShBnRnk" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq013xPfmY3EG9u5nW_b8gPtAx88Vi7IDxhhuhShBnRnk" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016592/2026-14</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016594/2026-11"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2yoPO5dLjNGtVGwrT1ukpImDNFTAZsJBhKmwt8sBnZy" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq2yoPO5dLjNGtVGwrT1ukpImDNFTAZsJBhKmwt8sBnZy" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016594/2026-11</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016610/2026-68"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq4Xp-ndKyN6MNyXtxyIx2pg8JFX34GUHLdbXMvryPkGN" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq4Xp-ndKyN6MNyXtxyIx2pg8JFX34GUHLdbXMvryPkGN" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016610/2026-68</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016631/2026-83"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqwqqqhGwCguLBDEsDPNOdxPf8_gUZduU_JAsxB4424pS" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqwqqqhGwCguLBDEsDPNOdxPf8_gUZduU_JAsxB4424pS" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016631/2026-83</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016698/2026-18"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq4uuggrk8zk6UwpCDPyF8P6j290BekZscjfP7HoCTMX6" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq4uuggrk8zk6UwpCDPyF8P6j290BekZscjfP7HoCTMX6" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016698/2026-18</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016711/2026-39"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9qcgjybAAHda6mkAu9WtwZUHXf2Hho-ZG0H1IgwYrsV" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Ouvidoria Setorial: Demandas dos Consumidores nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq9qcgjybAAHda6mkAu9WtwZUHXf2Hho-ZG0H1IgwYrsV" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016711/2026-39</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016629/2026-12"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5Z7AxI1vEgnweq32fPaJNFq_ybboO7jFMSQWAWhb-Xh" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Outorga de Transmissão: Gestão de Garantias Financeiras nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5Z7AxI1vEgnweq32fPaJNFq_ybboO7jFMSQWAWhb-Xh" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016629/2026-12</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016548/2026-12"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq-AbB8VnY3nGvJk5E6cL7LAKWJwampuSAi7SLaDIXzcJ" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Assessoramento Jurídico: MPE/MPFF, PE/PF, Defensoria Pública e Poder Judiciário nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq-AbB8VnY3nGvJk5E6cL7LAKWJwampuSAi7SLaDIXzcJ" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016548/2026-12</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016550/2026-83"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5Ot5VgimOQ3wNyFnNXD94ZztFy5ALyDiDDJ0mPNrOBU" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Assessoramento Jurídico: MPE/MPFF, PE/PF, Defensoria Pública e Poder Judiciário nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5Ot5VgimOQ3wNyFnNXD94ZztFy5ALyDiDDJ0mPNrOBU" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016550/2026-83</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016703/2026-92"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5t0DzlBhkHbbSql_79bSzDF-QPi6A2VfhswK9dBbOcl" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização Econômica e Financeira: Informações Contábeis BMP, RIT e PAC nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq5t0DzlBhkHbbSql_79bSzDF-QPi6A2VfhswK9dBbOcl" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016703/2026-92</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016496/2026-76"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq0G5l9S7uY_1iCBTAK1u4xhp8-XwwOa1cBxshc2p9HwZ" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Fiscalização da Geração: Ação Fiscalizadora - Operação e Manutenção nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq0G5l9S7uY_1iCBTAK1u4xhp8-XwwOa1cBxshc2p9HwZ" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016496/2026-76</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016653/2026-43"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq3HgYHsrNHU0Ih5DwagPf49SgrhsIynISQ0s4r0ynERb" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq3HgYHsrNHU0Ih5DwagPf49SgrhsIynISQ0s4r0ynERb" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016653/2026-43</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016657/2026-21"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq1MuDhjxN2oVTnLLvkJMMcRkb9KKI8kupgvlFuXC5ssV" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq1MuDhjxN2oVTnLLvkJMMcRkb9KKI8kupgvlFuXC5ssV" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016657/2026-21</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016666/2026-12"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq4qRcd3UlGFKbWSfKECZxYptuz4WWAogDcDhQ-5zLCdO" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq4qRcd3UlGFKbWSfKECZxYptuz4WWAogDcDhQ-5zLCdO" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016666/2026-12</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016616/2026-35"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq0cPCQZwUPzJ36R03m8oqzLfIM0LKlUxDOjiHguuj3HR" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Processo Externo - Pendente de Classificação pela Unidade Destinatária nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq0cPCQZwUPzJ36R03m8oqzLfIM0LKlUxDOjiHguuj3HR" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016616/2026-35</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016600/2026-22"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq3F0nFC_eruKRUx6aRB5WYINx1uj85jRyiQ3E4VG6G9q" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq3F0nFC_eruKRUx6aRB5WYINx1uj85jRyiQ3E4VG6G9q" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016600/2026-22</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016602/2026-11"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq11e-JeJ4VzfMwcYkllIOddHR8UaDwRijMFuLEeFZs0A" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boq11e-JeJ4VzfMwcYkllIOddHR8UaDwRijMFuLEeFZs0A" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016602/2026-11</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+<tr class="pesquisaTituloRegistro">
+<td colspan="2" class="pesquisaTituloEsquerda" data-prot="48500.016605/2026-55"><a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzsWuA-b2j_OiuptKUqCtsAtC-gHpNB6TtqLdfq0GjKk" title="Acessar" target="_blank" class="arvore" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);"><img border="0" src="imagens/arvore.svg" alt="Acessar" title="Acessar" class="arvore"></a>Relações Interinstitucionais: Poderes Executivo Federal, Estadual, Municipal e do Distrito Federal nº<a href="md_pesq_processo_exibir.php?wt7h6hFBI_9S3DJjGLl0dpQiiSEQL4RcICP821UP_Zu3te9Mz8pMgdSFPXZPRHsDc8jMQ17erGYJfOcrc-boqzsWuA-b2j_OiuptKUqCtsAtC-gHpNB6TtqLdfq0GjKk" title="Acessar" target="_blank" class="protocoloNormal processoVisitado" onclick="infraLimparFormatarTrAcessada(this.parentNode.parentNode);">48500.016605/2026-55</a></td>
+<td class="pesquisaTituloDireita">
+</td></tr>
+<tr>
+<td class="pesquisaMetatag" width="33%"><b>Unidade:</b> <a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+<td class="pesquisaMetatag" width="33%">
+</td><td class="pesquisaMetatag" width="33%"><b>Data:</b> 10/06/2026</td>
+</tr>
+</tbody>
+        </table>
+        <div class="ajax-loading" style="position: absolute; width: 97%; background: rgb(248, 248, 248); padding: 7px 10px 4px; text-align: center; display: none;">
+            <div class="d-flex justify-content-center align-items-center">
+                <img src="../../../infra_css/svg/aguarde.svg" alt="" style="d-inline-block">
+                <span>Pesquisando...</span>
+            </div>
+        </div>
+        <div class="total-registros-infinite"></div>
+    </div>
+    <div id="divInfraAjaxtxtParticipante" class="infraAjaxAutoCompletar"></div><div id="divInfraAjaxtxtUnidade" class="infraAjaxAutoCompletar"></div></div>
+</div>
+</div>
+<input type="hidden" id="hdnInfraPrefixoCookie" name="hdnInfraPrefixoCookie" value="ANEEL_SEI_">
+<div id="infraDivImpressao" class="infraImpressao"></div>
+<div id="infraBs-xs" class="d-none d-xs-block"></div>
+<div id="infraBs-sm" class="d-none d-sm-block"></div>
+<div id="infraBs-md" class="d-none d-md-block"></div>
+<div id="infraBs-lg" class="d-none d-lg-block"></div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2d3923695cd14d13bf5c35c224b971df&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a632365baeeb2fff',t:'MTc5NjEyOTM3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a632365baeeb2fff',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe>
+
+</body></html>
