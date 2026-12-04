@@ -91,14 +91,14 @@ impactos para o setor, pontos de atenção e classificação de prioridade.
 - Python;
 - biblioteca padrão `csv`, `dataclasses`, `datetime`, `pathlib` e `urllib.parse`;
 - BeautifulSoup4 para parsing de HTML;
-- Selenium para integração de navegador;
+- Selenium e `undetected_chromedriver` no módulo de navegação atual;
 - `unittest` para os testes existentes.
 
-O código atual de `sei_browser.py` também importa `undetected_chromedriver`;
-versões anteriores usavam a inicialização padrão do Selenium com Selenium
-Manager. A dependência atual está registrada como estado do código, não como
-método aprovado ou validado para acesso ao portal. O Selenium Manager não é
-usado pelo código atual do navegador.
+O código do navegador mudou ao longo do histórico: versões anteriores usavam
+Selenium padrão com Selenium Manager; a versão atual importa
+`undetected_chromedriver`. A presença dessa dependência não comprova que o fluxo
+atual funcione ou que seu uso seja autorizado. A resolução do CAPTCHA é manual;
+não há resolução automática.
 
 ### Consideradas para etapas futuras, ainda não implementadas
 
@@ -134,9 +134,11 @@ usado pelo código atual do navegador.
 - Estrutura inicial Python com o pacote `aneel_monitor`;
 - importação manual de um CSV por `read_manifest`;
 - parser independente de Selenium para páginas de resultados e detalhes do SEI;
-- módulo `sei_browser.py` para abrir a Pesquisa Pública, aguardar a ação do
-  usuário, capturar o HTML renderizado, salvar o arquivo de resultados e chamar
-  o parser;
+- modelos `Processo`, `Protocolo` e `Andamento` com dataclasses;
+- funções `parse_search_results` e `parse_process_detail` em
+  `sei_html_parser.py`, independentes do navegador;
+- módulo `sei_browser.py` com o fluxo assistido para abrir a Pesquisa Pública,
+  aguardar a ação do usuário, capturar HTML e chamar o parser de resultados;
 - representação dos registros como `CollectionItem`;
 - validação de colunas e campos obrigatórios, datas ISO e URLs HTTP/HTTPS;
 - resolução de caminhos relativos ao CSV e verificação de que os documentos
@@ -148,22 +150,25 @@ usado pelo código atual do navegador.
 ### Validações concluídas e limites da evidência
 
 - Os testes automatizados do parser passaram usando fixtures HTML locais.
-- Em uma execução de parsing sobre o fragmento renderizado real fornecido pelo
-  usuário, foram extraídos 50 processos e suas URLs.
+- O arquivo local `data/resultados_renderizados.html` foi lido novamente nesta
+  revisão: o parser extraiu 50 processos e identificou URLs para os 50.
+- A Pesquisa Pública, a captura do HTML em disco e a abertura dos links em abas
+  independentes foram relatadas como executadas com sucesso pelo usuário.
+- O usuário também relatou que os links abriram em janela anônima. Isso é
+  registrado como observação, não como procedimento de acesso nem autorização
+  para contornar CAPTCHA ou outras proteções.
 - O parser de detalhes foi validado com uma fixture baseada na página de detalhe
   fornecida: foram extraídos os campos disponíveis, protocolos e andamentos.
-- O salvamento do HTML e o encadeamento com o parser têm testes com navegador
-  simulado; isso não comprova, por si só, uma execução real bem-sucedida da
-  versão atual do navegador.
-- O usuário relatou que executou a Pesquisa Pública, gerou
-  `data/resultados_renderizados.html` e conseguiu abrir URLs individuais dos
-  processos fora da aba original e em janela anônima. Esses relatos não foram
-  reproduzidos nesta atualização e não constituem autorização para automatizar
-  acessos ou contornar controles do portal.
-- O código atual de `sei_browser.py` foi alterado desde os testes simulados e
-  ainda não teve seu fluxo completo revalidado nesta atualização. Uma execução
-  reportada anteriormente falhou durante a consulta HTTPS de uma dependência de
-  driver, por erro de validação de certificado.
+- O parser também foi executado anteriormente com o HTML de detalhe fornecido,
+  extraindo metadados, protocolos e andamentos; os testes versionados continuam
+  usando fixtures locais.
+- O fluxo atual do navegador não foi revalidado ao vivo nesta revisão. Os testes
+  de `sei_browser.py` mockam `selenium.webdriver.Chrome`, enquanto a versão atual
+  do módulo inicializa o navegador por outra dependência; portanto, esses testes
+  não comprovam a inicialização atual do navegador.
+- Uma execução anterior reportou falha de validação de certificado durante a
+  consulta HTTPS de uma dependência de driver. Esse resultado pertence àquela
+  execução e não foi reproduzido nesta revisão.
 - A interação com o CAPTCHA permanece manual; não existe resolução automática.
 
 O código atual está em `src/aneel_monitor/collection.py`; os testes estão em
@@ -173,15 +178,18 @@ demonstração e teste.
 
 ### Ainda não implementado
 
-- coleta validada e estruturada dos detalhes dos processos;
-- produção de JSON de detalhes;
-- download de processos e documentos;
+- coleta dos detalhes dos processos a partir das URLs;
+- persistência dos HTMLs de detalhe e geração de JSON estruturado;
+- download automático de PDFs e outros documentos;
 - banco de dados SQLite;
+- histórico de execuções;
 - extração de texto dos documentos;
-- integração com Databricks;
+- OCR;
+- IA e integração com Databricks;
 - classificação por IA;
+- classificação regulatória;
 - geração do relatório executivo;
-- interface desktop;
+- interface gráfica final;
 - executável final.
 
 Uma tentativa anterior de acesso automatizado à Pesquisa Pública do SEI retornou
@@ -201,30 +209,43 @@ proteções faz parte do escopo autorizado do projeto.
 - A coleta deve permanecer desacoplada das etapas de análise para permitir
   diferentes fontes de entrada no futuro.
 - A coleta existente inclui importação manual por CSV, parsers independentes
-  para HTML de resultados e detalhes, e um módulo de navegador cuja execução
-  completa deve ser revalidada.
+  para HTML de resultados e detalhes e o fluxo assistido `SeiBrowser`; a
+  execução atual do navegador ainda precisa ser revalidada.
 - O CAPTCHA deve ser resolvido pelo usuário; não automatizar nem contornar
   proteções.
-- SQLite, Databricks, extração, relatório, interface e executável permanecem como
-  trabalho futuro e não devem ser tratados como funcionalidades existentes.
+- Os parsers recebem HTML e não dependem de Selenium; o navegador é uma camada
+  separada de captura.
+- A coleta dos detalhes e a escrita de HTML/JSON individuais ainda não estão
+  implementadas.
+- SQLite, histórico, download de PDFs, OCR, IA, classificação, Databricks,
+  relatórios, interface gráfica final e executável permanecem como trabalho
+  futuro.
 
 ## Funcionalidades futuras
 
-### Próxima fase aprovada — Fase 3: coleta de detalhes dos processos
+### Próxima fase — Fase 3: coleta de detalhes dos processos
 
-O escopo planejado é:
+O objetivo é transformar as URLs já obtidas em dados estruturados:
 
-1. Obter as URLs dos processos a partir dos resultados já capturados.
-2. Abrir cada processo por um método de acesso apropriado e autorizado.
-3. Salvar o HTML individual do processo.
-4. Processar o HTML com o parser de detalhes existente.
-5. Produzir JSON estruturado.
-6. Validar inicialmente os cinco primeiros processos.
+Pesquisa → lista de processos → URLs → captura do HTML de cada processo →
+parser de detalhes existente → JSON estruturado.
 
-Esta fase ainda não foi implementada. SQLite, download de PDFs, OCR, IA,
-Databricks, relatórios e interface gráfica não fazem parte dela. A execução deve
-respeitar as condições de acesso do portal e não contornar CAPTCHA ou outras
-proteções.
+O escopo inicial é processar somente os cinco primeiros processos, salvar os
+HTMLs individuais e gerar um JSON por processo. A fase ainda não foi
+implementada; deve usar acesso apropriado e não automatizar nem contornar o
+CAPTCHA.
+
+### Descobertas Técnicas Importantes
+
+- O HTML renderizado dos resultados contém as URLs individuais dos processos.
+- O parser encontrou 50 processos e URLs no arquivo local
+  `data/resultados_renderizados.html`.
+- O usuário relatou que as URLs são reutilizáveis e abriram em abas
+  independentes; também relatou abertura em janela anônima. Isso não altera as
+  condições de acesso nem autoriza automatizar uma etapa protegida.
+- Essa disponibilidade de referências pode simplificar a organização da
+  coleta dos detalhes, desde que qualquer acesso futuro respeite as regras da
+  fonte.
 
 ### Outras funcionalidades futuras
 

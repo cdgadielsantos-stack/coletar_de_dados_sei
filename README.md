@@ -70,37 +70,55 @@ py -3 -m unittest discover -s tests -v
 O parsing usa BeautifulSoup4. A navegação automatizada não faz parte do parsing
 offline descrito acima.
 
-## Estado validado e limites
+## Componentes atuais
 
-O parser de resultados foi executado sobre um fragmento real renderizado
-fornecido para o projeto e extraiu 50 processos e as URLs que estavam no HTML.
-O parser de detalhes passou testes com fixture baseada na página de detalhe
-fornecida. Os testes do fluxo de navegador verificam salvamento e chamada ao
-parser com um navegador simulado; eles não comprovam que a versão atual inicia e
-conclui uma sessão real no portal.
+- **SeiBrowser** (`aneel_monitor.sei_browser`): fluxo assistido para abrir a
+  Pesquisa Pública, aguardar a ação do usuário, capturar o HTML e acionar o
+  parser de resultados. A execução completa da implementação atual ainda
+  precisa ser revalidada.
+- **Models** (`aneel_monitor.models`): dataclasses `Processo`, `Protocolo` e
+  `Andamento`.
+- **Parsers** (`aneel_monitor.sei_html_parser`): `parse_search_results` e
+  `parse_process_detail` recebem HTML e extraem dados sem iniciar navegação.
+- **Collection** (`aneel_monitor.collection`): importação e validação de
+  manifesto CSV; não baixa documentos.
 
-O usuário relatou que gerou `data/resultados_renderizados.html` e abriu URLs
-individuais de processos fora da aba original e em janela anônima. Essa
-observação não foi reproduzida nesta atualização e não constitui autorização
-para automatizar acessos ou evitar controles do portal.
+## Validações e observações registradas
 
-A interação com CAPTCHA deve permanecer manual. Não há download automático de
-documentos, persistência em banco, OCR, IA, integração Databricks, relatórios ou
-interface gráfica implementados.
+Nesta revisão, o parser foi executado localmente sobre
+`data/resultados_renderizados.html`: identificou 50 processos e URLs para todos
+eles. A pesquisa no portal, a captura e o salvamento do HTML foram relatados
+como bem-sucedidos pelo usuário. O parser de detalhes foi validado por testes
+com fixture local e, anteriormente, com o HTML de detalhe fornecido.
 
-## Próxima fase aprovada: Fase 3 — coleta de detalhes
+O usuário relatou que as URLs são reutilizáveis e abriram em abas
+independentes; também relatou abertura em janela anônima. Esses relatos são
+registrados como observações, não como procedimento de acesso ou autorização
+para automatizar ou contornar CAPTCHA e outras proteções. A resolução do CAPTCHA
+permanece manual.
 
-O plano é obter as URLs dos processos por método autorizado, abrir cada processo,
-salvar seu HTML, processá-lo com o parser existente e produzir JSON estruturado.
-A validação inicial será limitada aos cinco primeiros processos. Esta fase ainda
-não foi implementada e não inclui SQLite, download de PDFs, OCR, IA, Databricks,
-relatórios ou interface gráfica.
+O código atual de `SeiBrowser` importa `undetected_chromedriver`; a presença da
+dependência não comprova funcionamento ou autorização para acesso ao portal.
+Versões anteriores usaram Selenium padrão com Selenium Manager.
 
-As tecnologias presentes no protótipo incluem Python, BeautifulSoup4, Selenium
-e `unittest`. O módulo de navegador atual importa `undetected_chromedriver`, mas
-isso não deve ser interpretado como método validado ou aprovado para acesso ao
-portal; o fluxo ao vivo precisa ser revalidado por uma abordagem compatível com
-as condições de acesso. Versões anteriores usaram Selenium Manager, que não é
-usado pelo módulo atual. A tecnologia da interface ainda não foi decidida:
-Tkinter foi usado em versões anteriores; Tkinter, CustomTkinter e PySide6 foram
-considerados, com PySide6 como principal candidata atual.
+## Próxima fase: Fase 3 — coleta de detalhes
+
+Objetivo: transformar as URLs em dados estruturados.
+
+```text
+Pesquisa -> lista de processos -> URLs -> HTML de cada processo
+         -> parser de detalhes -> JSON estruturado
+```
+
+O escopo inicial é processar apenas os cinco primeiros processos, salvar os
+HTMLs em `data/processos/` e gerar um JSON estruturado por processo em
+`data/json/`, reutilizando o parser existente. A coleta de detalhes ainda não
+está implementada.
+
+Ainda não existem SQLite, histórico de execuções, download de PDFs, OCR, IA,
+classificação regulatória, relatórios ou interface gráfica final.
+
+As tecnologias presentes incluem Python, BeautifulSoup4, Selenium,
+`undetected_chromedriver` no módulo atual e `unittest`. Para a futura interface,
+Tkinter, CustomTkinter e PySide6 foram avaliados; PySide6 continua sendo a
+principal candidata, sem decisão definitiva.

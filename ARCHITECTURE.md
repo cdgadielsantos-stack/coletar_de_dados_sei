@@ -1,9 +1,9 @@
 # Arquitetura planejada
 
-> Este documento descreve a arquitetura planejada. No estado atual, estão
-> implementados a importação manual por CSV e parsers offline de HTML. Há também
-> um módulo de navegador, mas sua execução completa na versão atual ainda não foi
-> revalidada; não deve ser presumida como coleta operacional validada.
+> Este documento descreve a arquitetura planejada e separa os componentes
+> presentes no código das etapas ainda não implementadas. A captura assistida
+> pelo navegador existe, mas sua execução completa na versão atual ainda não foi
+> revalidada.
 
 ## Princípios
 
@@ -36,13 +36,27 @@ não tentar contorná-la.
 
 **Implementação existente:** `src/aneel_monitor/collection.py` lê um manifesto
 CSV local, valida campos e caminhos e devolve objetos `CollectionItem`.
-`src/aneel_monitor/sei_html_parser.py` analisa HTML local de resultados e de
-detalhes. O módulo `src/aneel_monitor/sei_browser.py` contém o fluxo para abrir a
-Pesquisa Pública, aguardar a ação manual do usuário, capturar o HTML renderizado,
-salvá-lo e chamar o parser. O salvamento e o encadeamento com o parser foram
-testados com navegador simulado; o fluxo completo do navegador na versão atual
-não está validado. A pesquisa e a resolução do CAPTCHA são ações humanas. O
-conector não baixa documentos.
+
+#### SeiBrowser
+
+`src/aneel_monitor/sei_browser.py` contém o fluxo assistido para abrir a Pesquisa
+Pública, aguardar a ação do usuário, capturar o HTML renderizado, salvá-lo em
+`data/resultados_renderizados.html` e chamar o parser de resultados. A resolução
+do CAPTCHA permanece manual. A implementação atual depende de
+`undetected_chromedriver`, mas isso não comprova funcionamento ou autorização do
+fluxo atual; a inicialização real precisa ser revalidada. Não há download de
+documentos.
+
+#### Models
+
+`src/aneel_monitor/models.py` define as dataclasses `Processo`, `Protocolo` e
+`Andamento`, usadas como representação estruturada dos dados extraídos.
+
+#### Parsers
+
+`src/aneel_monitor/sei_html_parser.py` expõe `parse_search_results` e
+`parse_process_detail`. Ambos recebem HTML e retornam modelos; não iniciam
+navegação nem dependem do Selenium.
 
 ### Process Detail Collection (Planejada)
 
@@ -54,9 +68,10 @@ por um método autorizado. O fluxo planejado deverá:
 - chamar o parser de detalhes existente;
 - produzir JSON estruturado.
 
-O escopo inicial previsto é validar os cinco primeiros processos. Esta camada
-não está implementada; qualquer acesso deverá observar as condições do portal e
-não contornar CAPTCHA ou outras proteções.
+O escopo inicial previsto é processar os cinco primeiros processos, salvar cada
+HTML em `data/processos/` e gerar JSON em `data/json/`. Esta camada ainda não
+está implementada; qualquer acesso deverá observar as condições do portal e não
+automatizar nem contornar CAPTCHA ou outras proteções.
 
 ### Storage — armazenamento local
 
@@ -178,48 +193,45 @@ de arquivos e metadados deve continuar disponível como alternativa.
 
 ### Descobertas Técnicas Importantes
 
-- O parser processou um fragmento real renderizado de resultados e extraiu 50
-  processos, incluindo as URLs presentes no HTML.
+- O arquivo `data/resultados_renderizados.html` foi processado localmente nesta
+  revisão: o parser encontrou 50 processos e URLs para todos eles.
 - Os testes locais também validam o parser de detalhes usando uma fixture baseada
   na página fornecida.
-- O usuário relatou que as URLs individuais abriram fora da aba de resultados e
-  em janela anônima. Esse acesso não foi reproduzido nesta atualização e não
-  estabelece autorização para automatizar navegação ou contornar proteções.
-- O salvamento do HTML e sua passagem ao parser foram verificados por testes com
-  navegador simulado; isso não substitui a validação do fluxo ao vivo.
-- A disponibilidade de URLs individuais pode simplificar a organização dos
-  dados de detalhe, mas não altera os requisitos de autorização e acesso do
-  portal.
+- O usuário relatou a execução bem-sucedida da pesquisa, a gravação do HTML e a
+  abertura de links em abas independentes e em janela anônima. Esses relatos não
+  são autorização para automatizar acesso nem para contornar proteções.
+- As URLs estão presentes no HTML e podem ser usadas como referências; a coleta
+  futura deve continuar sujeita às condições de acesso da fonte.
 
-### Próxima fase aprovada — Fase 3: coleta de detalhes dos processos
+### Próxima fase — Fase 3: coleta de detalhes dos processos
 
-Planeja-se obter as URLs dos resultados, abrir os processos por método
-autorizado, salvar o HTML individual, usar o parser existente e produzir JSON.
-A validação inicial será limitada aos cinco primeiros processos. SQLite,
-download de PDFs, OCR, IA, Databricks, relatórios e interface gráfica estão fora
-do escopo desta fase. A fase ainda não começou.
+Fluxo planejado: pesquisa → lista de processos → URLs → captura do HTML de cada
+processo → parser de detalhes existente → JSON estruturado. O escopo inicial
+limita-se aos cinco primeiros processos e inclui salvar HTML em
+`data/processos/` e JSON em `data/json/`. Ainda não há coletor de detalhes nem
+repositório desses arquivos no código atual.
 
 ### Tecnologias utilizadas
 
 - Python;
 - BeautifulSoup4;
 - Selenium;
-- `undetected_chromedriver` está importado pelo módulo de navegador atual, mas
-  esse estado do código não representa aprovação nem validação de uso no portal;
+- `undetected_chromedriver` está importado pelo módulo de navegador atual; isso
+  descreve o código presente, não valida nem aprova o fluxo de acesso;
 - `unittest`.
 
-O repositório contém um módulo de navegador Selenium, mas a execução completa da
-versão atual não está revalidada. A captura/salvamento e a chamada ao parser
-foram testados com navegador simulado. Não há resolução automática de CAPTCHA.
-Versões anteriores usaram Selenium Manager; ele não é usado pelo módulo de
-navegador atual.
+Não há resolução automática de CAPTCHA. Versões anteriores usaram Selenium
+padrão com Selenium Manager; essa não é a inicialização do módulo atual.
 
 | Camada | Estado |
 | --- | --- |
-| Collection | Importação CSV e parsers offline implementados; captura pelo navegador presente, mas fluxo completo não revalidado; sem download |
+| Collection | Importação CSV, modelos e parsers offline presentes; captura assistida existe, mas execução atual não revalidada |
 | Storage | Planejada; SQLite não implementado |
 | Documents | Verificação de existência do arquivo; extração não implementada |
 | AI | Planejada; Databricks não integrado |
 | Analysis | Planejada; classificação não implementada |
 | Reports | Planejada; relatório não implementado |
-| Interface | Planejada; não implementada |
+| Interface | Planejada; Tkinter, CustomTkinter e PySide6 avaliados; PySide6 é a principal candidata |
+
+Ainda não existem SQLite, histórico de execuções, download automático de PDFs,
+OCR, IA, classificação regulatória ou interface gráfica final.
