@@ -1,10 +1,10 @@
 from pathlib import Path
 
-import undetected_chromedriver as uc
-from selenium.webdriver.chrome.options import Options
+from selenium import webdriver
 from selenium.webdriver.remote.webdriver import WebDriver
 
 from .models import Processo
+from .process_detail_collector import ProcessDetailCollector
 from .sei_html_parser import parse_search_results
 
 
@@ -19,45 +19,27 @@ MENSAGEM_AGUARDAR_USUARIO = (
 
 class SeiBrowser:
     def __init__(self, output_path: Path = RESULTADOS_HTML_PATH) -> None:
-        options = Options()
-
-        options.add_argument(
-            "--disable-blink-features=AutomationControlled"
-        )
-
-        self._driver: WebDriver = uc.Chrome(
-            options=options
-        )
-
-        self._driver.execute_cdp_cmd(
-            "Page.addScriptToEvaluateOnNewDocument",
-            {
-                "source": """
-                    Object.defineProperty(
-                        navigator,
-                        'webdriver',
-                        {
-                            get: () => undefined
-                        }
-                    );
-                """
-            }
-        )
-
+        self._driver: WebDriver = webdriver.Chrome()
         self._output_path = Path(output_path)
 
     def abrir_pesquisa_publica(self) -> None:
-        self._driver.get(PESQUISA_PUBLICA_URL)
+        self.abrir_url(PESQUISA_PUBLICA_URL)
+
+    def abrir_url(self, url: str) -> None:
+        self._driver.get(url)
 
     def aguardar_usuario(self) -> None:
         print(MENSAGEM_AGUARDAR_USUARIO)
         input()
 
     def capturar_processos(self) -> list[Processo]:
-        html = self._driver.page_source
+        html = self.capturar_html()
         self._output_path.parent.mkdir(parents=True, exist_ok=True)
         self._output_path.write_text(html, encoding="utf-8")
         return parse_search_results(html, base_url=PESQUISA_PUBLICA_URL)
+
+    def capturar_html(self) -> str:
+        return self._driver.page_source
 
     def fechar(self) -> None:
         self._driver.quit()
@@ -76,6 +58,7 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                 f"data: {processo.data or 'não informada'} | "
                 f"unidade: {processo.unidade or 'não informada'}"
             )
+        ProcessDetailCollector(browser).collect(processos)
     finally:
         browser.fechar()
 

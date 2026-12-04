@@ -28,6 +28,9 @@ class SeiBrowserTests(unittest.TestCase):
 
         with (
             patch("aneel_monitor.sei_browser.webdriver.Chrome") as chrome,
+            patch(
+                "aneel_monitor.process_detail_collector.ProcessDetailCollector.collect"
+            ) as collect_details,
             patch("builtins.input", return_value="") as user_input,
             redirect_stdout(output),
         ):
@@ -36,6 +39,7 @@ class SeiBrowserTests(unittest.TestCase):
 
         chrome.return_value.get.assert_called_once_with(PESQUISA_PUBLICA_URL)
         user_input.assert_called_once_with()
+        collect_details.assert_called_once()
         chrome.return_value.quit.assert_called_once_with()
         self.assertEqual(self.output_path.read_text(encoding="utf-8"), html)
         self.assertIn(MENSAGEM_AGUARDAR_USUARIO, output.getvalue())
@@ -49,6 +53,9 @@ class SeiBrowserTests(unittest.TestCase):
 
         with (
             patch("aneel_monitor.sei_browser.webdriver.Chrome") as chrome,
+            patch(
+                "aneel_monitor.process_detail_collector.ProcessDetailCollector.collect"
+            ),
             patch("builtins.input", return_value=""),
             redirect_stdout(output),
         ):

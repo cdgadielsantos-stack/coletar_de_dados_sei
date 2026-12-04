@@ -94,11 +94,9 @@ impactos para o setor, pontos de atenção e classificação de prioridade.
 - Selenium para integração de navegador;
 - `unittest` para os testes existentes.
 
-O código atual de `sei_browser.py` também importa `undetected_chromedriver`;
-versões anteriores usavam a inicialização padrão do Selenium com Selenium
-Manager. A dependência atual está registrada como estado do código, não como
-método aprovado ou validado para acesso ao portal. O Selenium Manager não é
-usado pelo código atual do navegador.
+O navegador atual usa `webdriver.Chrome()` padrão; o Selenium Manager gerencia
+automaticamente o driver quando necessário. Não há alteração de sinais do
+navegador nem resolução automática de CAPTCHA.
 
 ### Consideradas para etapas futuras, ainda não implementadas
 
@@ -137,6 +135,10 @@ usado pelo código atual do navegador.
 - módulo `sei_browser.py` para abrir a Pesquisa Pública, aguardar a ação do
   usuário, capturar o HTML renderizado, salvar o arquivo de resultados e chamar
   o parser;
+- `ProcessDetailCollector` para abrir, no mesmo navegador, até os cinco
+  primeiros processos, salvar o HTML e chamar o parser de detalhes existente;
+- `ProcessoRepository` para persistir HTMLs em `data/processos/` e JSONs
+  estruturados em `data/json/`;
 - representação dos registros como `CollectionItem`;
 - validação de colunas e campos obrigatórios, datas ISO e URLs HTTP/HTTPS;
 - resolução de caminhos relativos ao CSV e verificação de que os documentos
@@ -155,15 +157,19 @@ usado pelo código atual do navegador.
 - O salvamento do HTML e o encadeamento com o parser têm testes com navegador
   simulado; isso não comprova, por si só, uma execução real bem-sucedida da
   versão atual do navegador.
+- A coleta dos detalhes foi validada com testes usando navegador simulado e
+  fixture local: limita o lote aos cinco primeiros, usa as URLs recebidas,
+  salva HTML/JSON e valida os campos estruturados. A navegação real dos detalhes
+  ainda não foi executada nesta etapa.
 - O usuário relatou que executou a Pesquisa Pública, gerou
   `data/resultados_renderizados.html` e conseguiu abrir URLs individuais dos
   processos fora da aba original e em janela anônima. Esses relatos não foram
   reproduzidos nesta atualização e não constituem autorização para automatizar
   acessos ou contornar controles do portal.
-- O código atual de `sei_browser.py` foi alterado desde os testes simulados e
-  ainda não teve seu fluxo completo revalidado nesta atualização. Uma execução
-  reportada anteriormente falhou durante a consulta HTTPS de uma dependência de
-  driver, por erro de validação de certificado.
+- Uma execução anterior com uma implementação de navegador já substituída
+  falhou durante a consulta HTTPS da dependência de driver, por erro de
+  validação de certificado. Isso é histórico, não uma validação do navegador
+  atual.
 - A interação com o CAPTCHA permanece manual; não existe resolução automática.
 
 O código atual está em `src/aneel_monitor/collection.py`; os testes estão em
@@ -173,8 +179,6 @@ demonstração e teste.
 
 ### Ainda não implementado
 
-- coleta validada e estruturada dos detalhes dos processos;
-- produção de JSON de detalhes;
 - download de processos e documentos;
 - banco de dados SQLite;
 - extração de texto dos documentos;
@@ -210,21 +214,20 @@ proteções faz parte do escopo autorizado do projeto.
 
 ## Funcionalidades futuras
 
-### Próxima fase aprovada — Fase 3: coleta de detalhes dos processos
+### Fase 3 implementada — coleta de detalhes dos processos
 
-O escopo planejado é:
+O fluxo implementado:
 
 1. Obter as URLs dos processos a partir dos resultados já capturados.
-2. Abrir cada processo por um método de acesso apropriado e autorizado.
+2. Abrir até os cinco primeiros processos no mesmo navegador usado na pesquisa.
 3. Salvar o HTML individual do processo.
 4. Processar o HTML com o parser de detalhes existente.
 5. Produzir JSON estruturado.
-6. Validar inicialmente os cinco primeiros processos.
 
-Esta fase ainda não foi implementada. SQLite, download de PDFs, OCR, IA,
-Databricks, relatórios e interface gráfica não fazem parte dela. A execução deve
-respeitar as condições de acesso do portal e não contornar CAPTCHA ou outras
-proteções.
+Os testes locais usam navegador simulado e não confirmam o acesso ao vivo. O
+CAPTCHA continua sendo uma ação manual e nenhuma proteção é contornada. SQLite,
+download de PDFs, OCR, IA, Databricks, relatórios e interface gráfica não fazem
+parte desta fase.
 
 ### Outras funcionalidades futuras
 

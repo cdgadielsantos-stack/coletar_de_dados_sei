@@ -44,19 +44,20 @@ testados com navegador simulado; o fluxo completo do navegador na versão atual
 não está validado. A pesquisa e a resolução do CAPTCHA são ações humanas. O
 conector não baixa documentos.
 
-### Process Detail Collection (Planejada)
+### Process Detail Collection
 
-Responsável por processar detalhes de processos cujas URLs tenham sido obtidas
-por um método autorizado. O fluxo planejado deverá:
+`ProcessDetailCollector` recebe os processos encontrados e processa até os cinco
+primeiros. Para cada resultado, usa o mesmo navegador Selenium padrão, abre a URL,
+salva o `page_source`, chama `parse_process_detail` e persiste o detalhe em JSON.
+O `ProcessoRepository` grava os HTMLs em `data/processos/` e os JSONs em
+`data/json/`. A serialização é local e não usa banco de dados.
 
-- abrir as URLs individuais;
-- salvar o HTML de cada processo;
-- chamar o parser de detalhes existente;
-- produzir JSON estruturado.
-
-O escopo inicial previsto é validar os cinco primeiros processos. Esta camada
-não está implementada; qualquer acesso deverá observar as condições do portal e
-não contornar CAPTCHA ou outras proteções.
+O Selenium usa sua configuração padrão, sem ocultar sinais de automação. A busca
+e o CAPTCHA continuam sendo ações manuais; os detalhes são abertos no mesmo
+navegador utilizado para a pesquisa. Se o portal bloquear a navegação ou
+apresentar uma página que não possa ser interpretada, o erro é propagado sem
+tentativa de contornar a proteção. Os testes usam um navegador simulado; o fluxo
+ao vivo ainda requer validação pelo usuário.
 
 ### Storage — armazenamento local
 
@@ -193,30 +194,30 @@ de arquivos e metadados deve continuar disponível como alternativa.
 
 ### Próxima fase aprovada — Fase 3: coleta de detalhes dos processos
 
-Planeja-se obter as URLs dos resultados, abrir os processos por método
-autorizado, salvar o HTML individual, usar o parser existente e produzir JSON.
-A validação inicial será limitada aos cinco primeiros processos. SQLite,
+O fluxo de coleta dos cinco primeiros resultados está implementado em
+`ProcessDetailCollector`, com persistência por `ProcessoRepository`. Os testes
+validam o limite de cinco itens, o uso das URLs, o salvamento de HTML/JSON e o
+formato dos dados, usando HTML local e navegador simulado. Nenhuma sessão real do
+SEI foi executada como parte desses testes. O CAPTCHA permanece manual. SQLite,
 download de PDFs, OCR, IA, Databricks, relatórios e interface gráfica estão fora
-do escopo desta fase. A fase ainda não começou.
+do escopo desta fase.
 
 ### Tecnologias utilizadas
 
 - Python;
 - BeautifulSoup4;
 - Selenium;
-- `undetected_chromedriver` está importado pelo módulo de navegador atual, mas
-  esse estado do código não representa aprovação nem validação de uso no portal;
+- Selenium padrão para controlar o Chrome; Selenium Manager localiza o driver
+  automaticamente;
 - `unittest`.
 
-O repositório contém um módulo de navegador Selenium, mas a execução completa da
-versão atual não está revalidada. A captura/salvamento e a chamada ao parser
-foram testados com navegador simulado. Não há resolução automática de CAPTCHA.
-Versões anteriores usaram Selenium Manager; ele não é usado pelo módulo de
-navegador atual.
+O módulo não altera as propriedades do navegador para ocultar automação. Não há
+resolução automática de CAPTCHA. A navegação real dos detalhes ainda não foi
+validada nesta fase.
 
 | Camada | Estado |
 | --- | --- |
-| Collection | Importação CSV e parsers offline implementados; captura pelo navegador presente, mas fluxo completo não revalidado; sem download |
+| Collection | Importação CSV, parsers offline e coleta dos cinco primeiros detalhes implementadas; navegação real não validada; sem download |
 | Storage | Planejada; SQLite não implementado |
 | Documents | Verificação de existência do arquivo; extração não implementada |
 | AI | Planejada; Databricks não integrado |

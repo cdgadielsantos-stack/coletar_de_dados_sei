@@ -88,19 +88,27 @@ A interação com CAPTCHA deve permanecer manual. Não há download automático 
 documentos, persistência em banco, OCR, IA, integração Databricks, relatórios ou
 interface gráfica implementados.
 
-## Próxima fase aprovada: Fase 3 — coleta de detalhes
+## Fase 3: coleta dos detalhes dos processos
 
-O plano é obter as URLs dos processos por método autorizado, abrir cada processo,
-salvar seu HTML, processá-lo com o parser existente e produzir JSON estruturado.
-A validação inicial será limitada aos cinco primeiros processos. Esta fase ainda
-não foi implementada e não inclui SQLite, download de PDFs, OCR, IA, Databricks,
-relatórios ou interface gráfica.
+Com Selenium padrão e Chrome instalado, execute a pesquisa e a coleta:
 
-As tecnologias presentes no protótipo incluem Python, BeautifulSoup4, Selenium
-e `unittest`. O módulo de navegador atual importa `undetected_chromedriver`, mas
-isso não deve ser interpretado como método validado ou aprovado para acesso ao
-portal; o fluxo ao vivo precisa ser revalidado por uma abordagem compatível com
-as condições de acesso. Versões anteriores usaram Selenium Manager, que não é
-usado pelo módulo atual. A tecnologia da interface ainda não foi decidida:
+```powershell
+$env:PYTHONPATH = "src"
+py -3 -m aneel_monitor.sei_browser
+```
+
+Faça a pesquisa e resolva qualquer CAPTCHA manualmente no navegador; pressione
+ENTER no terminal. O programa processa no máximo os cinco primeiros resultados,
+salva os HTMLs em `data/processos/` e os dados extraídos pelo parser existente
+como JSON em `data/json/`. O navegador não oculta sinais de automação. Se o portal
+bloquear a navegação de detalhes ou o conteúdo não corresponder ao formato
+esperado, a execução apresenta o erro sem tentar contornar o bloqueio.
+
+Os testes da Fase 3 usam navegador simulado e fixtures locais. A navegação real
+dos detalhes ainda precisa ser validada pelo usuário. Esta fase não inclui
+SQLite, download de PDFs, OCR, IA, Databricks, relatórios ou interface gráfica.
+
+As tecnologias presentes no protótipo incluem Python, BeautifulSoup4, Selenium,
+Selenium Manager e `unittest`. A tecnologia da interface ainda não foi decidida:
 Tkinter foi usado em versões anteriores; Tkinter, CustomTkinter e PySide6 foram
 considerados, com PySide6 como principal candidata atual.
