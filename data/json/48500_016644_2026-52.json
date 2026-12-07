@@ -1,0 +1,125 @@
+{
+    "numero": "48500.016644/2026-52",
+    "tipo": "Ouvidoria Setorial: Demandas dos Consumidores",
+    "data": null,
+    "unidade": null,
+    "url": null,
+    "data_geracao": "10/06/2026",
+    "interessados": [
+        "Superintendência de Mediação Administrativa e das Relações de Consumo - SMA",
+        "REGINALDO APARECIDO LUCCHETTI"
+    ],
+    "protocolos": [
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0378580",
+            "tipo": "Carta",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0378581",
+            "tipo": "Procuração",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0378582",
+            "tipo": "Termo",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0378583",
+            "tipo": "Demonstrativo",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0378584",
+            "tipo": "E-mail",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0387014",
+            "tipo": "Extrato 306.971.46426-85",
+            "data": "19/06/2026",
+            "data_inclusao": "19/06/2026",
+            "unidade": "SMA"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0387015",
+            "tipo": "E-mail",
+            "data": "19/06/2026",
+            "data_inclusao": "19/06/2026",
+            "unidade": "SMA"
+        },
+        {
+            "processo_numero": "48500.016644/2026-52",
+            "numero": "0402943",
+            "tipo": "Termo de Arquivamento",
+            "data": "09/07/2026",
+            "data_inclusao": "09/07/2026",
+            "unidade": "SMA"
+        }
+    ],
+    "andamentos": [
+        {
+            "data_hora": "09/07/2026 17:22",
+            "unidade": "SMA",
+            "descricao": "Conclusão do processo na unidade"
+        },
+        {
+            "data_hora": "09/07/2026 17:22",
+            "unidade": "SMA",
+            "descricao": "Processo arquivado"
+        },
+        {
+            "data_hora": "09/07/2026 17:22",
+            "unidade": "SMA",
+            "descricao": "Reabertura do processo na unidade"
+        },
+        {
+            "data_hora": "19/06/2026 09:48",
+            "unidade": "SMA",
+            "descricao": "Conclusão do processo na unidade"
+        },
+        {
+            "data_hora": "19/06/2026 09:46",
+            "unidade": "SMA",
+            "descricao": "Envio de correspondência eletrônica 0387015 (E-mail)"
+        },
+        {
+            "data_hora": "10/06/2026 18:17",
+            "unidade": "SMA",
+            "descricao": "Processo recebido na unidade"
+        },
+        {
+            "data_hora": "10/06/2026 16:51",
+            "unidade": "SMA",
+            "descricao": "Processo remetido pela unidade PROTOCOLO-GERAL"
+        },
+        {
+            "data_hora": "10/06/2026 16:26",
+            "unidade": "PROTOCOLO-GERAL",
+            "descricao": "Protocolo em Conferência"
+        },
+        {
+            "data_hora": "10/06/2026 16:26",
+            "unidade": "PROTOCOLO-GERAL",
+            "descricao": "Processo público gerado"
+        }
+    ]
+}

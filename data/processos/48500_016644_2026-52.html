@@ -1,0 +1,448 @@
+<html lang="pt-br"><head>
+
+<link rel="shortcut icon" sizes="any" href="favicon/favicon.ico">         
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">         
+<link rel="apple-touch-icon" href="favicon/apple-touch-icon.png">
+<link rel="manifest" href="favicon/site.webmanifest">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> 
+<title>:: Sistema Eletrônico de Informações - Pesquisa Processual ::</title>
+<link href="/infra_css/infra-tooltip.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/infra-barra-progresso.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/infra-impressao-global.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="print">
+<link href="/infra_css/infra-ajax.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/calendario/v2/infra-calendario.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/arvore/infra-arvore.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/mapa/infra-mapa.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.min.css?1.13.2" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.structure.min.css?1.13.2" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.theme.min.css?1.13.2" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/multiple-select/multiple-select.min.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_js/modal/jquery.modalLink-1.0.0.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/bootstrap/bootstrap-4.6.2.min.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/bootstrap/menu-bootstrap.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/infra-global-esquema-3.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<link href="/infra_css/esquemas/azul_celeste/infra-esquema-3.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">      
+<link href="css/infra-local-esquema-3.css?dd2e4b04470c0b6dd0141a463b757276" rel="stylesheet" type="text/css" media="all">
+<style></style><style type="text/css">
+          #divInfraCaptcha {margin:.3em 0;}
+          #lblInfraCaptcha {margin-right:.5em;}
+          #lblInfraCaptcha img {vertical-align:bottom;}
+          #txtInfraCaptcha {vertical-align:top;font-size:1.8em;text-align:center;max-width:130px;margin-right:3px;padding:3px;height:50px;}
+          </style><style type="text/css">
+<!--/*--><![CDATA[/*><!--*/
+.colunaAcoes {display:none;}
+
+@media print {
+    .infraBarraComandos, .infraBarraComandos *, .no-print, .no-print * {
+        display: none !important;
+    }
+}
+
+div.infraBarraSistemaE {width:90%}
+div.infraBarraSistemaD {width:5%}
+div.infraBarraComandos {width:99%}
+
+table caption {
+  text-align:left !important;
+  font-size: 1.2em;
+  font-weight:bold;
+}
+
+.andamentoAberto {
+  background-color:white;
+}
+
+.andamentoConcluido {
+  background-color:white;
+}
+
+
+#tblCabecalho{margin-top:1;}
+#tblDocumentos {margin-top:1.5em;}
+#tblHistorico {margin-top:1.5em;}
+
+
+#divInfraModal{
+	
+	display: none; 
+    position: fixed; 
+    z-index: 1; 
+    padding-top: 100px; 
+    left: 0;
+    top: 0;
+    width: 50%; 
+    height: 50%; 
+    overflow: auto;
+   
+}
+
+.close {
+    color: white;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-header {
+    padding: 2px 16px;
+    background-image: url("imagens/bg_barra_sistema.jpg");
+    color: white;
+}
+    div {
+    margin: 0 auto 0 auto;
+    }
+.modal-body {padding: 2px 16px;}
+
+.modal-footer {
+    padding: 2px 16px;
+    background-color: #5cb85c;
+    color: white;
+}
+
+span.retiraAncoraPadraoAzul{font-size: .875rem;}
+
+/*]]>*/-->
+</style>
+<script type="text/javascript">var INFRA_PATH_CSS="/infra_css",INFRA_PATH_IMAGENS="/infra_css/imagens",INFRA_PATH_JS="/infra_js",INFRA_PATH_SVG="/infra_css/svg",INFRA_LUPA_TIPO_JANELA=2,INFRA_BARRA_TIPO_JANELA=1,INFRA_TIPO_ALERTA=1;</script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/jquery/jquery-3.7.0.min.js?3.7.0"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/jquery/jquery-ui-1.13.2/jquery-ui.min.js?1.13.2"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/multiple-select/multiple-select.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/ddslick/jquery.ddslick.min.js?dd2e4b04470c0b6dd0141a463b757276"></script><style id="css-ddslick" type="text/css">.dd-select{ border-radius:2px; border:solid 1px #ccc; position:relative; cursor:pointer;}.dd-desc { color:#aaa; display:block; overflow: hidden; font-weight:normal; line-height: 1.4em; }.dd-selected{ overflow:hidden; display:block; padding:10px; font-weight:bold;}.dd-pointer{ width:0; height:0; position:absolute; right:10px; top:50%; margin-top:-3px;}.dd-pointer-down{ border:solid 5px transparent; border-top:solid 5px #000; }.dd-pointer-up{border:solid 5px transparent !important; border-bottom:solid 5px #000 !important; margin-top:-8px;}.dd-options{ border:solid 1px #ccc; border-top:none; list-style:none; box-shadow:0px 1px 5px #ddd; display:none; position:absolute; z-index:2000; margin:0; padding:0;background:#fff; overflow:auto;}.dd-option{ padding:10px; display:block; border-bottom:solid 1px #ddd; overflow:hidden; text-decoration:none; color:#333; cursor:pointer;-webkit-transition: all 0.25s ease-in-out; -moz-transition: all 0.25s ease-in-out;-o-transition: all 0.25s ease-in-out;-ms-transition: all 0.25s ease-in-out; }.dd-options > li:last-child > .dd-option{ border-bottom:none;}.dd-option:hover{ background:#f3f3f3; color:#000;}.dd-selected-description-truncated { text-overflow: ellipsis; white-space:nowrap; }.dd-option-selected { background:#f6f6f6; }.dd-option-image, .dd-selected-image { vertical-align:middle; float:left; margin-right:5px; max-width:64px;}.dd-image-right { float:right; margin-right:15px; margin-left:5px;}.dd-container{ position:relative;}​ .dd-selected-text { font-weight:bold}​</style>
+<script type="text/javascript" charset="utf-8" src="/infra_js/modal/jquery.modalLink-1.0.0.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraPaginaEsquema3.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraBotaoMenu.js?dd2e4b04470c0b6dd0141a463b757276"></script>    
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraUtil.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraCookie.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraUpload.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraTabelaDinamica.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraLupas.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraSelectEditavel.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraAjax.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/InfraTooltip.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/calendario/v2/InfraCalendario.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/arvore/InfraArvore.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1" src="/infra_js/maskedpwd/MaskedPassword.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/bootstrap/bootstrap-4.6.2.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/bootstrap/infra-menu-bootstrap.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/touch/jquery.ui.touch-punch.min.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="utf-8" src="/infra_js/hotkeys/jquery.hotkeys.js?dd2e4b04470c0b6dd0141a463b757276"></script>
+<script type="text/javascript" charset="iso-8859-1">
+          var infraCaptchaHttpRequest;
+          function infraGerarNovoCaptcha(url) {
+            if (window.XMLHttpRequest) {
+              infraCaptchaHttpRequest = new XMLHttpRequest();
+            } else if (window.ActiveXObject) {
+              try {
+                infraCaptchaHttpRequest = new ActiveXObject("Msxml2.XMLHTTP");
+              }
+              catch (e) {
+                try {
+                  infraCaptchaHttpRequest = new ActiveXObject("Microsoft.XMLHTTP");
+                }
+                catch (e) {}
+              }
+            }
+            if (!infraCaptchaHttpRequest) {
+              alert('Não foi possível fazer a chamada AJAX para geração de um novo captcha. Tente novamente por favor.');
+              return false;
+            }
+            infraCaptchaHttpRequest.onreadystatechange = infraAtualizarImagemCaptcha;
+            infraCaptchaHttpRequest.open('GET', INFRA_PATH_JS + url);
+            infraCaptchaHttpRequest.send();
+          }
+          function infraAtualizarImagemCaptcha() {
+            if (infraCaptchaHttpRequest.readyState === 4) {
+              if (infraCaptchaHttpRequest.status === 200) {
+                document.getElementById('imgCaptcha').src = infraCaptchaHttpRequest.responseText;
+              } else {
+                alert('Houve um erro durante a requisição da um novo captcha. Tente novamente por favor.');
+              }
+            }
+          }
+          </script>
+<script type="text/javascript" charset="iso-8859-1">
+<!--//--><![CDATA[//><!--
+
+
+function inicializar(){
+
+  
+  infraEfeitoTabelas();
+}
+
+
+
+$(document).unbind("keyup").keyup(function(e){
+	e.preventDefault();
+    var code = e.which;
+    if(code==13){
+    	var modal = document.getElementById('divInfraModal');
+        if(modal.style.display == "block"){
+        	fecharPdfModal();
+        	gerarPdf();
+    		
+    	}
+    }
+});
+
+function gerarPdfModal(){
+
+	if (document.getElementById('hdnInfraItensSelecionados').value==''){
+    	alert('Nenhum documento selecionado.');
+    	return;
+  	}
+
+    document.getElementById('divInfraModal').style.display = "block";
+    document.getElementById('txtInfraCaptcha').focus();
+
+}
+
+function fecharPdfModal(){
+	
+    var modal = document.getElementById('divInfraModal');
+	modal.style.display = "none";
+}
+
+window.onclick = function(event) {
+	var modal = document.getElementById('divInfraModal');
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+
+function gerarPdf() {
+    if (document.getElementById('hdnInfraItensSelecionados').value == ''){
+        alert('Nenhum documento selecionado.');
+        return false;
+    }
+
+
+    if (document.getElementById('txtInfraCaptcha').value.length != 6){
+        $('.modal-alert-msg').html('<p class="alert alert-warning">Informe o código de confirmação!</p>');
+        document.getElementById('txtInfraCaptcha').focus();
+        return false;
+    }
+
+    if(document.getElementById('hdnInfraItensSelecionados').value != '' && document.getElementById('txtInfraCaptcha').value.length == 6){
+        fecharPdfModal();
+        infraExibirAviso(false);
+        document.getElementById('hdnFlagGerar').value = '1';
+        document.getElementById('frmProcessoAcessoExternoConsulta').submit();
+    }
+}
+
+
+//--><!]]>
+</script>
+</head>
+<body onload="inicializar();">
+<button onclick="infraMoverParaTopo()" id="btnInfraTopo" class="infraButton infraCorBarraSistema"><img src="/infra_css/svg/topo.svg?2.29.0" title="Voltar ao Topo" alt="Voltar ao Topo" tabindex="32767"></button>
+<div id="divInfraAreaGlobal" class="vh-100 vw-100 d-flex flex-column m-0 border-0">
+
+      <nav id="navInfraBarraNavegacao" class="  navbar navbar-expand-md infraBarraNavegacao infraCorBarraSistema p-0">
+      
+        <div id="divInfraBarraSistema" class="flex-column w-100 h-100 infraBarraSistema">
+           <div id="divInfraBarraSistemaLinha"></div>
+           <h6 class="pl-3 mb-0 mx-0 d-none d-md-block infraCorBarraSuperior">AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA</h6>
+           <h6 class="pl-3 mb-0 mx-0 d-md-none infraCorBarraSuperior">ANEEL</h6>
+
+          <div id="divInfraBarraSistemaMovel" class="flex-row d-flex pb-0  pl-3 d-md-none media infraBarraSistemaMovel">
+            <div class="d-flex flex-grow-1 infraBarraSistemaMovelE">
+               
+               <div class="align-self-center mt-1">
+                   <span id="spnInfraIdentificacaoSistema"><img src="svg/sei_barra.svg?dd2e4b04470c0b6dd0141a463b757276" title="Sistema Eletrônico de Informações"><span class="infraTituloLogoSistema">Producao</span></span>
+               </div>
+            </div>
+            <div class="infraBarraSistemaMovelD d-flex flex-shrink-0">
+              
+              
+            </div>
+          </div>
+          
+          <div id="divInfraBarraSistemaPadrao" class="navbar p-0 infraCorBarraSistema  collapse navbar-collapse align-self-center infraBarraSistemaPadrao">
+            <div id="divInfraBarraSistemaPadraoE" class="nav-link p-0 pl-3 d-none d-md-flex infraBarraSistemaPadraoE">
+               
+              <div class="align-self-center"><img src="svg/sei_barra.svg?dd2e4b04470c0b6dd0141a463b757276" title="Sistema Eletrônico de Informações"><span class="infraTituloLogoSistema">Producao</span></div>
+            </div>
+            <div id="divInfraBarraSistemaPadraoD" class="navbar-nav  flex-grow-1 justify-content-end infraBarraSistemaPadraoD">
+                 
+            </div>
+          </div>
+        </div>
+      </nav>
+     <div id="divInfraAreaTela" style="min-height:0;" class="w-100  flex-grow-1 d-flex flex-row  divInfraAreaTela">
+<div id="divInfraAreaTelaD" class=" flex-grow-1 px-3">
+<div id="divInfraBarraLocalizacao" class="infraBarraLocalizacao" tabindex="450">Pesquisa Processual</div>
+
+<form id="frmProcessoAcessoExternoConsulta" method="post">
+
+    <div id="divInfraModal" class="infraFundoTransparente" style="position: fixed; width: 100%; height: 100%; visibility: visible; background-image: none; background: rgba(0,0,0,.2); z-index: 9999">
+       <div id="divCaptcha" class="infraAreaDados" style="margin: auto; position: absolute; top: -200px; left: 0; bottom: 0; right: 0; height: 280px; width: 400px; background-color: white; box-shadow: 0px 5px 10px rgba(0,0,0,.3)">
+            <div class="modal-header d-flex justify-content-end align-items-center" style="background: #155f9b; border-radius: 0px; padding: 5px 10px;">
+                <img title="Fechar janela" onmouseover="this.src=INFRA_PATH_JS + '/modal/fechar_vermelho.png'" onmouseout="this.src=INFRA_PATH_JS + '/modal/fechar_branco.png'" src="/infra_js/modal/fechar_branco.png" onclick="fecharPdfModal();" tabindex="1" width="24">
+            </div>
+            <div class="modal-body p-4 text-center">
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="font-weight-bold text-center">Digite o código da imagem:</h6>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="text-center">
+                            <div>
+	                            
+<div id="divInfraCaptcha" class="infraAreaDados" style="height:5em;">
+  <div style="float:left;">
+    <label id="lblInfraCaptcha" for="txtInfraCaptcha" class="infraLabelObrigatorio">
+    <img id="imgCaptcha" src="data:image/png;base64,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" title="Informe o código de confirmação"></label>
+  </div>
+  <div style="width:28px;float:left;">
+    <img id="infraImgRecarregarCaptcha" title="Regerar as letras do código de confirmação" onclick="infraGerarNovoCaptcha('/infra_gerar_captcha.php?r=s&amp;c=0544861a3da54ef5df0d9a28f2c0b387fe038487777414e9b06ceec38cd256bc&amp;i=PESQUISA_PROCESSUAL1796650289816');" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLXJlbG9hZCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGQ9Ik0yIDEyQzIgMTYuOTcgNi4wMyAyMSAxMSAyMUMxMy4zOSAyMSAxNS42OCAyMC4wNiAxNy40IDE4LjRMMTUuOSAxNi45QzE0LjYzIDE4LjI1IDEyLjg2IDE5IDExIDE5QzQuNzYgMTkgMS42NCAxMS40NiA2LjA1IDcuMDVDMTAuNDYgMi42NCAxOCA1Ljc3IDE4IDEySDE1TDE5IDE2SDE5LjFMMjMgMTJIMjBDMjAgNy4wMyAxNS45NyAzIDExIDNDNi4wMyAzIDIgNy4wMyAyIDEyWiIgLz48L3N2Zz4=" tabindex="501">    
+    <audio id="infraAudioCaptchaMedia"><source id="infraSrcAudioCaptcha" src="/infra_js/infra_gerar_audio_captcha.php?v=5&amp;i=PESQUISA_PROCESSUAL1796650289816"></audio>
+    <img id="infraImgAudioCaptcha" title="Ouvir a narração das letras do código de confirmação" onclick="infraGerarAudioCaptcha('infraAudioCaptchaMedia', 'infraSrcAudioCaptcha', '5', 'PESQUISA_PROCESSUAL1796650289816')" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmVyc2lvbj0iMS4xIiBpZD0ibWRpLXZvbHVtZS1oaWdoIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTE0LDMuMjNWNS4yOUMxNi44OSw2LjE1IDE5LDguODMgMTksMTJDMTksMTUuMTcgMTYuODksMTcuODQgMTQsMTguN1YyMC43N0MxOCwxOS44NiAyMSwxNi4yOCAyMSwxMkMyMSw3LjcyIDE4LDQuMTQgMTQsMy4yM00xNi41LDEyQzE2LjUsMTAuMjMgMTUuNSw4LjcxIDE0LDcuOTdWMTZDMTUuNSwxNS4yOSAxNi41LDEzLjc2IDE2LjUsMTJNMyw5VjE1SDdMMTIsMjBWNEw3LDlIM1oiIC8+PC9zdmc+" tabindex="501">
+
+  </div>
+  <div style="float:left;">
+    <input type="text" id="txtInfraCaptcha" name="txtInfraCaptcha" class="infraText" value="" maxlength="6" tabindex="501">
+    <input type="hidden" id="hdnInfraCaptcha" name="hdnInfraCaptcha" value="0">
+  </div>
+</div><br>
+                                <input type="hidden" id="hdnCId" name="hdnCId" class="infraText" value="PESQUISA_PROCESSUAL1796650289816">
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button id="btnEnviarCaptcha" type="button" accesskey="G" name="btnEnviarCaptcha" value="Gerar PDF" onclick="gerarPdf();" class="infraButton" style="width: 137px"><span class="infraTeclaAtalho">G</span>erar PDF</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-alert-msg mt-2"></div>
+            </div>
+        </div>
+    </div>
+
+<input type="hidden" id="hdnInfraTipoPagina" name="hdnInfraTipoPagina" value="3">
+<div id="divInfraBarraComandosSuperior" class="infraBarraComandos">
+<button tabindex="451" type="button" accesskey="I" id="btnImprimir" value="Imprimir" onclick="infraImprimirDiv('divInfraAreaTelaD');" class="infraButton"><span class="infraTeclaAtalho">I</span>mprimir</button>
+</div>
+<table id="tblCabecalho" width="99.3%" class="infraTable" summary="Cabeçalho de Processo">
+<tbody><tr><th class="infraTh" colspan="2">Autuação</th></tr>
+<tr class="infraTrClara"><td width="20%">Processo:</td><td>48500.016644/2026-52<img src="/infra_css/imagens/espaco.gif"><img src="imagens/sei_chave_restrito.svg" style="vertical-align: middle;" title="Acesso Restrito. Informação Pessoal (Art. 31 da Lei nº 12.527/2011)"></td></tr>
+<tr class="infraTrClara"><td width="20%">Tipo:</td><td>Ouvidoria Setorial: Demandas dos Consumidores</td></tr>
+<tr class="infraTrClara"><td width="20%">Data de Geração:</td><td>10/06/2026</td></tr>
+<tr class="infraTrClara"><td width="20%">Interessados:</td><td> Superintendência de Mediação Administrativa e das Relações de Consumo - SMA<br> REGINALDO APARECIDO LUCCHETTI<br> </td></tr>
+</tbody></table>
+<p style="font-size: 1.2em;"> Este processo possui documentos com acesso restrito. Para solicitar o acesso, utilize a plataforma Fala.BR, disponível em https://falabr.cgu.gov.br/web/home, selecionando a opção 'Acesso à Informação - LAI'</p><div id="divInfraAreaTabela" class="infraAreaTabela">
+<table id="tblDocumentos" width="99.3%" class="infraTable" summary="Lista de Documentos">
+  					  									<caption class="infraCaption">Lista de Protocolos (8 registros):</caption> 
+  					 									<tbody><tr>
+                                                            <th class="infraTh no-print" width="1%"><a href="javascript:void(0);" id="lnkInfraCheck" onclick="infraSelecaoMultipla('Infra');" tabindex="1001"><img src="/infra_css/svg/check.svg" id="imgInfraCheck" title="Selecionar Tudo" alt="Selecionar Tudo" class="infraImg"></a></th>  					  									    
+  					  										<th class="infraTh" width="15%">Processo / Documento</th> 
+                                                            <th class="infraTh" width="15%">Tipo</th>
+                                                            <th class="infraTh" width="15%">Data</th>
+                                                            <th class="infraTh" width="15%">Data de Inclusão</th>
+                                                            <th class="infraTh" width="15%">Unidade</th>
+  					  									</tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center" style="padding-right:22px"><span class="retiraAncoraPadraoAzul">0378580</span></td><td align="center">Carta </td><td align="center">10/06/2026</td><td align="center">10/06/2026</td><td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center" style="padding-right:22px"><span class="retiraAncoraPadraoAzul">0378581</span></td><td align="center">Procuração </td><td align="center">10/06/2026</td><td align="center">10/06/2026</td><td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center" style="padding-right:22px"><span class="retiraAncoraPadraoAzul">0378582</span></td><td align="center">Termo </td><td align="center">10/06/2026</td><td align="center">10/06/2026</td><td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center" style="padding-right:22px"><span class="retiraAncoraPadraoAzul">0378583</span></td><td align="center">Demonstrativo </td><td align="center">10/06/2026</td><td align="center">10/06/2026</td><td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center" style="padding-right:22px"><span class="retiraAncoraPadraoAzul">0378584</span></td><td align="center">E-mail </td><td align="center">10/06/2026</td><td align="center">10/06/2026</td><td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center"><span class="retiraAncoraPadraoAzul">0387014</span><img src="/infra_css/imagens/espaco.gif"><img src="imagens/sei_chave_restrito.svg" style="vertical-align: middle;" title="Acesso Restrito. Informação Pessoal (Art. 31 da Lei nº 12.527/2011)"></td><td align="center">Extrato 306.971.46426-85</td><td align="center">19/06/2026</td><td align="center">19/06/2026</td><td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center"><span class="retiraAncoraPadraoAzul">0387015</span><img src="/infra_css/imagens/espaco.gif"><img src="imagens/sei_chave_restrito.svg" style="vertical-align: middle;" title="Acesso Restrito. Informação Pessoal (Art. 31 da Lei nº 12.527/2011)"></td><td align="center">E-mail </td><td align="center">19/06/2026</td><td align="center">19/06/2026</td><td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td><td align="center" class="colunaAcoes"></td></tr><tr class="infraTrClara"><td class="no-print">&nbsp;</td><td align="center" style="padding-right:22px"><span class="retiraAncoraPadraoAzul">0402943</span></td><td align="center">Termo de Arquivamento </td><td align="center">09/07/2026</td><td align="center">09/07/2026</td><td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td><td align="center" class="colunaAcoes"></td></tr></tbody></table>
+</div>
+
+<input type="hidden" id="hdnInfraNroItens" name="hdnInfraNroItens" value="0">
+<input type="hidden" id="hdnInfraItemId" name="hdnInfraItemId" value="">
+<input type="hidden" id="hdnInfraItens" name="hdnInfraItens" value="">
+<input type="hidden" id="hdnInfraItensHash" name="hdnInfraItensHash" value="">
+<input type="hidden" id="hdnInfraItensSelecionados" name="hdnInfraItensSelecionados" value="">
+
+<input type="hidden" id="hdnInfraSelecoes" name="hdnInfraSelecoes" value="Infra">
+
+<input type="hidden" id="hdnInfraCampoOrd" name="hdnInfraCampoOrd" value="Registro">
+<input type="hidden" id="hdnInfraTipoOrd" name="hdnInfraTipoOrd" value="ASC">
+<table id="tblHistorico" width="99.3%" class="infraTable" summary="Histórico de Andamentos">
+<caption class="infraCaption">Lista de Andamentos (9 registros):</caption><tbody><tr><th class="infraTh" width="20%">Data/Hora</th><th class="infraTh" width="10%">Unidade</th><th class="infraTh">Descrição</th></tr>
+
+
+<!-- 2348369 -->
+<tr class="andamentoConcluido">
+<td align="center">09/07/2026 17:22</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Conclusão do processo na unidade<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2348366 -->
+<tr class="andamentoConcluido">
+<td align="center">09/07/2026 17:22</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Processo arquivado<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2348365 -->
+<tr class="andamentoConcluido">
+<td align="center">09/07/2026 17:22</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Reabertura do processo na unidade<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2257342 -->
+<tr class="andamentoConcluido">
+<td align="center">19/06/2026 09:48</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Conclusão do processo na unidade<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2257322 -->
+<tr class="andamentoConcluido">
+<td align="center">19/06/2026 09:46</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Envio de correspondência eletrônica 0387015 (E-mail)<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2214179 -->
+<tr class="andamentoConcluido">
+<td align="center">10/06/2026 18:17</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Processo recebido na unidade<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2213326 -->
+<tr class="andamentoConcluido">
+<td align="center">10/06/2026 16:51</td>
+<td align="center"><a alt="Superintendência de Mediação Administrativa e das Relações de Consumo" title="Superintendência de Mediação Administrativa e das Relações de Consumo" class="ancoraSigla">SMA</a></td>
+
+<td>Processo remetido pela unidade <a href="javascript:void(0);" alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a><span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2212805 -->
+<tr class="andamentoConcluido">
+<td align="center">10/06/2026 16:26</td>
+<td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+
+<td>Protocolo em Conferência<span style="line-height:.5em"><br></span></td></tr>
+
+<!-- 2212788 -->
+<tr class="andamentoConcluido">
+<td align="center">10/06/2026 16:26</td>
+<td align="center"><a alt="Protocolo-Geral" title="Protocolo-Geral" class="ancoraSigla">PROTOCOLO-GERAL</a></td>
+
+<td>Processo público gerado<span style="line-height:.5em"><br></span></td></tr></tbody></table><br><input type="hidden" id="hdnFlagGerar" name="hdnFlagGerar" value="0">
+</form>
+
+</div>
+</div>
+</div>
+<input type="hidden" id="hdnInfraPrefixoCookie" name="hdnInfraPrefixoCookie" value="ANEEL_SEI_">
+<div id="infraDivImpressao" class="infraImpressao"></div>
+<div id="infraBs-xs" class="d-none d-xs-block"></div>
+<div id="infraBs-sm" class="d-none d-sm-block"></div>
+<div id="infraBs-md" class="d-none d-md-block"></div>
+<div id="infraBs-lg" class="d-none d-lg-block"></div>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;2d3923695cd14d13bf5c35c224b971df&quot;,&quot;spa&quot;:2}" crossorigin="anonymous"></script>
+
+
+</body></html>

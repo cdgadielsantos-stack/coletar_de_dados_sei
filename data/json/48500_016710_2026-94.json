@@ -1,0 +1,39 @@
+{
+    "numero": "48500.016710/2026-94",
+    "tipo": "Gestão Tarifária: Geração - Tarifa Bônus de Itaipu e Valores de Repasse",
+    "data": null,
+    "unidade": null,
+    "url": null,
+    "data_geracao": "10/06/2026",
+    "interessados": [],
+    "protocolos": [
+        {
+            "processo_numero": "48500.016710/2026-94",
+            "numero": "0378881",
+            "tipo": "Ofício Circular 21",
+            "data": "11/06/2026",
+            "data_inclusao": "11/06/2026",
+            "unidade": "STR"
+        },
+        {
+            "processo_numero": "48500.016710/2026-94",
+            "numero": "0379325",
+            "tipo": "Recibo",
+            "data": "11/06/2026",
+            "data_inclusao": "11/06/2026",
+            "unidade": "STR"
+        }
+    ],
+    "andamentos": [
+        {
+            "data_hora": "18/06/2026 11:42",
+            "unidade": "STR",
+            "descricao": "Anexado ao processo 48500.907732/2007-09"
+        },
+        {
+            "data_hora": "10/06/2026 18:26",
+            "unidade": "STR",
+            "descricao": "Processo restrito gerado, Documento Preparatório (Art. 7º, § 3º, da Lei nº 12.527/2011)"
+        }
+    ]
+}

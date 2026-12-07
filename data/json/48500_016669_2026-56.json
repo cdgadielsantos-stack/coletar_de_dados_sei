@@ -1,0 +1,133 @@
+{
+    "numero": "48500.016669/2026-56",
+    "tipo": "Ouvidoria Setorial: Demandas dos Consumidores",
+    "data": null,
+    "unidade": null,
+    "url": null,
+    "data_geracao": "10/06/2026",
+    "interessados": [
+        "Superintendência de Mediação Administrativa e das Relações de Consumo - SMA",
+        "LOURIVAL EMILIO ALVES DE SOUZA"
+    ],
+    "protocolos": [
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0378744",
+            "tipo": "Carta",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0378745",
+            "tipo": "Procuração",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0378746",
+            "tipo": "Termo",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0378747",
+            "tipo": "Planilha",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0378748",
+            "tipo": "Carta 9568428041",
+            "data": "17/03/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0378749",
+            "tipo": "E-mail",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0382545",
+            "tipo": "Extrato 306.965.08026-79",
+            "data": "15/06/2026",
+            "data_inclusao": "15/06/2026",
+            "unidade": "SMA"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0382550",
+            "tipo": "E-mail",
+            "data": "15/06/2026",
+            "data_inclusao": "15/06/2026",
+            "unidade": "SMA"
+        },
+        {
+            "processo_numero": "48500.016669/2026-56",
+            "numero": "0402947",
+            "tipo": "Termo de Arquivamento",
+            "data": "09/07/2026",
+            "data_inclusao": "09/07/2026",
+            "unidade": "SMA"
+        }
+    ],
+    "andamentos": [
+        {
+            "data_hora": "09/07/2026 17:23",
+            "unidade": "SMA",
+            "descricao": "Conclusão do processo na unidade"
+        },
+        {
+            "data_hora": "09/07/2026 17:23",
+            "unidade": "SMA",
+            "descricao": "Processo arquivado"
+        },
+        {
+            "data_hora": "09/07/2026 17:23",
+            "unidade": "SMA",
+            "descricao": "Reabertura do processo na unidade"
+        },
+        {
+            "data_hora": "15/06/2026 11:34",
+            "unidade": "SMA",
+            "descricao": "Conclusão do processo na unidade"
+        },
+        {
+            "data_hora": "15/06/2026 11:33",
+            "unidade": "SMA",
+            "descricao": "Envio de correspondência eletrônica 0382550 (E-mail)"
+        },
+        {
+            "data_hora": "12/06/2026 09:42",
+            "unidade": "SMA",
+            "descricao": "Processo recebido na unidade"
+        },
+        {
+            "data_hora": "11/06/2026 11:31",
+            "unidade": "SMA",
+            "descricao": "Processo remetido pela unidade PROTOCOLO-GERAL"
+        },
+        {
+            "data_hora": "10/06/2026 17:03",
+            "unidade": "PROTOCOLO-GERAL",
+            "descricao": "Protocolo em Conferência"
+        },
+        {
+            "data_hora": "10/06/2026 17:03",
+            "unidade": "PROTOCOLO-GERAL",
+            "descricao": "Processo público gerado"
+        }
+    ]
+}

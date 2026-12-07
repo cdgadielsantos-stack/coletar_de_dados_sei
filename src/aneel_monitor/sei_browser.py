@@ -1,3 +1,7 @@
+from .sei_html_parser import (
+    parse_search_results,
+    parse_process_detail,
+)
 from pathlib import Path
 
 import undetected_chromedriver as uc
@@ -5,7 +9,6 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.remote.webdriver import WebDriver
 
 from .models import Processo
-from .sei_html_parser import parse_search_results
 
 
 PESQUISA_PUBLICA_URL = (
@@ -45,6 +48,7 @@ class SeiBrowser:
         )
 
         self._output_path = Path(output_path)
+        
 
     def abrir_pesquisa_publica(self) -> None:
         self._driver.get(PESQUISA_PUBLICA_URL)
@@ -59,6 +63,12 @@ class SeiBrowser:
         self._output_path.write_text(html, encoding="utf-8")
         return parse_search_results(html, base_url=PESQUISA_PUBLICA_URL)
 
+    def abrir_url(self, url: str) -> None:
+        self._driver.get(url)
+
+    def capturar_html(self) -> str:
+        return self._driver.page_source
+
     def fechar(self) -> None:
         self._driver.quit()
 
@@ -69,6 +79,84 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
         browser.abrir_pesquisa_publica()
         browser.aguardar_usuario()
         processos = browser.capturar_processos()
+        from .processo_detail_collector import (
+            ProcessDetailCollector
+        )
+
+        collector = ProcessDetailCollector(
+            browser
+        )
+
+        from .processo_repositorio import (
+            ProcessoRepository
+        )
+
+        repository = ProcessoRepository()
+
+
+        for indice, processo in enumerate(
+            processos[:5],
+            start=1,
+        ):
+
+            print(
+                f"\n[{indice}/5] "
+                f"Processando "
+                f"{processo.numero}"
+            )
+
+            html = collector.coletar_html(
+                processo
+            )
+
+            caminho = repository.salvar_html(
+                processo,
+                html,
+            )
+
+            print(
+                f"HTML salvo em: {caminho}"
+            )
+
+            processo_completo = (
+                parse_process_detail(
+                    html
+                )
+            )
+
+            caminho_json = (
+                repository.salvar_json(
+                    processo_completo
+                )
+            )
+
+            print(
+                f"JSON salvo em: "
+                f"{caminho_json}"
+            )
+
+            print(
+                f"Número: {processo_completo.numero}"
+            )
+
+            print(
+                f"Tipo: {processo_completo.tipo}"
+            )
+
+            print(
+                "Interessados: "
+                f"{len(processo_completo.interessados)}"
+            )
+
+            print(
+                "Protocolos: "
+                f"{len(processo_completo.protocolos)}"
+            )
+
+            print(
+                "Andamentos: "
+                f"{len(processo_completo.andamentos)}"
+            )
         print(f"Quantidade de processos encontrados: {len(processos)}")
         for processo in processos[:5]:
             print(

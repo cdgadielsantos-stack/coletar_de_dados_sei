@@ -1,0 +1,104 @@
+{
+    "numero": "48500.016493/2026-32",
+    "tipo": "Outorga de Geração: Hídrica - Autorização",
+    "data": null,
+    "unidade": null,
+    "url": null,
+    "data_geracao": "10/06/2026",
+    "interessados": [
+        "AZEANA SERVICOS CORPORATIVOS LTDA",
+        "Superintendência de Concessões, Permissões e Autorizações dos Serviços de Energia Elétrica"
+    ],
+    "protocolos": [
+        {
+            "processo_numero": "48500.016493/2026-32",
+            "numero": "0377398",
+            "tipo": "Carta 3",
+            "data": "09/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016493/2026-32",
+            "numero": "0377399",
+            "tipo": "Dossiê",
+            "data": "10/06/2026",
+            "data_inclusao": "10/06/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016493/2026-32",
+            "numero": "48500.018924/2026-03",
+            "tipo": "Outorga de Geração: Hídrica - Autorização",
+            "data": "01/07/2026",
+            "data_inclusao": "01/07/2026",
+            "unidade": "PROTOCOLO-GERAL"
+        },
+        {
+            "processo_numero": "48500.016493/2026-32",
+            "numero": "0404533",
+            "tipo": "Nota Técnica 962",
+            "data": "17/07/2026",
+            "data_inclusao": "17/07/2026",
+            "unidade": "SCE"
+        },
+        {
+            "processo_numero": "48500.016493/2026-32",
+            "numero": "0405970",
+            "tipo": "Despacho 2547",
+            "data": "17/07/2026",
+            "data_inclusao": "17/07/2026",
+            "unidade": "SCE"
+        },
+        {
+            "processo_numero": "48500.016493/2026-32",
+            "numero": "0410468",
+            "tipo": "Publicação",
+            "data": "21/07/2026",
+            "data_inclusao": "21/07/2026",
+            "unidade": "SCE"
+        }
+    ],
+    "andamentos": [
+        {
+            "data_hora": "09/07/2026 11:22",
+            "unidade": "SCE",
+            "descricao": "Processo 48500.018924/2026-03 anexado"
+        },
+        {
+            "data_hora": "16/06/2026 08:50",
+            "unidade": "SCE",
+            "descricao": "Desanexado do processo 48500.900716/2001-48. Anexação indevida. Solicitado via chamado n° 1404375."
+        },
+        {
+            "data_hora": "16/06/2026 08:50",
+            "unidade": "SCE",
+            "descricao": "Reabertura do processo na unidade"
+        },
+        {
+            "data_hora": "15/06/2026 11:45",
+            "unidade": "SCE",
+            "descricao": "Anexado ao processo 48500.900716/2001-48"
+        },
+        {
+            "data_hora": "10/06/2026 10:59",
+            "unidade": "SCE",
+            "descricao": "Processo recebido na unidade"
+        },
+        {
+            "data_hora": "10/06/2026 09:27",
+            "unidade": "SCE",
+            "descricao": "Processo remetido pela unidade PROTOCOLO-GERAL"
+        },
+        {
+            "data_hora": "10/06/2026 04:13",
+            "unidade": "PROTOCOLO-GERAL",
+            "descricao": "Protocolo em Conferência"
+        },
+        {
+            "data_hora": "10/06/2026 04:13",
+            "unidade": "PROTOCOLO-GERAL",
+            "descricao": "Processo público gerado"
+        }
+    ]
+}
