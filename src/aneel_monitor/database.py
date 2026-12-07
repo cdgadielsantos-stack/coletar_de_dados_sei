@@ -1,0 +1,79 @@
+from datetime import date
+from pathlib import Path
+import sqlite3
+from .models import Processo
+
+
+DATABASE_PATH = Path("data") / "processos.db"
+
+
+class Database:
+
+    def __init__(
+        self,
+        database_path: Path = DATABASE_PATH,
+    ) -> None:
+
+        self._database_path = Path(
+            database_path
+        )
+
+        self._database_path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+    def conectar(self) -> sqlite3.Connection:
+
+        return sqlite3.connect(
+            self._database_path
+        )
+
+    def criar_tabelas(self) -> None:
+
+        with self.conectar() as conexao:
+
+            conexao.execute(
+                """
+                CREATE TABLE IF NOT EXISTS processos (
+                    numero_processo TEXT PRIMARY KEY,
+                    tipo TEXT,
+                    data_geracao TEXT,
+                    primeira_execucao TEXT,
+                    ultima_execucao TEXT
+                )
+                """
+            )
+
+            conexao.commit()
+
+    def inserir_processo(
+        self,
+        processo: Processo,
+    ) -> None:
+
+        hoje = date.today().isoformat()
+
+        with self.conectar() as conexao:
+
+            conexao.execute(
+                """
+                INSERT OR IGNORE INTO processos (
+                    numero_processo,
+                    tipo,
+                    data_geracao,
+                    primeira_execucao,
+                    ultima_execucao
+                )
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (
+                    processo.numero,
+                    processo.tipo,
+                    processo.data_geracao,
+                    hoje,
+                    hoje,
+                ),
+            )
+
+            conexao.commit()

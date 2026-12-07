@@ -74,7 +74,17 @@ class SeiBrowser:
 
 
 def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
+
     browser = SeiBrowser(output_path)
+
+    from .database import Database
+
+    db = Database()
+
+    db.criar_tabelas()
+
+    print("Banco SQLite criado com sucesso.")
+
     try:
         browser.abrir_pesquisa_publica()
         browser.aguardar_usuario()
@@ -122,6 +132,15 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                 parse_process_detail(
                     html
                 )
+            )
+
+            db.inserir_processo(
+                processo_completo
+            )
+
+            print(
+                f"Processo salvo no banco: "
+                f"{processo_completo.numero}"
             )
 
             caminho_json = (

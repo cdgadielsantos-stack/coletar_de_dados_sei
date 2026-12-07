@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ambiente virtual
+.venv/
+venv/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# SQLite (futuro)
+*.db
+*.sqlite
+*.sqlite3
+
+# Arquivos temporários
+*.tmp
+*.bak
+
+# Dados gerados pelo sistema
+data/processos/
+data/json/
+
+# Manter a estrutura da pasta data
+!data/.gitkeep
