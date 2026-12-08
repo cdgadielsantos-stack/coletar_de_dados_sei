@@ -82,6 +82,12 @@ offline descrito acima.
   `parse_process_detail` recebem HTML e extraem dados sem iniciar navegação.
 - **Collection** (`aneel_monitor.collection`): importação e validação de
   manifesto CSV; não baixa documentos.
+- **ProcessDetailCollector** (`aneel_monitor.processo_detail_collector`):
+  abre as URLs dos processos, captura o HTML e o entrega ao parser de detalhes.
+- **ProcessoRepository** (`aneel_monitor.processo_repositorio`): salva os
+  HTMLs em `data/processos/` e gera JSON em `data/json/`.
+- **Database** (`aneel_monitor.database`): cria `data/processos.db`, persiste
+  processos conhecidos e registra execuções em SQLite.
 
 ## Validações e observações registradas
 
@@ -101,7 +107,9 @@ O código atual de `SeiBrowser` importa `undetected_chromedriver`; a presença d
 dependência não comprova funcionamento ou autorização para acesso ao portal.
 Versões anteriores usaram Selenium padrão com Selenium Manager.
 
-## Próxima fase: Fase 3 — coleta de detalhes
+## Estado das fases
+
+Fase 3 concluída: coleta de detalhes.
 
 Objetivo: transformar as URLs em dados estruturados.
 
@@ -110,13 +118,22 @@ Pesquisa -> lista de processos -> URLs -> HTML de cada processo
          -> parser de detalhes -> JSON estruturado
 ```
 
-O escopo inicial é processar apenas os cinco primeiros processos, salvar os
-HTMLs em `data/processos/` e gerar um JSON estruturado por processo em
-`data/json/`, reutilizando o parser existente. A coleta de detalhes ainda não
-está implementada.
+O escopo inicial processa os cinco primeiros processos: os HTMLs são salvos em
+`data/processos/` e um JSON estruturado é gerado por processo em `data/json/`.
+A coleta real dos detalhes foi concluída com cinco processos.
 
-Ainda não existem SQLite, histórico de execuções, download de PDFs, OCR, IA,
-classificação regulatória, relatórios ou interface gráfica final.
+A Fase 4 iniciou a persistência básica: o banco `data/processos.db` contém as
+tabelas `processos` e `execucoes`, os processos conhecidos e o histórico básico
+de execuções. A base atual possui cinco processos e execuções registradas.
+
+## Próxima fase: Fase 5 — classificação regulatória
+
+A próxima etapa utilizará inicialmente regras e palavras-chave para classificar
+processos como LIGHT, DISTRIBUIÇÃO, CONSULTA PÚBLICA, AUDIÊNCIA PÚBLICA,
+TOMADA DE SUBSÍDIOS, TARIFAS, FISCALIZAÇÃO ou OUTROS.
+
+Ainda não existem download de PDFs, OCR, IA, classificação regulatória,
+relatórios ou interface gráfica final.
 
 As tecnologias presentes incluem Python, BeautifulSoup4, Selenium,
 `undetected_chromedriver` no módulo atual e `unittest`. Para a futura interface,

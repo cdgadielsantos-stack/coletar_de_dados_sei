@@ -52,8 +52,9 @@ substitui os documentos oficiais nem a avaliação profissional de seus impactos
 
 Esses itens descrevem o produto pretendido. Atualmente há importação manual por
 CSV e parsing offline de HTML; o módulo de captura assistida existe, mas sua
-execução completa na versão atual ainda não foi revalidada. Armazenamento,
-download de documentos, análise e relatório ainda não estão implementados.
+execução completa na versão atual ainda não foi revalidada. A coleta dos detalhes
+dos cinco primeiros processos, o JSON e o SQLite básico estão implementados.
+Download de documentos, análise avançada e relatório ainda não estão implementados.
 
 ## Prioridades de análise
 
@@ -92,6 +93,7 @@ impactos para o setor, pontos de atenção e classificação de prioridade.
 - biblioteca padrão `csv`, `dataclasses`, `datetime`, `pathlib` e `urllib.parse`;
 - BeautifulSoup4 para parsing de HTML;
 - Selenium e `undetected_chromedriver` no módulo de navegação atual;
+- SQLite, por meio do módulo padrão `sqlite3`;
 - `unittest` para os testes existentes.
 
 O código do navegador mudou ao longo do histórico: versões anteriores usavam
@@ -102,7 +104,6 @@ não há resolução automática.
 
 ### Consideradas para etapas futuras, ainda não implementadas
 
-- SQLite, usando o suporte padrão `sqlite3` do Python, para persistência local;
 - integração com Databricks, após definir configuração segura, formato de entrada
   e formato de resposta;
 - uma interface desktop compatível com Windows. Tkinter foi utilizado em
@@ -139,6 +140,10 @@ não há resolução automática.
   `sei_html_parser.py`, independentes do navegador;
 - módulo `sei_browser.py` com o fluxo assistido para abrir a Pesquisa Pública,
   aguardar a ação do usuário, capturar HTML e chamar o parser de resultados;
+- `ProcessDetailCollector` para obter o HTML dos detalhes pelas URLs extraídas;
+- `ProcessoRepository` para salvar HTML em `data/processos/` e JSON em
+  `data/json/`;
+- `Database` para criar e atualizar o SQLite em `data/processos.db`;
 - representação dos registros como `CollectionItem`;
 - validação de colunas e campos obrigatórios, datas ISO e URLs HTTP/HTTPS;
 - resolução de caminhos relativos ao CSV e verificação de que os documentos
@@ -159,6 +164,13 @@ não há resolução automática.
   para contornar CAPTCHA ou outras proteções.
 - O parser de detalhes foi validado com uma fixture baseada na página de detalhe
   fornecida: foram extraídos os campos disponíveis, protocolos e andamentos.
+- Os cinco primeiros processos obtidos em uma execução real tiveram seus HTMLs
+  capturados em `data/processos/` e seus dados convertidos em JSON em
+  `data/json/`.
+- A tabela `processos` do SQLite contém cinco processos conhecidos.
+- A tabela `execucoes` possui campos para data da execução e contagens de
+  processos encontrados, novos e conhecidos. Foram registradas execuções reais
+  na base atual.
 - O parser também foi executado anteriormente com o HTML de detalhe fornecido,
   extraindo metadados, protocolos e andamentos; os testes versionados continuam
   usando fixtures locais.
@@ -178,11 +190,7 @@ demonstração e teste.
 
 ### Ainda não implementado
 
-- coleta dos detalhes dos processos a partir das URLs;
-- persistência dos HTMLs de detalhe e geração de JSON estruturado;
 - download automático de PDFs e outros documentos;
-- banco de dados SQLite;
-- histórico de execuções;
 - extração de texto dos documentos;
 - OCR;
 - IA e integração com Databricks;
@@ -215,25 +223,45 @@ proteções faz parte do escopo autorizado do projeto.
   proteções.
 - Os parsers recebem HTML e não dependem de Selenium; o navegador é uma camada
   separada de captura.
-- A coleta dos detalhes e a escrita de HTML/JSON individuais ainda não estão
-  implementadas.
-- SQLite, histórico, download de PDFs, OCR, IA, classificação, Databricks,
+- A coleta dos cinco primeiros detalhes, a escrita de HTML/JSON e a persistência
+  básica em SQLite estão implementadas.
+- Download de PDFs, OCR, IA, classificação, Databricks,
   relatórios, interface gráfica final e executável permanecem como trabalho
   futuro.
 
 ## Funcionalidades futuras
 
-### Próxima fase — Fase 3: coleta de detalhes dos processos
+### Fases concluídas — coleta e persistência básica
 
-O objetivo é transformar as URLs já obtidas em dados estruturados:
+A Fase 3 coleta até os cinco primeiros processos encontrados, abre suas URLs no
+mesmo fluxo assistido, salva os HTMLs individuais e gera JSON por meio do
+parser de detalhes existente.
 
-Pesquisa → lista de processos → URLs → captura do HTML de cada processo →
-parser de detalhes existente → JSON estruturado.
+A Fase 4 iniciou o armazenamento básico em SQLite:
 
-O escopo inicial é processar somente os cinco primeiros processos, salvar os
-HTMLs individuais e gerar um JSON por processo. A fase ainda não foi
-implementada; deve usar acesso apropriado e não automatizar nem contornar o
-CAPTCHA.
+- tabela `processos`, com número, tipo, data de geração e primeiras/últimas
+  execuções;
+- tabela `execucoes`, com data da execução e contagens de processos encontrados,
+  novos e conhecidos;
+- verificação de processos existentes;
+- atualização de `ultima_execucao`;
+- registro de execuções realizado na base atual.
+
+### Próxima fase — Fase 5: classificação regulatória
+
+O próximo objetivo é classificar os processos com regras e palavras-chave nas
+categorias:
+
+- LIGHT;
+- DISTRIBUIÇÃO;
+- CONSULTA PÚBLICA;
+- AUDIÊNCIA PÚBLICA;
+- TOMADA DE SUBSÍDIOS;
+- TARIFAS;
+- FISCALIZAÇÃO;
+- OUTROS.
+
+Esta fase ainda não foi implementada.
 
 ### Descobertas Técnicas Importantes
 
@@ -251,7 +279,7 @@ CAPTCHA.
 
 1. Avaliar melhorias do coletor assistido, como pesquisa por período e
    paginação, antes de implementá-las.
-2. Desenhar o modelo SQLite e persistir processos e documentos.
+2. Consolidar e normalizar o modelo SQLite de processos, detalhes e documentos.
 3. Extrair texto dos formatos aprovados e registrar falhas.
 4. Definir e testar a integração Databricks; chamadas reais somente com
    autorização.

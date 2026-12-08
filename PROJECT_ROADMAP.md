@@ -18,13 +18,13 @@ Desenvolver um monitor regulatório da ANEEL capaz de:
 ```text
 Pesquisa Pública ANEEL
 ↓
-SeiBrowser
+CAPTCHA manual
 ↓
 HTML dos Resultados
 ↓
 Parser de Resultados
 ↓
-Processos
+URLs dos Processos
 ↓
 ProcessDetailCollector
 ↓
@@ -39,6 +39,10 @@ ProcessoRepository
 HTML
 ↓
 JSON
+↓
+Database
+↓
+SQLite
 ```
 
 ---
@@ -66,7 +70,7 @@ sei_html_parser.py
 ├── parse_search_results()
 └── parse_process_detail()
 
-process_detail_collector.py
+processo_detail_collector.py
 │
 └── coletar_html()
 
@@ -74,13 +78,21 @@ processo_repositorio.py
 │
 ├── salvar_html()
 └── salvar_json()
+
+database.py
+│
+├── criar_tabelas()
+├── inserir_processo()
+├── processo_existe()
+├── atualizar_ultima_execucao()
+└── registrar_execucao()
 ```
 
 ---
 
 # Evolução do Projeto
 
-## FASE 0 - Investigação
+## FASE 0 - Levantamento e arquitetura
 
 Status: ✅ CONCLUÍDA
 
@@ -94,7 +106,6 @@ Resultados:
 
 - Pesquisa validada.
 - Estrutura HTML identificada.
-- PDFs identificados.
 - URLs dos processos identificadas.
 
 ---
@@ -160,35 +171,47 @@ data/json/*.json
 
 ## FASE 4 - Histórico e Persistência
 
-Status: ⏳ NÃO INICIADA
+Status: ✅ PARCIALMENTE CONCLUÍDA
 
-Objetivos:
+Implementado:
 
-- Introduzir SQLite.
-- Registrar execuções.
-- Detectar processos novos.
-- Evitar reprocessamento.
+- SQLite em `data/processos.db`;
+- tabela `processos`;
+- tabela `execucoes`;
+- persistência de processos conhecidos;
+- verificação de existência de processo;
+- atualização de `ultima_execucao`;
+- registro de execuções;
+- contagens de processos encontrados, novos e conhecidos.
 
-Entrega esperada:
+Campos da tabela `processos`:
 
-```text
-Execução 001
-↓
-50 processos
+- `numero_processo`;
+- `tipo`;
+- `data_geracao`;
+- `primeira_execucao`;
+- `ultima_execucao`.
 
-Execução 002
-↓
-55 processos
+Campos da tabela `execucoes`:
 
-Novos:
-5 processos
-```
+- `id`;
+- `data_execucao`;
+- `processos_encontrados`;
+- `novos_processos`;
+- `processos_conhecidos`.
+
+Validação atual:
+
+- cinco processos persistidos;
+- duas execuções registradas na base atual;
+- cinco HTMLs de processos;
+- cinco JSONs correspondentes.
 
 ---
 
 ## FASE 5 - Classificação Regulatória
 
-Status: ⏳ NÃO INICIADA
+Status: ⏳ PRÓXIMA ETAPA
 
 Objetivos:
 
@@ -201,6 +224,9 @@ Classificar processos como:
 - TOMADA DE SUBSÍDIOS
 - TARIFAS
 - FISCALIZAÇÃO
+- OUTROS
+
+A implementação inicial utilizará regras e palavras-chave.
 
 ---
 
@@ -264,12 +290,18 @@ Reduziu significativamente a complexidade da Fase 3.
 
 Validado:
 
-- Selenium tradicional apresentava bloqueios.
-- Estratégia atual de navegação assistida foi validada.
+- O portal impõe proteções de acesso.
+- Selenium tradicional apresentou bloqueios em tentativas anteriores.
+
+Restrições:
+
+- CAPTCHA resolvido manualmente pelo usuário.
+- Não existe resolução automática de CAPTCHA.
+- Não existe bypass de Cloudflare ou mascaramento de automação.
 
 ---
 
 # Próxima Etapa
 
-FASE 4
+FASE 5 - CLASSIFICAÇÃO REGULATÓRIA
 

@@ -58,33 +58,47 @@ documentos.
 `parse_process_detail`. Ambos recebem HTML e retornam modelos; não iniciam
 navegação nem dependem do Selenium.
 
-### Process Detail Collection (Planejada)
+### ProcessDetailCollector
 
 Responsável por processar detalhes de processos cujas URLs tenham sido obtidas
-por um método autorizado. O fluxo planejado deverá:
+por um método autorizado. O componente atual:
 
-- abrir as URLs individuais;
-- salvar o HTML de cada processo;
-- chamar o parser de detalhes existente;
-- produzir JSON estruturado.
+- recebe um processo;
+- valida a URL;
+- abre a URL no `SeiBrowser`;
+- captura o `page_source`;
+- entrega o HTML ao fluxo que executa `parse_process_detail`.
 
-O escopo inicial previsto é processar os cinco primeiros processos, salvar cada
-HTML em `data/processos/` e gerar JSON em `data/json/`. Esta camada ainda não
-está implementada; qualquer acesso deverá observar as condições do portal e não
-automatizar nem contornar CAPTCHA ou outras proteções.
+O fluxo principal processa os cinco primeiros processos encontrados. O HTML é
+salvo por `ProcessoRepository`, o parser gera o objeto `Processo` e o mesmo
+repositório produz o JSON correspondente. Qualquer acesso deve respeitar as
+proteções do portal e não automatizar nem contornar o CAPTCHA.
+
+#### ProcessoRepository
+
+Responsável pela persistência em arquivos:
+
+- salva HTML dos detalhes em `data/processos/`;
+- gera JSON estruturado em `data/json/`;
+- usa o número do processo para nomear os arquivos.
+
+Esta camada não usa SQLite nem implementa histórico de execução.
 
 ### Storage — armazenamento local
 
 Responsável por persistir e recuperar processos, documentos, metadados,
-localização dos arquivos e estados das etapas. O armazenamento previsto é
-SQLite, em um arquivo local.
+localização dos arquivos e estados das etapas. O armazenamento local atual usa
+SQLite em `data/processos.db`.
 
 As demais camadas devem usar operações de armazenamento definidas pelo
 aplicativo, em vez de executar SQL diretamente na interface, na IA ou nos
-conectores. O modelo e as regras de atualização ainda precisam ser desenhados
-antes da implementação.
+conectores. O modelo completo de detalhes e documentos ainda precisa ser
+normalizado.
 
-**Implementação existente:** nenhuma; SQLite ainda não foi iniciado.
+**Implementação existente:** `database.py` cria `data/processos.db` e as tabelas
+`processos` e `execucoes`. A tabela `processos` registra número, tipo, data de
+geração e primeiras/últimas execuções. `execucoes` registra data da execução,
+processos encontrados, novos processos e processos conhecidos.
 
 ### Documents — arquivos e extração de conteúdo
 
@@ -177,6 +191,29 @@ Os componentes devem trocar objetos/dados definidos pelo aplicativo e resultados
 explícitos, não depender uns dos outros por efeitos colaterais. Falhas de cada
 etapa devem conservar contexto suficiente para diagnóstico.
 
+### Fluxo atual implementado
+
+```text
+Pesquisa Pública
+  -> CAPTCHA manual
+  -> resultados
+  -> parser de resultados
+  -> URLs
+  -> ProcessDetailCollector
+  -> HTML do processo
+  -> parser de detalhes
+  -> objeto Processo
+  -> ProcessoRepository
+  -> HTML em disco
+  -> JSON em disco
+  -> Database
+  -> SQLite
+```
+
+Atualmente o SQLite registra metadados básicos dos processos e uma linha por
+execução na tabela `execucoes`. Ele não substitui os HTMLs e JSONs persistidos
+por `ProcessoRepository`.
+
 ## Desacoplamento da coleta
 
 Collection é uma fronteira de entrada, não uma decisão permanente por uma única
@@ -195,6 +232,11 @@ de arquivos e metadados deve continuar disponível como alternativa.
 
 - O arquivo `data/resultados_renderizados.html` foi processado localmente nesta
   revisão: o parser encontrou 50 processos e URLs para todos eles.
+- Cinco processos reais foram processados no fluxo de detalhes: seus HTMLs estão
+  em `data/processos/` e seus dados estruturados em `data/json/`.
+- `data/processos.db` contém as tabelas `processos` e `execucoes`. Cinco processos
+  estão registrados em `processos`, e execuções reais foram registradas em
+  `execucoes`.
 - Os testes locais também validam o parser de detalhes usando uma fixture baseada
   na página fornecida.
 - O usuário relatou a execução bem-sucedida da pesquisa, a gravação do HTML e a
@@ -203,13 +245,22 @@ de arquivos e metadados deve continuar disponível como alternativa.
 - As URLs estão presentes no HTML e podem ser usadas como referências; a coleta
   futura deve continuar sujeita às condições de acesso da fonte.
 
-### Próxima fase — Fase 3: coleta de detalhes dos processos
+### Fases 3 e 4 — concluídas parcialmente
 
-Fluxo planejado: pesquisa → lista de processos → URLs → captura do HTML de cada
-processo → parser de detalhes existente → JSON estruturado. O escopo inicial
-limita-se aos cinco primeiros processos e inclui salvar HTML em
-`data/processos/` e JSON em `data/json/`. Ainda não há coletor de detalhes nem
-repositório desses arquivos no código atual.
+A Fase 3 está concluída para o lote de validação dos cinco primeiros processos:
+URLs são abertas no navegador, HTML é salvo e o parser de detalhes gera o objeto
+`Processo`, convertido em JSON.
+
+A Fase 4 está iniciada e parcialmente concluída: SQLite, persistência básica,
+verificação de processos conhecidos e atualização de `ultima_execucao` existem.
+A tabela `execucoes` registra contagens por execução. O modelo completo dos
+detalhes e o histórico por processo ainda não foram implementados.
+
+### Próxima fase — Fase 5: classificação regulatória
+
+As primeiras classificações serão produzidas por regras e palavras-chave nas
+categorias LIGHT, DISTRIBUIÇÃO, CONSULTA PÚBLICA, AUDIÊNCIA PÚBLICA,
+TOMADA DE SUBSÍDIOS, TARIFAS, FISCALIZAÇÃO e OUTROS.
 
 ### Tecnologias utilizadas
 
@@ -218,6 +269,7 @@ repositório desses arquivos no código atual.
 - Selenium;
 - `undetected_chromedriver` está importado pelo módulo de navegador atual; isso
   descreve o código presente, não valida nem aprova o fluxo de acesso;
+- SQLite via módulo padrão `sqlite3`;
 - `unittest`.
 
 Não há resolução automática de CAPTCHA. Versões anteriores usaram Selenium
@@ -226,12 +278,13 @@ padrão com Selenium Manager; essa não é a inicialização do módulo atual.
 | Camada | Estado |
 | --- | --- |
 | Collection | Importação CSV, modelos e parsers offline presentes; captura assistida existe, mas execução atual não revalidada |
-| Storage | Planejada; SQLite não implementado |
+| Storage | Inicialmente implementado em SQLite: tabelas `processos` e `execucoes` |
 | Documents | Verificação de existência do arquivo; extração não implementada |
 | AI | Planejada; Databricks não integrado |
 | Analysis | Planejada; classificação não implementada |
 | Reports | Planejada; relatório não implementado |
 | Interface | Planejada; Tkinter, CustomTkinter e PySide6 avaliados; PySide6 é a principal candidata |
 
-Ainda não existem SQLite, histórico de execuções, download automático de PDFs,
+A persistência básica em SQLite e o histórico básico de execuções existem.
+Ainda não existem modelo completo normalizado, download automático de PDFs,
 OCR, IA, classificação regulatória ou interface gráfica final.
