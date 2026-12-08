@@ -103,6 +103,14 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
 
         repository = ProcessoRepository()
 
+        from .classificador import (
+            ClassificadorRegulatorio
+        )
+
+        classificador = (
+            ClassificadorRegulatorio()
+        )
+
         novos_processos = 0
 
         processos_conhecidos = 0
@@ -138,6 +146,20 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                 )
             )
 
+            categoria, motivo = (
+                classificador.classificar(
+                    processo_completo
+                )
+            )
+
+            print(
+                f"Categoria: {categoria}"
+            )
+
+            print(
+                f"Motivo: {motivo}"
+            )
+
             ja_existe = db.processo_existe(
                 processo_completo.numero
             )
@@ -165,7 +187,9 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                 )
 
                 db.inserir_processo(
-                    processo_completo
+                    processo_completo,
+                    categoria,
+                    motivo,
                 )
 
             caminho_json = (
@@ -231,6 +255,29 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
         print(
             "\nExecução registrada no banco."
         )
+
+        print(
+    "\n=============================="
+)
+
+        print(
+            "Resumo Regulatório"
+        )
+
+        estatisticas = (
+            db.obter_estatisticas_por_categoria()
+        )
+
+        for categoria, quantidade in estatisticas:
+
+            print(
+                f"{categoria}: {quantidade}"
+            )
+
+        print(
+            "=============================="
+        )
+
 
         print("==============================")
 

@@ -62,6 +62,8 @@ class Database:
                     numero_processo TEXT PRIMARY KEY,
                     tipo TEXT,
                     data_geracao TEXT,
+                    categoria TEXT,
+                    motivo_classificacao TEXT,
                     primeira_execucao TEXT,
                     ultima_execucao TEXT
                 )
@@ -85,6 +87,8 @@ class Database:
     def inserir_processo(
         self,
         processo: Processo,
+        categoria: str,
+        motivo: str,
     ) -> None:
 
         hoje = date.today().isoformat()
@@ -97,15 +101,19 @@ class Database:
                     numero_processo,
                     tipo,
                     data_geracao,
+                    categoria,
+                    motivo_classificacao,
                     primeira_execucao,
                     ultima_execucao
                 )
-                VALUES (?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     processo.numero,
                     processo.tipo,
                     processo.data_geracao,
+                    categoria,
+                    motivo,
                     hoje,
                     hoje,
                 ),
@@ -161,3 +169,22 @@ class Database:
             )
 
             return cursor.fetchone() is not None
+
+    def obter_estatisticas_por_categoria(
+        self,
+    ) -> list[tuple[str, int]]:
+
+        with self.conectar() as conexao:
+
+            cursor = conexao.execute(
+                """
+                SELECT
+                    categoria,
+                    COUNT(*)
+                FROM processos
+                GROUP BY categoria
+                ORDER BY COUNT(*) DESC
+                """
+            )
+
+            return cursor.fetchall()
