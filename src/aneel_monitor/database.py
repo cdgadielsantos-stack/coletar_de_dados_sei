@@ -9,6 +9,52 @@ DATABASE_PATH = Path("data") / "processos.db"
 
 class Database:
 
+    def obter_processos_relevantes(
+        self,
+    ) -> list[tuple[str, str, str]]:
+
+        with self.conectar() as conexao:
+
+            cursor = conexao.execute(
+                """
+                SELECT
+                    numero_processo,
+                    categoria,
+                    motivo_classificacao
+                FROM processos
+                WHERE categoria <> 'OUTROS'
+                ORDER BY categoria
+                """
+            )
+
+            return cursor.fetchall()
+
+    def atualizar_classificacao(
+        self,
+        numero_processo: str,
+        categoria: str,
+        motivo: str,
+    ) -> None:
+
+        with self.conectar() as conexao:
+
+            conexao.execute(
+                """
+                UPDATE processos
+                SET
+                    categoria = ?,
+                    motivo_classificacao = ?
+                WHERE numero_processo = ?
+                """,
+                (
+                    categoria,
+                    motivo,
+                    numero_processo,
+                ),
+            )
+
+            conexao.commit()
+
     def atualizar_ultima_execucao(
         self,
         numero_processo: str,

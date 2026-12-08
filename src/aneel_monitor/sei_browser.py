@@ -172,6 +172,12 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                     processo_completo.numero
                 )
 
+                db.atualizar_classificacao(
+                    processo_completo.numero,
+                    categoria,
+                    motivo,
+                )
+
                 print(
                     f"Processo já conhecido: "
                     f"{processo_completo.numero}"
@@ -280,6 +286,40 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
 
 
         print("==============================")
+
+        print(
+            "\nProcessos Relevantes"
+        )
+
+        relevantes = (
+            db.obter_processos_relevantes()
+        )
+
+        if not relevantes:
+
+            print(
+                "Nenhum processo relevante encontrado."
+            )
+
+        else:
+
+            for (
+                numero,
+                categoria,
+                motivo,
+            ) in relevantes:
+
+                print(
+                    f"\n[{categoria}]"
+                )
+
+                print(
+                    numero
+                )
+
+                print(
+                    f"Motivo: {motivo}"
+                )
 
         for processo in processos[:5]:
             print(
