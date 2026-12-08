@@ -168,15 +168,6 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                     processo_completo
                 )
 
-            db.inserir_processo(
-                processo_completo
-            )
-
-            print(
-                f"Processo salvo no banco: "
-                f"{processo_completo.numero}"
-            )
-
             caminho_json = (
                 repository.salvar_json(
                     processo_completo
@@ -229,6 +220,16 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
         print(
             f"Processos já conhecidos: "
             f"{processos_conhecidos}"
+        )
+
+        db.registrar_execucao(
+            encontrados=len(processos),
+            novos=novos_processos,
+            conhecidos=processos_conhecidos,
+        )
+
+        print(
+            "\nExecução registrada no banco."
         )
 
         print("==============================")

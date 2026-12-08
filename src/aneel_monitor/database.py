@@ -70,6 +70,18 @@ class Database:
 
             conexao.commit()
 
+            conexao.execute(
+                """
+                CREATE TABLE IF NOT EXISTS execucoes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    data_execucao TEXT,
+                    processos_encontrados INTEGER,
+                    novos_processos INTEGER,
+                    processos_conhecidos INTEGER
+                )
+                """
+            )
+
     def inserir_processo(
         self,
         processo: Processo,
@@ -96,6 +108,37 @@ class Database:
                     processo.data_geracao,
                     hoje,
                     hoje,
+                ),
+            )
+
+            conexao.commit()
+
+    def registrar_execucao(
+        self,
+        encontrados: int,
+        novos: int,
+        conhecidos: int,
+    ) -> None:
+
+        hoje = date.today().isoformat()
+
+        with self.conectar() as conexao:
+
+            conexao.execute(
+                """
+                INSERT INTO execucoes (
+                    data_execucao,
+                    processos_encontrados,
+                    novos_processos,
+                    processos_conhecidos
+                )
+                VALUES (?, ?, ?, ?)
+                """,
+                (
+                    hoje,
+                    encontrados,
+                    novos,
+                    conhecidos,
                 ),
             )
 
