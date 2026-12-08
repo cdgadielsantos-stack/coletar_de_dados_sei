@@ -103,6 +103,10 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
 
         repository = ProcessoRepository()
 
+        novos_processos = 0
+
+        processos_conhecidos = 0
+
 
         for indice, processo in enumerate(
             processos[:5],
@@ -133,6 +137,36 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                     html
                 )
             )
+
+            ja_existe = db.processo_existe(
+                processo_completo.numero
+            )
+
+            if ja_existe:
+
+                processos_conhecidos += 1
+
+                db.atualizar_ultima_execucao(
+                    processo_completo.numero
+                )
+
+                print(
+                    f"Processo já conhecido: "
+                    f"{processo_completo.numero}"
+                )
+
+            else:
+
+                novos_processos += 1
+
+                print(
+                    f"NOVO processo: "
+                    f"{processo_completo.numero}"
+                )
+
+                db.inserir_processo(
+                    processo_completo
+                )
 
             db.inserir_processo(
                 processo_completo
@@ -177,6 +211,28 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                 f"{len(processo_completo.andamentos)}"
             )
         print(f"Quantidade de processos encontrados: {len(processos)}")
+
+        print("\n==============================")
+
+        print("Resumo da execução")
+
+        print(
+            f"Processos encontrados: "
+            f"{len(processos)}"
+        )
+
+        print(
+            f"Novos processos: "
+            f"{novos_processos}"
+        )
+
+        print(
+            f"Processos já conhecidos: "
+            f"{processos_conhecidos}"
+        )
+
+        print("==============================")
+
         for processo in processos[:5]:
             print(
                 f"- {processo.numero} | {processo.tipo} | "

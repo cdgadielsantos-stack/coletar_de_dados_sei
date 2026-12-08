@@ -9,6 +9,29 @@ DATABASE_PATH = Path("data") / "processos.db"
 
 class Database:
 
+    def atualizar_ultima_execucao(
+        self,
+        numero_processo: str,
+    ) -> None:
+
+        hoje = date.today().isoformat()
+
+        with self.conectar() as conexao:
+
+            conexao.execute(
+                """
+                UPDATE processos
+                SET ultima_execucao = ?
+                WHERE numero_processo = ?
+                """,
+                (
+                    hoje,
+                    numero_processo,
+                ),
+            )
+
+            conexao.commit()
+
     def __init__(
         self,
         database_path: Path = DATABASE_PATH,
@@ -77,3 +100,21 @@ class Database:
             )
 
             conexao.commit()
+
+    def processo_existe(
+        self,
+        numero_processo: str,
+    ) -> bool:
+
+        with self.conectar() as conexao:
+
+            cursor = conexao.execute(
+                """
+                SELECT 1
+                FROM processos
+                WHERE numero_processo = ?
+                """,
+                (numero_processo,),
+            )
+
+            return cursor.fetchone() is not None
