@@ -277,11 +277,11 @@ padrão com Selenium Manager; essa não é a inicialização do módulo atual.
 
 | Camada | Estado |
 | --- | --- |
-| Collection | Importação CSV, modelos e parsers offline presentes; captura assistida existe, mas execução atual não revalidada |
+| Collection | Importação CSV, modelos e parsers offline presentes; captura assistida validada em execução real, testes unitários com mocks |
 | Storage | Inicialmente implementado em SQLite: tabelas `processos` e `execucoes` |
 | Documents | Verificação de existência do arquivo; extração não implementada |
 | AI | Planejada; Databricks não integrado |
-| Analysis | Planejada; classificação não implementada |
+| Analysis | Classificação por regras implementada, com categoria, motivo e score |
 | Reports | Planejada; relatório não implementado |
 | Interface | Planejada; Tkinter, CustomTkinter e PySide6 avaliados; PySide6 é a principal candidata |
 

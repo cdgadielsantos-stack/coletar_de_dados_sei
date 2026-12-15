@@ -126,14 +126,9 @@ A Fase 4 iniciou a persistência básica: o banco `data/processos.db` contém as
 tabelas `processos` e `execucoes`, os processos conhecidos e o histórico básico
 de execuções. A base atual possui cinco processos e execuções registradas.
 
-## Próxima fase: Fase 5 — classificação regulatória
+## Fase 5 — classificação regulatória
 
-A próxima etapa utilizará inicialmente regras e palavras-chave para classificar
-processos como LIGHT, DISTRIBUIÇÃO, CONSULTA PÚBLICA, AUDIÊNCIA PÚBLICA,
-TOMADA DE SUBSÍDIOS, TARIFAS, FISCALIZAÇÃO ou OUTROS.
-
-Ainda não existem download de PDFs, OCR, IA, classificação regulatória,
-relatórios ou interface gráfica final.
+Implementada em versão inicial, com regras, score e persistência de categoria e motivo no SQLite. Revisão final de conflitos pendente.
 
 As tecnologias presentes incluem Python, BeautifulSoup4, Selenium,
 `undetected_chromedriver` no módulo atual e `unittest`. Para a futura interface,

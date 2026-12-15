@@ -305,3 +305,18 @@ Restrições:
 
 FASE 5 - CLASSIFICAÇÃO REGULATÓRIA
 
+## Marco atualizado: classificação regulatória (Fase 5)
+
+A versão inicial do `ClassificadorRegulatorio` (`src/aneel_monitor/classificador.py`) está implementada com regras e palavras-chave, sem IA. Retorna **uma categoria principal, justificativa e score**. Categorias: `LIGHT`, `DISTRIBUICAO`, `FISCALIZACAO`, `CONSULTA_PUBLICA`, `AUDIENCIA_PUBLICA`, `TOMADA_DE_SUBSIDIOS`, `TARIFAS` e `OUTROS`.
+
+- Evidências analisadas: tipo, interessados e descrições de andamentos; os tipos de protocolos também são extraídos, mas **não** equivalem ao conteúdo integral dos documentos.
+- `extrair_textos()` reúne as quatro fontes e `localizar_termo()` normaliza acentos e busca termos com limites de palavra.
+- A classificação é armazenada na tabela `processos` (`categoria` e `motivo_classificacao`); processos conhecidos podem ser reclassificados quando executados novamente.
+- Há estatísticas por categoria e consulta de processos cuja categoria difere de `OUTROS`. O score é exibido no fluxo atual; **não há confirmação de persistência do score no SQLite**.
+- A ordem das regras determina a categoria principal: LIGHT, CONSULTA_PUBLICA, AUDIENCIA_PUBLICA, TOMADA_DE_SUBSIDIOS, DISTRIBUICAO, FISCALIZACAO, TARIFAS e OUTROS. Menções de participação pública não comprovam prazo aberto.
+- A suíte completa de **23 testes** foi observada passando, incluindo testes de classificação e quatro testes unitários atualizados de `SeiBrowser`. Três testes adicionais de conflitos de prioridade foram propostos, mas **seu resultado ainda não foi apresentado**.
+- Limitação conhecida: um processo pode corresponder a várias categorias, mas o retorno atual contém somente a primeira. Melhorias futuras: múltiplas etiquetas, revisão com processos reais e análise de documentos.
+
+### Próximo marco
+
+Confirmar os testes de conflito de prioridades e atualizar a política de classificação se necessário. Em seguida, iniciar um **MVP de interface desktop com PySide6** (ainda não implementado). Download/leitura de PDFs, IA/Databricks, relatório executivo completo e empacotamento Windows permanecem futuros.

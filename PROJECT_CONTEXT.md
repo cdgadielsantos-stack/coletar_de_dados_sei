@@ -195,7 +195,6 @@ demonstração e teste.
 - OCR;
 - IA e integração com Databricks;
 - classificação por IA;
-- classificação regulatória;
 - geração do relatório executivo;
 - interface gráfica final;
 - executável final.
@@ -261,7 +260,7 @@ categorias:
 - FISCALIZAÇÃO;
 - OUTROS.
 
-Esta fase ainda não foi implementada.
+A classificação por regras foi implementada; falta confirmar os testes de prioridade.
 
 ### Descobertas Técnicas Importantes
 

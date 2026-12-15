@@ -85,56 +85,111 @@ class ClassificadorRegulatorio:
 
         # CONSULTA PÚBLICA
 
-        if "CONSULTA PÚBLICA" in tipo:
+            fontes = self.localizar_termo(
+                textos,
+                "CONSULTA PÚBLICA",
+            )
 
+            if "tipo" in fontes:
                 return (
                     "CONSULTA_PUBLICA",
                     "Tipo contém Consulta Pública.",
                     95,
                 )
 
+            if "andamentos" in fontes:
+                return (
+                    "CONSULTA_PUBLICA",
+                    "Andamento menciona Consulta Pública.",
+                    90,
+                )
+
         # AUDIÊNCIA PÚBLICA
 
-        if "AUDIÊNCIA PÚBLICA" in tipo:
+            fontes = self.localizar_termo(
+                textos,
+                "AUDIÊNCIA PÚBLICA",
+            )
 
+            if "tipo" in fontes:
                 return (
                     "AUDIENCIA_PUBLICA",
                     "Tipo contém Audiência Pública.",
                     95,
                 )
 
+            if "andamentos" in fontes:
+                return (
+                    "AUDIENCIA_PUBLICA",
+                    "Andamento menciona Audiência Pública.",
+                    90,
+                )
+
         # TOMADA DE SUBSÍDIOS
 
-        if "TOMADA DE SUBSÍDIOS" in tipo:
+            fontes = self.localizar_termo(
+                textos,
+                "TOMADA DE SUBSÍDIOS",
+            )
 
+            if "tipo" in fontes:
                 return (
                     "TOMADA_DE_SUBSIDIOS",
                     "Tipo contém Tomada de Subsídios.",
                     95,
                 )
 
+            if "andamentos" in fontes:
+                return (
+                    "TOMADA_DE_SUBSIDIOS",
+                    "Andamento menciona Tomada de Subsídios.",
+                    90,
+                )
+
         # DISTRIBUICAO
 
         for termo in self.DISTRIBUICAO_TERMS:
 
-            if termo in tipo:
+            fontes = self.localizar_termo(
+                textos,
+                termo,
+            )
 
+            if "tipo" in fontes:
                 return (
                     "DISTRIBUICAO",
                     f"Tipo contém {termo}.",
                     80,
                 )
 
+            if "andamentos" in fontes:
+                return (
+                    "DISTRIBUICAO",
+                    f"Andamento menciona {termo}.",
+                    75,
+                )
+
         # FISCALIZACAO
 
         for termo in self.FISCALIZACAO_TERMS:
 
-            if termo in tipo:
+            fontes = self.localizar_termo(
+                textos,
+                termo,
+            )
 
+            if "tipo" in fontes:
                 return (
                     "FISCALIZACAO",
                     f"Tipo contém {termo}.",
                     70,
+                )
+
+            if "andamentos" in fontes:
+                return (
+                    "FISCALIZACAO",
+                    f"Andamento menciona {termo}.",
+                    65,
                 )
 
         # TARIFAS
