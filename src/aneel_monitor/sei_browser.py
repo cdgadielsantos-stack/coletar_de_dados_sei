@@ -146,14 +146,30 @@ def main(output_path: Path = RESULTADOS_HTML_PATH) -> None:
                 )
             )
 
-            categoria, motivo = (
+            categoria, motivo, score = (
                 classificador.classificar(
                     processo_completo
                 )
             )
 
+            textos = classificador.extrair_textos(
+                processo_completo
+            )
+
+            print("\nFONTES ANALISADAS")
+
+            for fonte, conteudo in textos.items():
+                print(
+                    f"{fonte.upper()}: "
+                    f"{conteudo[:150]}"
+                )
+
             print(
                 f"Categoria: {categoria}"
+            )
+
+            print(
+                f"Score: {score}"
             )
 
             print(
