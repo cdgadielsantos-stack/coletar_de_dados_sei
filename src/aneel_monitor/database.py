@@ -9,6 +9,27 @@ DATABASE_PATH = Path("data") / "processos.db"
 
 class Database:
 
+    def obter_todos_processos(
+        self,
+    ) -> list[tuple[str, str, str, str, str]]:
+
+        with self.conectar() as conexao:
+
+            cursor = conexao.execute(
+                """
+                SELECT
+                    numero_processo,
+                    tipo,
+                    categoria,
+                    primeira_execucao,
+                    ultima_execucao
+                FROM processos
+                ORDER BY ultima_execucao DESC
+                """
+            )
+
+            return cursor.fetchall()
+
     def contar_processos(self) -> int:
 
         with self.conectar() as conexao:
@@ -107,6 +128,27 @@ class Database:
             )
 
             conexao.commit()
+
+    def obter_historico_execucoes(
+            self,
+        ) -> list[tuple[int, str, int, int, int]]:
+
+            with self.conectar() as conexao:
+
+                cursor = conexao.execute(
+                    """
+                    SELECT
+                        id,
+                        data_execucao,
+                        processos_encontrados,
+                        novos_processos,
+                        processos_conhecidos
+                    FROM execucoes
+                    ORDER BY id DESC
+                    """
+                )
+
+                return cursor.fetchall()
 
     def __init__(
         self,
