@@ -9,6 +9,36 @@ DATABASE_PATH = Path("data") / "processos.db"
 
 class Database:
 
+    def contar_processos(self) -> int:
+
+        with self.conectar() as conexao:
+
+            cursor = conexao.execute(
+                """
+                SELECT COUNT(*)
+                FROM processos
+                """
+            )
+
+            resultado = cursor.fetchone()
+
+            return resultado[0]
+
+    def contar_processos_relevantes(self) -> int:
+
+            with self.conectar() as conexao:
+
+                cursor = conexao.execute(
+                    """
+                    SELECT COUNT(*)
+                    FROM processos
+                    WHERE categoria IS NOT NULL
+                    AND categoria <> 'OUTROS'
+                    """
+                )
+
+                return cursor.fetchone()[0]
+
     def obter_processos_relevantes(
         self,
     ) -> list[tuple[str, str, str]]:
@@ -234,3 +264,20 @@ class Database:
             )
 
             return cursor.fetchall()
+
+    def obter_ultima_execucao(self) -> str | None:
+
+        with self.conectar() as conexao:
+
+            cursor = conexao.execute(
+                """
+                SELECT data_execucao
+                FROM execucoes
+                ORDER BY id DESC
+                LIMIT 1
+                """
+            )
+
+            resultado = cursor.fetchone()
+
+            return resultado[0] if resultado else None
